@@ -178,3 +178,5 @@ The main functions in the script are `AddPubDOI` and `AddPubTableDOIs`, the form
 * `pmid2doi` handles the *pmid2doi.org* response, `pmid2doincbi` the *Entrez Direct* side, both feed into `pmid2doimulti`.
 
 Rookie's disclaimer: I'm aware pipelines are suposed to contain more um, pipes, but I can't quite figure out an easy way to make these functions 'pipe' to one another, so I'm sticking with passing the output to the next as input (`"$@"` in [*bash*](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) script).
+
+[*Further notes in this blog post*](http://biochemistri.es/post/103610333161/the-national-centre-for-biotechnology-information)
