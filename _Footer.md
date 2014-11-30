@@ -1,1 +1,1 @@
-`Return to [main page](https://github.com/lmmx/devnotes/wiki)`
+[`Return to main page`](https://github.com/lmmx/devnotes/wiki)
