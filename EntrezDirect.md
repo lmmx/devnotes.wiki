@@ -12,7 +12,7 @@ When installing the setup script added a "`source .bashrc`" command to my .bashr
 
 The scripts below are [available here](https://gist.github.com/lmmx/3c9406c4ec2c42b82158/edit), I'll update them on the GitHub Gist if I make amendments:
 
-<pre>
+```bash
 function cutf		(){ cut -d $'\t' -f "$@"; }
 
 function striptoalpha	(){ for thisword in $(echo "$@" | tr -dc "[A-Z][a-z]\n" | tr [A-Z] [a-z]); do echo $thisword; done; }
@@ -163,7 +163,7 @@ function mmrlitedit { vim ~/Dropbox/Y3/MMR/Essay/literature_table.tsv; }
 function mmrlitgrep     (){ grep -i "$@" ~/Dropbox/Y3/MMR/Essay/literature_table_with_DOIs.tsv; }
 function mmrlitdoi      (){ mmrlitgrep "$@" | cut -d $'\t' -f 4 | tr -d '\n' | xclip -sel p; clipconfirm;  }
 function mmrlitdoicite  (){ mmrlitgrep "$@" | cut -d $'\t' -f 4 | awk '{print "`r citet(\""$0"\")`"}' | tr -d '\n' | xclip -sel p; clipconfirm; }
-</pre>
+```
 
 The main functions in the script are `AddPubDOI` and `AddPubTableDOIs`, the former being executed for every line in the input (reading from a table). Weird bug/programming language feature who knows where - you can't use the [traditional `while read variable;` `do function(variable);` `done < inputfile` construction](http://stackoverflow.com/questions/10929453/bash-scripting-read-file-line-by-line) to handle a file line by line, so I resorted to [`cat`](https://en.wikipedia.org/wiki/Cat_(Unix)) trickery. I blame Perl.
 
