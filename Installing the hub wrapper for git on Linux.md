@@ -9,7 +9,7 @@ I also don't get why [others](http://eoinoc.net/install-hub-github-linux-mint/#c
 
 ### Standalone installation via `curl`
 
-This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), <strike>so I'd try Ruby `gem` installation</strike> but it's way simpler than the Ruby setup. This should work for the Go release in `hub` v2.x too.
+This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), <strike>so I'd try Ruby `gem` installation</strike> but it's cleaner than the gem setup. This should work for the Go release in `hub` v2.x too.
 
 `sudo curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
 `sudo chmod 755 /usr/bin/hub`
