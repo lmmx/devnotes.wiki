@@ -2,6 +2,8 @@ The installation instructions for [`github/hub`](https://github.com/github/hub) 
 
 `hub` is a Ruby program suitable for `git` > v1.7.3 (`git` version at time of writing = 1.9.1), but `hub` 2.x currently "in preview" is [powered by Go](https://github.com/github/hub/issues/475).
 
+After installation don't forget to add `eval "$(hub alias -s)"` to your startup script (`.bashrc`, `.bash_profile` *etc*) to have it alias over the `git` command.
+
 ### Standalone installation via `gem`
 
 If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can [make life easy](http://www.rubydoc.info/gems/git-hub/1.3.0/frames#Standalone_via_RubyGems) with
@@ -11,7 +13,7 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can [make life
 
 > For `gems` < v1.3.2 [see here](https://www.jetbrains.com/ruby/webhelp/installing-and-uninstalling-gems.html)
 
-You could then choose to `gem uninstall git-hub` (the gem-accessible one is [slowed down by Ruby runtime](https://gist.github.com/defunkt/284823)).
+You could then choose to `gem uninstall git-hub` (the gem-accessible one is [slowed down by Ruby runtime](https://gist.github.com/defunkt/284823) so not for casual use).
 
 ### Standalone installation via `curl`
 
