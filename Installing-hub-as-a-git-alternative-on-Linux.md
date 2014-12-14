@@ -13,11 +13,11 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[m
 `gem install --user-install git-hub`
 
 <blockquote>
-<code>--user-install</code> only works if you have <code>~/.gem/ruby/{VERSION}/bin</code> in your PATH. If you don't you'll be told so, so [add this to your shell startup script](http://guides.rubygems.org/faqs/#user-install):
+<code>--user-install</code> only works if you have <code>~/.gem/ruby/{VERSION}/bin</code> in your PATH. If you don't you'll be told so, so [add this to your shell startup script](http://guides.rubygems.org/faqs/#user-install):<br /><br />
 
 <code>if which ruby >/dev/null && which gem >/dev/null; then</code><br />
 <code>    PATH="$(ruby -rubygems -e 'puts Gem.user_dir')/bin:$PATH"</code><br />
-<code>fi</code></code>
+<code>fi</code></code><br /><br />
 
 ([This](http://stackoverflow.com/questions/2119064/sudo-gem-install-or-gem-install-and-gem-locations) is why you shouldn't use `sudo gem install ...`, the alternative is [RVM](http://stackoverflow.com/a/2119413/2668831))
 </blockquote>
