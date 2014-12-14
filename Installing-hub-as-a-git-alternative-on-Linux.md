@@ -33,7 +33,7 @@ You could then choose to `gem uninstall git-hub` (the gem-accessible one is [slo
 This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), <strike>so I'd use the above Ruby script</strike> but it's way simpler than the Ruby setup. This should work for the Go release in `hub` v2.x too.
 
 `sudo curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
-`chmod 755 /usr/bin/hub`
+`sudo chmod 755 /usr/bin/hub`
 
 ### Ubuntu path problem
 
