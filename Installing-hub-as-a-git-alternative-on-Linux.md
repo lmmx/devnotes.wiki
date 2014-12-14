@@ -16,6 +16,8 @@ You can then `gem uninstall git-hub` (the gem-accessible one is [slowed down by 
 
 ## The alternative route
 
+This link may change, (as it has in the past), so I'd use the above Ruby script. On the other hand, that'll stop working with the Go release in `hub` 2.x.
+
 <code>
 curl https://hub.github.com/standalone -Lo ~/bin/hub
 chmod 755 ~/bin/hub
