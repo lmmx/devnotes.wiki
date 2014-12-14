@@ -3,7 +3,7 @@ The installation instructions for [github/hub](https://github.com/github/hub) do
 After installation don't forget to add `eval "$(hub alias -s)"` to your startup script (`.bashrc`, `.bash_profile` *etc*) to have it alias over the git command.
 > This simply outputs <code>alias git=hub</code>. Presumably the idea's that if the program fails it won't succesfully assign the alias, so won't break your git
 
-I don't understand why [others](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901) are creating a private `bin` under the user's home directory. It's no longer suggested in hub's README.
+I don't understand why [others](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901) are creating a private `bin` under the user's home directory. It's no longer suggested in hub's README, and creates [a `PATH` problem](http://eoinoc.net/install-hub-github-linux-mint/#comment-1042578844) on Ubuntu.
 
 ### Standalone installation via `curl`
 
@@ -11,10 +11,6 @@ Curl installation is cleaner than via the gem, and should work for the Go releas
 
 `sudo curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
 `sudo chmod 755 /usr/bin/hub`
-
-#### Ubuntu path problem
-
-* Ubuntu users [need to edit `~/.profile`](http://eoinoc.net/install-hub-github-linux-mint/#comment-1042578844) to fix a path problem (see [eoinoc's guide](http://eoinoc.net/install-hub-github-linux-mint/) for details):
 
  ><code># set PATH so it includes user's private bin if it exists</code><br />
 <code>if [ -d "$HOME/bin" ] ; then</code><br />
