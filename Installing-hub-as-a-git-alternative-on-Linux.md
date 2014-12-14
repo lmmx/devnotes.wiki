@@ -1,6 +1,6 @@
 The installation instructions for [`github/hub`](https://github.com/github/hub) don't consider the possibility that a developer might be using a Unix-like system not made by Apple :astonished: 
 
-At present, `hub` is a Ruby program suitable for `git` > v1.7.3 (most recent `git` version at time of writing is 1.9.1), but `hub` 2.x currently in "preview" is [powered by Go](https://github.com/github/hub/issues/475).
+`hub` is a Ruby program suitable for `git` > v1.7.3 (`git` version at time of writing = 1.9.1), but `hub` 2.x currently "in preview" is [powered by Go](https://github.com/github/hub/issues/475).
 
 ## The easy route
 
