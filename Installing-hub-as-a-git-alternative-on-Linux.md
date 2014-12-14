@@ -12,6 +12,7 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[m
 
 `gem install --user-install git-hub`
 
+<blockquote>
 `--user-install` only works if you have `~/.gem/ruby/{VERSION}/bin` in your PATH. If you don't you'll be told so, so [add this to your shell startup script](http://guides.rubygems.org/faqs/#user-install):
 
 `if which ruby >/dev/null && which gem >/dev/null; then`<br />
@@ -19,6 +20,7 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[m
 `fi`</code>
 
 ([This](http://stackoverflow.com/questions/2119064/sudo-gem-install-or-gem-install-and-gem-locations) is why you shouldn't use `sudo gem install ...`, the alternative is [RVM](http://stackoverflow.com/a/2119413/2668831))
+</blockquote>
 
 `hub hub standalone > /usr/bin/hub && chmod 755 /usr/bin/hub`
 
