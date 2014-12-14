@@ -46,4 +46,4 @@ This link may change, ([as it has recently](http://eoinoc.net/install-hub-github
 
 ### *Allez `hub`!*
 
-Go back to the [project guide](https://github.com/github/hub#readme) for things you can do with git's new "superpowers"
+`git clone <user>/<repo>` is really handy, but go back to the [project guide](https://github.com/github/hub#readme) for a comprehensive list of `git`'s new "superpowers".
