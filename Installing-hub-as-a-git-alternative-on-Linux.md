@@ -44,6 +44,6 @@ This link may change, ([as it has recently](http://eoinoc.net/install-hub-github
 <code>PATH="$HOME/bin:$PATH"</code><br />
 <code>fi</code>
 
-### Allez `hub`
+### *Allez `hub`!*
 
 Go back to the [project guide](https://github.com/github/hub#readme) for things you can do with git's new "superpowers"
