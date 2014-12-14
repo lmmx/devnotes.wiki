@@ -1,1 +1,1 @@
-Welcome to the devnotes wiki, where I'm leaving a few technical resolutions too obscure/boring for a blog, to help anyone searching the web for specific error messages etc.
+Welcome to the devnotes wiki, where I'm leaving a few technical resolutions too obscure/boring for a blog, but which might help anyone searching the web for specific error messages etc.
