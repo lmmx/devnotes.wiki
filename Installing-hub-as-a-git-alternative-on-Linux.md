@@ -6,7 +6,32 @@ After installation don't forget to add `eval "$(hub alias -s)"` to your startup 
 
 I also don't get why [others](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901) are creating and using a private `bin` under the user's home directory: it doesn't seem to be suggested in the hub README any more, so I've replaced it with the standard `/usr/bin` directory in the script below.
 
-### Standalone installation via `gem`
+### Standalone installation via `curl`
+
+This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), <strike>so I'd use the above Ruby script</strike> but it's way simpler than the Ruby setup. This should work for the Go release in `hub` v2.x too.
+
+`sudo curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
+`sudo chmod 755 /usr/bin/hub`
+
+#### Ubuntu path problem
+
+* Ubuntu users [need to edit `~/.profile`](http://eoinoc.net/install-hub-github-linux-mint/#comment-1042578844) to fix a path problem (see [eoinoc's guide](http://eoinoc.net/install-hub-github-linux-mint/) for details):
+
+ ><code># set PATH so it includes user's private bin if it exists</code><br />
+<code>if [ -d "$HOME/bin" ] ; then</code><br />
+<code>PATH="$HOME/bin:$PATH"</code><br />
+<code>fi</code>
+
+### *Allez `hub`!*
+
+`git clone <user>/<repo>` is really handy, but go back to the [project guide](https://github.com/github/hub#readme) for a comprehensive list of `git`'s new "superpowers".
+
+
+
+
+A bad idea:
+
+#### Standalone installation via `gem`
 
 If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[make life easy](http://www.rubydoc.info/gems/git-hub/1.3.0/frames#Standalone_via_RubyGems)</strike> take the scenic route to intallation with
 
@@ -27,23 +52,3 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[m
 > For `gems` < v1.3.2 [see here](https://www.jetbrains.com/ruby/webhelp/installing-and-uninstalling-gems.html)
 
 You could then choose to `gem uninstall git-hub` (the gem-accessible one is [slowed down by Ruby runtime](https://gist.github.com/defunkt/284823) and during installation a message appears, advising "heavy users" to steer clear).
-
-### Standalone installation via `curl`
-
-This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), <strike>so I'd use the above Ruby script</strike> but it's way simpler than the Ruby setup. This should work for the Go release in `hub` v2.x too.
-
-`sudo curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
-`sudo chmod 755 /usr/bin/hub`
-
-#### Ubuntu path problem
-
-* Ubuntu users [need to edit `~/.profile`](http://eoinoc.net/install-hub-github-linux-mint/#comment-1042578844) to fix a path problem (see [eoinoc's guide](http://eoinoc.net/install-hub-github-linux-mint/) for details):
-
- ><code># set PATH so it includes user's private bin if it exists</code><br />
-<code>if [ -d "$HOME/bin" ] ; then</code><br />
-<code>PATH="$HOME/bin:$PATH"</code><br />
-<code>fi</code>
-
-### *Allez `hub`!*
-
-`git clone <user>/<repo>` is really handy, but go back to the [project guide](https://github.com/github/hub#readme) for a comprehensive list of `git`'s new "superpowers".
