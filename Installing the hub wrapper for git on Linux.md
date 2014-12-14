@@ -12,11 +12,6 @@ Curl installation is cleaner than via the gem, and should work for the Go releas
 `sudo curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
 `sudo chmod 755 /usr/bin/hub`
 
- ><code># set PATH so it includes user's private bin if it exists</code><br />
-<code>if [ -d "$HOME/bin" ] ; then</code><br />
-<code>PATH="$HOME/bin:$PATH"</code><br />
-<code>fi</code>
-
 ### *Allez `hub`!*
 
 `git clone <user>/<repo>` is really handy, see the [project guide](https://github.com/github/hub#readme) for a comprehensive list of `git`'s new "superpowers".
