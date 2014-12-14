@@ -16,7 +16,7 @@ You could then choose to `gem uninstall git-hub` (the gem-accessible one is [slo
 
 ## The alternative route
 
-This link may change, (as it has in the past), so I'd use the above Ruby script. On the other hand, while it'll probably remain a functional gem, it'll need modifying for the Go release in `hub` 2.x (there'll probably be an equivalent).
+This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), so I'd use the above Ruby script. On the other hand, while it'll probably remain a functional gem, it'll need modifying for the Go release in `hub` 2.x (there'll probably be an equivalent).
 
 <code>
 curl https://hub.github.com/standalone -Lo ~/bin/hub
