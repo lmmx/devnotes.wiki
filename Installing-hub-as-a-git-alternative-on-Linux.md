@@ -20,6 +20,7 @@ This link may change, ([as it has recently](http://eoinoc.net/install-hub-github
 
 <code>
 curl https://hub.github.com/standalone -Lo ~/bin/hub
+
 chmod 755 ~/bin/hub
 </code>
 
@@ -28,7 +29,10 @@ chmod 755 ~/bin/hub
 * Ubuntu users [need to edit `~/.profile`](http://eoinoc.net/install-hub-github-linux-mint/#comment-1042578844) to fix a path problem (see [eoinoc's guide](http://eoinoc.net/install-hub-github-linux-mint/) for details):
 <code>
 # set PATH so it includes user's private bin if it exists
+
 if [ -d "$HOME/bin" ] ; then
+
 PATH="$HOME/bin:$PATH"
+
 fi
 </code>
