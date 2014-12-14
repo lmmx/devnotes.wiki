@@ -19,7 +19,7 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[m
 <code>    PATH="$(ruby -rubygems -e 'puts Gem.user_dir')/bin:$PATH"</code><br />
 <code>fi</code></code><br /><br />
 
-(<a href="http://stackoverflow.com/questions/2119064/sudo-gem-install-or-gem-install-and-gem-locations">This</a> is why you shouldn't use `sudo gem install ...`, the alternative is <a href="http://stackoverflow.com/a/2119413/2668831">RVM</a>)
+(<a href="http://stackoverflow.com/questions/2119064/sudo-gem-install-or-gem-install-and-gem-locations">This</a> is why you shouldn't use <code>sudo gem install ...</code>, the alternative is <a href="http://stackoverflow.com/a/2119413/2668831">RVM</a>)
 </blockquote>
 
 `hub hub standalone > /usr/bin/hub && chmod 755 /usr/bin/hub`
