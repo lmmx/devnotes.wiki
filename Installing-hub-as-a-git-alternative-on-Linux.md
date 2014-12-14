@@ -43,3 +43,4 @@ This link may change, ([as it has recently](http://eoinoc.net/install-hub-github
 <code>if [ -d "$HOME/bin" ] ; then</code><br />
 <code>PATH="$HOME/bin:$PATH"</code><br />
 <code>fi</code>
+</blockquote>
