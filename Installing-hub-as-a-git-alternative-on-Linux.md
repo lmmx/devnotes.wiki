@@ -2,7 +2,7 @@ The installation instructions for [`github/hub`](https://github.com/github/hub) 
 
 `hub` is a Ruby program suitable for `git` > v1.7.3 (`git` version at time of writing = 1.9.1), but `hub` 2.x currently "in preview" is [powered by Go](https://github.com/github/hub/issues/475).
 
-## The easy route
+## Standalone installation via `gem`
 
 If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can [make life easy](http://www.rubydoc.info/gems/git-hub/1.3.0/frames#Standalone_via_RubyGems) with
 
@@ -13,7 +13,7 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can [make life
 
 You could then choose to `gem uninstall git-hub` (the gem-accessible one is [slowed down by Ruby runtime](https://gist.github.com/defunkt/284823)).
 
-## The alternative route
+## Standalone installation via `curl`
 
 This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), so I'd use the above Ruby script. On the other hand, while it'll probably remain a functional gem, it'll need modifying for the Go release in `hub` 2.x (there'll probably be an equivalent).
 
