@@ -2,7 +2,8 @@ The installation instructions for [github/hub](https://github.com/github/hub) do
 
 hub is [currently] a Ruby program, suitable for git > v1.7.3 (git version at time of writing = 1.9.1). The next iteration of hub - version 2.x, "in preview" - is [powered by Go](https://github.com/github/hub/issues/475).
 
-After installation don't forget to add `eval "$(hub alias -s)"` to your startup script (`.bashrc`, `.bash_profile` *etc*) to have it alias over the git command. This outputs `alias git=hub`, and I've no idea why this isn't used instead of an `eval` statement...
+After installation don't forget to add `eval "$(hub alias -s)"` to your startup script (`.bashrc`, `.bash_profile` *etc*) to have it alias over the git command.
+> This simply outputs <code>alias git=hub</code>, I've no idea why it's recommended to be honest
 
 I also don't get why [others](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901) are creating and using a private `bin` under the user's home directory: it doesn't seem to be suggested in the hub README any more, so I've replaced it with the standard `/usr/bin` directory in the script below.
 
