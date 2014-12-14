@@ -4,6 +4,8 @@ The installation instructions for [`github/hub`](https://github.com/github/hub) 
 
 After installation don't forget to add `eval "$(hub alias -s)"` to your startup script (`.bashrc`, `.bash_profile` *etc*) to have it alias over the `git` command. This outputs `alias git=hub`, and I've no idea why this isn't used instead of an `eval` statement...
 
+I also don't get why [others](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901) are creating and using a private `bin`: it doesn't seem to be suggested in the hub README any more, so I've replaced it with the standard `/usr/bin` directory in the script below.
+
 ### Standalone installation via `gem`
 
 If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[make life easy](http://www.rubydoc.info/gems/git-hub/1.3.0/frames#Standalone_via_RubyGems)</strike> take the scenic route to intallation with
