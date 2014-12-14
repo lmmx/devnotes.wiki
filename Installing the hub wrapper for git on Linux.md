@@ -1,4 +1,4 @@
-The installation instructions for [github/hub](https://github.com/github/hub) don't consider developers not using Apple OSX / homebrew :astonished:
+The installation instructions for [github/hub](https://github.com/github/hub) don't consider developers not using Apple OSX / homebrew :astonished: You can install the Ruby gem and then sort of [install it through that](http://ruby-doc.org/gems/docs/h/hubflow-1.7.0/README_md.html#label-Standalone+via+RubyGems), but it gets awkward because of file permissions.
 
 hub is [currently] a Ruby program, suitable for git > v1.7.3 (git version at time of writing = 1.9.1). The next iteration of hub - version 2.x, "in preview" - is [powered by Go](https://github.com/github/hub/issues/475).
 
