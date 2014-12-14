@@ -34,7 +34,7 @@ A bad idea:
 
 #### Standalone installation via `gem`
 
-If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[make life easy](http://www.rubydoc.info/gems/git-hub/1.3.0/frames#Standalone_via_RubyGems)</strike> take the scenic route to intallation with
+If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[make life easy](http://www.rubydoc.info/gems/git-hub/1.3.0/frames#Standalone_via_RubyGems)</strike> take the scenic route to installation with
 
 `gem install --user-install git-hub`
 
