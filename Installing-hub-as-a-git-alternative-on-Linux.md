@@ -2,7 +2,7 @@ The installation instructions for [`github/hub`](https://github.com/github/hub) 
 
 `hub` is a Ruby program suitable for `git` > v1.7.3 (`git` version at time of writing = 1.9.1), but `hub` 2.x currently "in preview" is [powered by Go](https://github.com/github/hub/issues/475).
 
-After installation don't forget to add `eval "$(hub alias -s)"` to your startup script (`.bashrc`, `.bash_profile` *etc*) to have it alias over the `git` command.
+After installation don't forget to add `eval "$(hub alias -s)"` to your startup script (`.bashrc`, `.bash_profile` *etc*) to have it alias over the `git` command. This outputs `alias git=hub`, and I've no idea why this isn't used instead of an `eval` statement...
 
 ### Standalone installation via `gem`
 
