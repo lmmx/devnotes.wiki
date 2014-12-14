@@ -39,7 +39,7 @@ This link may change, ([as it has recently](http://eoinoc.net/install-hub-github
 
 * Ubuntu users [need to edit `~/.profile`](http://eoinoc.net/install-hub-github-linux-mint/#comment-1042578844) to fix a path problem (see [eoinoc's guide](http://eoinoc.net/install-hub-github-linux-mint/) for details):
 
-`# set PATH so it includes user's private bin if it exists`<br />
-`if [ -d "$HOME/bin" ] ; then`<br />
-`PATH="$HOME/bin:$PATH"`<br />
-`fi`
+<blockquote><code># set PATH so it includes user's private bin if it exists</code><br />
+<code>if [ -d "$HOME/bin" ] ; then</code><br />
+<code>PATH="$HOME/bin:$PATH"</code><br />
+<code>fi</code>
