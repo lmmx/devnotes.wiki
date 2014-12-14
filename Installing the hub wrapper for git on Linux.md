@@ -1,4 +1,4 @@
-The installation instructions for [github/hub](https://github.com/github/hub) don't consider developers not using Apple OSX / homebrew :astonished: You can install the Ruby gem and then sort of [install it through that](http://ruby-doc.org/gems/docs/h/hubflow-1.7.0/README_md.html#label-Standalone+via+RubyGems), but it gets awkward because of file permissions.
+The installation instructions for [github/hub](https://github.com/github/hub) don't consider developers not using Apple OSX / homebrew :astonished: You can install the Ruby gem and then [install it standalone through that](http://ruby-doc.org/gems/docs/h/hubflow-1.7.0/README_md.html#label-Standalone+via+RubyGems), but file permissions make matters awkward.
 
 After installation don't forget to add `eval "$(hub alias -s)"` to your startup script (`.bashrc`, `.bash_profile` *etc*) to have it alias over the git command.
 > This simply outputs <code>alias git=hub</code>. Presumably the idea's that if the program fails it won't succesfully assign the alias, so won't break your git
