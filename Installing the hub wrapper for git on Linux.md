@@ -7,7 +7,7 @@ I don't understand why [others](http://eoinoc.net/install-hub-github-linux-mint/
 
 ### Standalone installation via `curl`
 
-This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), <strike>so I'd try Ruby `gem` installation</strike> but it's cleaner than via the gem. This should work for the Go release in `hub` v2.x too.
+Curl installation is cleaner than via the gem, and should work for the Go release in `hub` v2.x too.
 
 `sudo curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
 `sudo chmod 755 /usr/bin/hub`
