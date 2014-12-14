@@ -12,7 +12,7 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can [make life
 
 > For `gems` < v1.3.2 [see here](https://www.jetbrains.com/ruby/webhelp/installing-and-uninstalling-gems.html)
 
-You can then `gem uninstall git-hub` (the gem-accessible one is [slowed down by Ruby runtime](https://gist.github.com/defunkt/284823)).
+You could then choose to `gem uninstall git-hub` (the gem-accessible one is [slowed down by Ruby runtime](https://gist.github.com/defunkt/284823)).
 
 ## The alternative route
 
