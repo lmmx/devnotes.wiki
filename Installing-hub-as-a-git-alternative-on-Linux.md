@@ -35,7 +35,7 @@ This link may change, ([as it has recently](http://eoinoc.net/install-hub-github
 `sudo curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
 `sudo chmod 755 /usr/bin/hub`
 
-### Ubuntu path problem
+#### Ubuntu path problem
 
 * Ubuntu users [need to edit `~/.profile`](http://eoinoc.net/install-hub-github-linux-mint/#comment-1042578844) to fix a path problem (see [eoinoc's guide](http://eoinoc.net/install-hub-github-linux-mint/) for details):
 
@@ -43,3 +43,7 @@ This link may change, ([as it has recently](http://eoinoc.net/install-hub-github
 <code>if [ -d "$HOME/bin" ] ; then</code><br />
 <code>PATH="$HOME/bin:$PATH"</code><br />
 <code>fi</code>
+
+### Voilà hub
+
+Go back to the [project guide](https://github.com/github/hub#readme) for things you can do with git's new "superpowers"
