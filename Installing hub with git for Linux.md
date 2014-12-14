@@ -40,7 +40,7 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[m
 `gem install --user-install git-hub`
 
 <blockquote>
-<code>--user-install</code> only works if you have <code>~/.gem/ruby/{VERSION}/bin</code> in your PATH. 
+<code>--user-install</code> only works if you have <code>~/.gem/ruby/{VERSION}/bin</code> in your PATH.<br /><br />
 
 If you don't you'll be told so, so <a href="http://guides.rubygems.org/faqs/#user-install">add this to your shell startup script</a>:<br /><br />
 
