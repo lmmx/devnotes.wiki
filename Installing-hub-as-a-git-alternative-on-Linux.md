@@ -16,6 +16,8 @@ If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can [make life
 `    PATH="$(ruby -rubygems -e 'puts Gem.user_dir')/bin:$PATH"`<br />
 `fi`</code>
 
+([This](http://stackoverflow.com/questions/2119064/sudo-gem-install-or-gem-install-and-gem-locations) is why you shouldn't use `sudo gem install ...`, the alternative is [RVM](http://stackoverflow.com/a/2119413/2668831))
+
 `hub hub standalone > /usr/bin/hub && chmod 755 /usr/bin/hub`
 
 > For `gems` < v1.3.2 [see here](https://www.jetbrains.com/ruby/webhelp/installing-and-uninstalling-gems.html)
