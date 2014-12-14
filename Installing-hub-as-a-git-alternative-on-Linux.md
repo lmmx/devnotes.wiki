@@ -6,7 +6,7 @@ After installation don't forget to add `eval "$(hub alias -s)"` to your startup 
 
 ### Standalone installation via `gem`
 
-If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can [make life easy](http://www.rubydoc.info/gems/git-hub/1.3.0/frames#Standalone_via_RubyGems) with
+If your Ruby `gems` version is > v1.3.2 (check with `gem -v`) you can <strike>[make life easy](http://www.rubydoc.info/gems/git-hub/1.3.0/frames#Standalone_via_RubyGems)</strike> install it the wrong way with
 
 `gem install --user-install git-hub`
 
@@ -26,7 +26,7 @@ You could then choose to `gem uninstall git-hub` (the gem-accessible one is [slo
 
 ### Standalone installation via `curl`
 
-This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), so I'd use the above Ruby script. On the other hand, while it'll probably remain a functional gem, it'll need modifying for the Go release in `hub` 2.x (there'll probably be an equivalent).
+This link may change, ([as it has recently](http://eoinoc.net/install-hub-github-linux-mint/#comment-1572344901)), <strike>so I'd use the above Ruby script</strike> but it's way simpler than the Ruby setup. This should work for the Go release in `hub` v2.x too.
 
 `curl https://hub.github.com/standalone -Lo /usr/bin/hub`<br />
 `chmod 755 /usr/bin/hub`
