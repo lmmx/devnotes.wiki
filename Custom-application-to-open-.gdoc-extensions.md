@@ -26,7 +26,7 @@
 ### **If this doesn't change anything**
 
 * Remove the line and from `/etc/mime.types` and [do it through XML](https://help.ubuntu.com/community/AddingMimeTypes#Another_way_to_add_a_MIME_Type)
-* `sudo vim /usr/share/mime/application/gdoc.xml`
+* `sudo vim /usr/share/mime/application/vnd.google-apps.document.xml`
 <blockquote>
 <pre>
 &lt;?xml version="1.0" encoding="utf-8"?>
@@ -35,6 +35,5 @@
 &lt;/mime-type>
 </pre>
 </blockquote>
-
 
 * Update the system: `sudo update-mime-database /usr/share/mime`
