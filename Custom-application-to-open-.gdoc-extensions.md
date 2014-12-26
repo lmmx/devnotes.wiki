@@ -11,6 +11,6 @@
 
 * First check `gdoc` doesn't have an associated mime-type: `grep 'gdoc' /etc/mime.types`
 * Add it if not: `sudo vim /etc/mime.types` (as per [this](http://askubuntu.com/questions/179865/how-do-i-change-the-mime-type-for-a-file))
- <blockquote>application/vnd.google-apps.document				gdoc</blockquote>
+ <blockquote><pre>application/vnd.google-apps.document				gdoc</pre></blockquote>
 * Set the `.desktop` file (and associated script) as default application for the new MimeType:
 `xdg-mime default gdocopen.desktop "application/vnd.google-apps.document"`
