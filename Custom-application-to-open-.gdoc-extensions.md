@@ -39,3 +39,5 @@
 * Update the system: `sudo update-mime-database /usr/share/mime`
 
 :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: doesn't bloody work
+
+* update-mime-database deletes the xml file every time and variations on `Exec=` commands fail
