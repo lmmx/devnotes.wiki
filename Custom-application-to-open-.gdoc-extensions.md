@@ -5,14 +5,14 @@
 
 ### Make an application to call it:
 * <small>`/usr/share/applications/gdocopen.desktop`</small>
-
+<pre>
     [Desktop Entry]
     Name=gdocopen
     Exec=google-chrome $(cut -d\" -f 4 %U)
     Terminal=false
     Type=Application
     MimeType=application/vnd.google-apps.document;
-
+</pre>
 ### Set as default
 
 * First check `gdoc` doesn't have an associated mime-type: `grep 'gdoc' /etc/mime.types`
