@@ -57,4 +57,5 @@ google-chrome "$gdocurl"
 * This works in the terminal, but fails when selected as default application in Nautilus
 * Changing MimeType in the .desktop file associated with the Nautilus application to `text/plain` doesn't change Nautilus seeing it as an executable text file. Not being able to change the MimeType is preventing this being as simple as a double-click
 * To open a `.gdoc` file you have to right click > Open with > gdocopen
-* The default is applied to all text/plain mimetype files, not just the extension as hoped. Awful
+* The default is applied to all text/plain mimetype files, not just the extension as hoped
+* **Change the default program for a plain text file back to a text editor**. For some reason this makes Google Docs appear in the Open With dialogue for .gdoc files
