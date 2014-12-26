@@ -3,11 +3,11 @@
 
 `.gdoc` files are converted to Word but the format is very simple
 
-    {"url": "<b>URL</b>", "resource_id": "document: <b>ID</b>" }
+    {"url": "URL", "resource_id": "document: ID" }
 
 in which the URL contains the ID:
 
-    https://docs.google.com/document/d/**ID**/edit?usp=docslist_api
+    https://docs.google.com/document/d/ID/edit?usp=docslist_api
 
 thus the files can be written knowing just the ID (`$ID`):
 
