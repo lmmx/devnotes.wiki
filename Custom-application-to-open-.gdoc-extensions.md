@@ -53,3 +53,6 @@
 gdocurl=$(cut -d\" -f 4 "$@")
 google-chrome "$gdocurl"
 </pre>
+
+* This works in the terminal, but fails when selected as default application in Nautilus
+* Changing MimeType in the .desktop file associated with the Nautilus application to `text/plain` sorts it
