@@ -37,3 +37,5 @@
 </blockquote>
 
 * Update the system: `sudo update-mime-database /usr/share/mime`
+
+:-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: doesn't bloody work
