@@ -25,6 +25,18 @@ for (i=0;i&lt;icons.length;i++) {
     }
 }
 console.log(thesedocs.join('\n'));
+// copy(thesedocs.join('\n'));
 </pre>
 
 The output can be pasted into tab-separated files for each folder, `gdoc-list.tsv`.
+
+<pre>
+for gdoclist in ./*/gdoc-list.tsv; do
+gdocdir=$(dirname "$gdoclist")
+while read gdocline; do
+  gdocTitle=$(echo "$gdocline" | cut -d $'\t' -f 1)
+  gdocID=$(echo "$gdocline" | cut -d $'\t' -f 2)
+  echo '{"url": "https://docs.google.com/document/d/'"$gdocID"'/edit?usp=docslist_api", "resource_id": "document: "'"$gdocID"'" }' > "$gdocdir/$gdocTitle".gdoc;
+done <"$gdoclist"
+done
+</pre>
