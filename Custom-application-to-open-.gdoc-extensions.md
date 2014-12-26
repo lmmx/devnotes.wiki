@@ -40,4 +40,5 @@
 
 :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: :-1: doesn't bloody work
 
-* update-mime-database deletes the xml file every time and variations on `Exec=` commands fail
+* `update-mime-database` deletes the xml file every time and variations on `Exec=` commands fail
+* `file --mime-type -b ./GoogleDrive/University/{FILE}.gdoc` remains `text/plain`
