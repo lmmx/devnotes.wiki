@@ -12,4 +12,19 @@ thus the files can be written knowing just the ID (`$ID`):
 
 The files in a folder can be Javascript-parsed with:
 
-<script src="https://gist.github.com/lmmx/0427b7540b496c70ea5c.js"></script>
+<pre>
+icons = document.querySelectorAll('div[aria-label*="Google Docs"][class="k-u-P-m"]');
+var TitleRegEx = new RegExp("Google\ Docs$","g")
+var thesedocs = [];
+for (i=0;i&lt;icons.length;i++) {
+    if (icons[i].parentNode.parentNode.parentNode.parentNode.parentNode.getAttribute('aria-label') == "Folder list view") {
+    	var thisdoc =['',''];
+    	thisdoc[0] = icons[i].getAttribute('aria-label').replace(TitleRegEx, "").trim();
+    	thisdoc[1] = icons[i].getAttribute('data-id');
+    	thesedocs.push(thisdoc.join('\t'));
+    }
+}
+console.log(thesedocs.join('\n'));
+</pre>
+
+The output can be pasted into tab-separated files for each folder, `gdoc-list.tsv`.
