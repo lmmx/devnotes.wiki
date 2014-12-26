@@ -20,3 +20,5 @@ Google Drive now downloads `.gdoc` extension Docs files as docx. This is pretty 
   * The `-q` (= `--query`) flag executes a [`files.list`](https://developers.google.com/drive/web/search-parameters) API search clause
 
 **Result**: :-1: can't access (i.e. list) Google Docs files for some reason!
+
+* [GitHub issue: gdrive doesn't show Google Docs #36](https://github.com/prasmussen/gdrive/issues/36)
