@@ -7,7 +7,7 @@
 
     [Desktop Entry]
     Name=gdocopen
-    Exec=/usr/bin/gdocopen.sh %U
+    Exec=google-chrome $(cut -d\" -f 4 %U)
     Terminal=false
     Type=Application
     MimeType=application/vnd.google-apps.document;
