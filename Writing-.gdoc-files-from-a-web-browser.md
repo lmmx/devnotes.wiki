@@ -39,8 +39,8 @@ gdocdir=$(dirname "$gdoclist")
 while read gdocline; do
   gdocTitle=$(echo "$gdocline" | cut -d $'\t' -f 1)
   gdocID=$(echo "$gdocline" | cut -d $'\t' -f 2)
-  echo '{"url": "https://docs.google.com/document/d/'"$gdocID"'/edit?usp=docslist_api", "resource_id": "document: "'"$gdocID"'" }' > "$gdocdir/$gdocTitle".gdoc;
-done <"$gdoclist"
+  echo '{"url": "https://docs.google.com/document/d/'"$gdocID"'/edit?usp=docslist_api", "resource_id": "document: "'"$gdocID"'" }' &gt; "$gdocdir/$gdocTitle".gdoc;
+done &lt;"$gdoclist"
 done
 </pre>
 
