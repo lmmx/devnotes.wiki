@@ -14,6 +14,8 @@
     Type=Application
     MimeType=application/vnd.google-apps.document;
 </pre>
+* Update the system: `sudo update-mime-database /usr/share/mime`
+
 ### Set as default
 
 * First check `gdoc` doesn't have an associated mime-type: `grep 'gdoc' /etc/mime.types`
