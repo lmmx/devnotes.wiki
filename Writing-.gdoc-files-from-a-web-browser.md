@@ -8,4 +8,4 @@ in which the URL contains the ID:
 
 thus the files can be written knowing just the ID (`$ID`):
 
-   {"url": "https://docs.google.com/document/d/`$ID`/edit?usp=docslist_api", "resource_id": "document: `$ID`" }
+    {"url": "https://docs.google.com/document/d/`$ID`/edit?usp=docslist_api", "resource_id": "document: `$ID`" }
