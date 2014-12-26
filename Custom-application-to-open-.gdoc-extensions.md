@@ -1,4 +1,9 @@
-### /usr/share/applications/gdocopen.desktop
+### Make a parsing script: `/usr/bin/gdocopen.sh`
+
+* `cut -d\" -f 4` is the URL, just pass it to `google-chrome`
+<blockquote><pre>google-chrome $(cut -d\" -f 4 "$@")</pre></blockquote>
+
+### Make an application to call it: `/usr/share/applications/gdocopen.desktop`
 
     [Desktop Entry]
     Name=gdocopen
