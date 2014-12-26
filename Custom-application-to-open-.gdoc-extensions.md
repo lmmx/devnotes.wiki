@@ -42,3 +42,14 @@
 
 * `update-mime-database` deletes the xml file every time and variations on `Exec=` commands fail
 * `file --mime-type -b ./GoogleDrive/University/{FILE}.gdoc` remains `text/plain`
+
+### Retry application rather than MimeType
+
+* `sudo ln -s /usr/bin/gdocopen.sh /usr/bin/gdocopen`
+
+<pre>
+#!/bin/bash
+
+gdocurl=$(cut -d\" -f 4 "$@")
+google-chrome "$gdocurl"
+</pre>
