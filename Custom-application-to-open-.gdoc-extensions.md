@@ -5,12 +5,12 @@
     Exec=/usr/bin/gdocopen.sh %U
     Terminal=false
     Type=Application
-    MimeType=text/plain;
+    MimeType=application/vnd.google-apps.document;
 
 ### Set as default
 
 * First check `gdoc` doesn't have an associated mime-type: `grep 'gdoc' /etc/mime.types`
 * Add it if not: `sudo vim /etc/mime.types` (as per [this](http://askubuntu.com/questions/179865/how-do-i-change-the-mime-type-for-a-file))
   * <pre>application/vnd.google-apps.document				gdoc</pre>
-  * 
-``
+* Set the `.desktop` file (and associated script) as default application for the new MimeType:
+`xdg-mime default gdocopen.desktop "application/vnd.google-apps.document"`
