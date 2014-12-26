@@ -10,4 +10,13 @@ Google Drive now downloads `.gdoc` extension Docs files as docx. This is pretty 
   * You now have to run `drive-linux-amd64`, which provides a URL. Open it and enter verification code ([OAuth2](http://oauth.net/2/))
   * Symlink it: `sudo ln -s /usr/local/bin/drive-linux-amd64 /usr/local/bin/drive`
   * `drive` should now be a functional terminal command
-* 
+* Assuming unique folder names you can list the contents of a folder with e.g.
+
+`fileid=$(drive list -nt "Gene reg & disease" | cut -d ' ' -f 1)`
+`drive list -nq "'$fileid' in parents"`
+
+  * The `-n` flag suppresses headers (the first space-separated field is file ID, which is passed to the info command)
+  * The `-t` (= `--title`) flag finds a file by title (hence must be uniquely named)
+  * The `-q` (= `--query`) flag executes a [`files.list`](https://developers.google.com/drive/web/search-parameters) API search clause
+
+**Result**: :-1: can't access (i.e. list) Google Docs files for some reason!
