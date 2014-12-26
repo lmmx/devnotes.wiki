@@ -1,6 +1,6 @@
 Google Drive now downloads Google Docs `.gdoc` files as Microsoft Word `.docx`. This is useless as the conversion doesn't work very well, but at present there's not an option to turn the conversion off as for uploads.
 
-* Docs can be retained in the original format (`.gdoc`) and opened in the browser, as on Chrome OS, [with custom Nautilus/`.desktop` setup](https://github.com/lmmx/devnotes/wiki/Custom-application-to-open-.gdoc-extensions)
+* Docs can be retained in the original format and opened in the browser, as on Chrome OS, [with custom Nautilus/`.desktop` application](https://github.com/lmmx/devnotes/wiki/Custom-application-to-open-.gdoc-extensions)
 * Not possible to [download Docs via Drive cli](https://github.com/lmmx/devnotes/wiki/Google-drive-gdoc-download-conversion-workaround)
 
 `.gdoc` files are converted to Word but the format is very simple
