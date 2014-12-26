@@ -1,7 +1,7 @@
 ### Make a parsing script: `/usr/bin/gdocopen.sh`
 
 * `cut -d\" -f 4` is the URL, just pass it to `google-chrome`
-<blockquote><pre>google-chrome $(cut -d\" -f 4 "$@")</pre></blockquote>
+<pre>google-chrome $(cut -d\" -f 4 "$@")</pre>
 * Make it executable: `chmod +x /usr/bin/gdocopen.sh`
 
 ### Make an application to call it:
