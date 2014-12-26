@@ -55,4 +55,4 @@ google-chrome "$gdocurl"
 </pre>
 
 * This works in the terminal, but fails when selected as default application in Nautilus
-* Changing MimeType in the .desktop file associated with the Nautilus application to `text/plain` sorts it
+* Changing MimeType in the .desktop file associated with the Nautilus application to `text/plain` doesn't change Nautilus seeing it as an executable text file. Not being able to change the MimeType is preventing this being as simple as a double-click
