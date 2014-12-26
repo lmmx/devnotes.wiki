@@ -3,7 +3,8 @@
 * `cut -d\" -f 4` is the URL, just pass it to `google-chrome`
 <blockquote><pre>google-chrome $(cut -d\" -f 4 "$@")</pre></blockquote>
 
-### Make an application to call it: <small>`/usr/share/applications/gdocopen.desktop`</small>
+### Make an application to call it:
+* <small>`/usr/share/applications/gdocopen.desktop`</small>
 
     [Desktop Entry]
     Name=gdocopen
