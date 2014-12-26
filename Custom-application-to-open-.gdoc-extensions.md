@@ -14,7 +14,6 @@
     Type=Application
     MimeType=application/vnd.google-apps.document;
 </pre>
-* Update the system: `sudo update-mime-database /usr/share/mime`
 
 ### Set as default
 
@@ -23,3 +22,19 @@
  <blockquote><pre>application/vnd.google-apps.document				gdoc</pre></blockquote>
 * Set the `.desktop` file (and associated script) as default application for the new MimeType:
 `xdg-mime default gdocopen.desktop "application/vnd.google-apps.document"`
+
+### **If this doesn't change anything**
+
+* Remove the line and from `/etc/mime.types` and [do it through XML](https://help.ubuntu.com/community/AddingMimeTypes#Another_way_to_add_a_MIME_Type)
+* `sudo vim /usr/share/mime/application/gdoc.xml`
+<blockquote>
+<pre>
+&lt;?xml version="1.0" encoding="utf-8"?>
+&lt;mime-type xmlns="http://www.freedesktop.org/standards/shared-mime-info" type="application/vnd.google-apps.document">
+  &lt;glob pattern="*.gdoc"/>
+&lt;/mime-type>
+</pre>
+</blockquote>
+
+
+* Update the system: `sudo update-mime-database /usr/share/mime`
