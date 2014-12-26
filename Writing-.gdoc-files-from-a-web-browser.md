@@ -53,4 +53,4 @@ All files are now back where they should be.
 * download whole folders as zip,
 * delete the .docx converted documents
 * run the above Javascript/shell scripts
-* `gdoc` files now back in folders as normal and open as expected
+* `gdoc` files now back in folders as normal and open as expected with [a custom application](https://github.com/lmmx/devnotes/wiki/Custom-application-to-open-.gdoc-extensions)
