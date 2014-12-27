@@ -59,3 +59,4 @@ google-chrome "$gdocurl"
 * To open a `.gdoc` file you have to right click > Open with > gdocopen
 * The default is applied to all text/plain mimetype files, not just the extension as hoped
 * **Change the default program for a plain text file back to a text editor**. For some reason this makes Google Docs appear in the Open With dialogue for .gdoc files
+![](http://i.imgur.com/CfXNbWI.jpg)
