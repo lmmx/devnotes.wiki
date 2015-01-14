@@ -13,3 +13,5 @@ Intel i7, see `lspci` for more details on driver specs.
 See:
 * [mdm/Cinna. freezing problem](unix.stackexchange.com/questions/115161/help-with-diagnosing-a-mdm-cinnamon-freezing-problem) on Unix Stack Exchange
 * [intel i915](ubuntuforums.org/showthread.php?t=2208072) on Ubuntu forums
+
+*Maybe of note: was using a gif as a screensaver of sorts, left it open. Are unviewed tabs still rendered ∴ able to take up graphics power?*
