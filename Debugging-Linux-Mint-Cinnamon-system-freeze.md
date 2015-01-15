@@ -15,3 +15,7 @@ See:
 * [intel i915](ubuntuforums.org/showthread.php?t=2208072) on Ubuntu forums
 
 *Maybe of note: was using a gif as a screensaver of sorts, left it open. Are unviewed tabs still rendered ∴ able to take up graphics power?*
+
+**Next occurrence:** No VLC open (I'm pretty sure), just a few pdf's (evince) and a handful of Chrome tabs.
+
+* No log messsage...
