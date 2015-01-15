@@ -19,3 +19,4 @@ See:
 **Next occurrence:** No VLC open (I'm pretty sure), just a few pdf's (evince) and a handful of Chrome tabs.
 
 * No log messsage...
+* Seemingly only logs a message in the instances of a temporary freeze. In this case it wasn't able to get out of it, and had to be hard reset [power off] - no idea where to look but `drm stuck on render ring` gives some hint
