@@ -6,3 +6,12 @@
   * `sudo pip3 install numpy`
   * `sudo cp -r /usr/local/lib/python3.4/dist-packages/num* /usr/share/blender/scripts/modules/`
     * apparently also works in `.../addons/modules`
+
+Example usage:
+
+<pre>
+import blmol
+m = blmol.Molecule()
+m.read_pdb('/home/louis/Downloads/3SIG.pdb')
+m.draw_atoms()
+</pre>
