@@ -4,6 +4,5 @@
   * `sudo apt-get install python3.4`
   * `sudo apt-get install python3-pip`
   * `sudo pip3 install numpy`
-  * `sudo chmod +www /usr/share/blender/scripts/modules/`
   * `sudo cp -r /usr/local/lib/python3.4/dist-packages/num* /usr/share/blender/scripts/modules/`
     * apparently also works in `.../addons/modules`
