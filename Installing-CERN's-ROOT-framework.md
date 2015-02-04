@@ -106,4 +106,4 @@ biocLite("xps")
 and it works :-)
 
 * It's also possible to download from source and bypass Bioconductor by running `R CMD INSTALL xps_1.26.0.tar.gz`
-* *RootTalk* forum (including a [ROOT Support](https://root.cern.ch/phpBB3/viewforum.php?f=3&sid=ee0ac21adce1abf0a7af81ca81f1fd28) forum): https://root.cern.ch/phpBB3/
+* *RootTalk* Discussion Forums (including a [ROOT Support](https://root.cern.ch/phpBB3/viewforum.php?f=3&sid=ee0ac21adce1abf0a7af81ca81f1fd28) forum): https://root.cern.ch/phpBB3/
