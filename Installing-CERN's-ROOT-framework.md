@@ -55,3 +55,7 @@ wget https://root.cern.ch/root/html/TFriendElement.h
 ... and at that point it wasn't a missing file that stopped the compile anymore, rather warnings appeared that variables were redefined and then the `TMath.h` threw errors about "*** does not name a type".
 
 I assume this means the version I got (the most recent) was stable, but incomplete or changed (as in, it now omits these 5 files in favour of doing things differently, and that's why adding them back in manually trips the compile process up).
+
+### Removing Ubuntu's version of ROOT
+
+`sudo apt-get purge root-system root-system-bin root-system-common`
