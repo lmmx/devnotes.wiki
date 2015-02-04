@@ -20,7 +20,7 @@ sudo apt-get install t1-xfree86-nonfree ttf-xfree86-nonfree ttf-xfree86-nonfree-
 ## Installation
 
 * <strike>Find the pro (production) version number on [root.cern.ch](https://root.cern.ch/drupal/content/downloading-root)</strike>
-  * The developer of `xps` recommends [5.34.24](ftp://root.cern.ch/root/root_v5.34.24.source.tar.gz)
+  * The developer of `xps` recommends [5.34.24](ftp://root.cern.ch/root/root_v5.34.24.source.tar.gz) as of February 4th 2015
 * Get the `source.tar.gz` file at http://root.cern.ch/download/root_v*****.source.tar.gz
 * Do not install in `/usr/` directory (`xps` developer advice via email)
 
