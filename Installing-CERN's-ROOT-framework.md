@@ -38,9 +38,9 @@ where N is the number of CPU cores on your machine (`cat /proc/cpuinfo | grep 'c
   `sudo mkdir /usr/include/freetype && sudo cp /usr/include/freetype2/freetype.h /usr/include/freetype/freetype.h`
   * **If you're uninstalling don't forget to take this out too**
 
-## Continued compile failure - manual resolution
+## Continued compile failure - manual investigation (don't try this)
 
-The compilation of `xps` module from Bioconductor continued to fail for me, unable to find certain components of `ROOT`, so I manually added them. Check the relevant folders to your installation with `whereis root` after installing, or `whereis root | ls` to list the folder contents of the directory this command provides too, `/usr/include/root`.
+<blockquote>The compilation of `xps` module from Bioconductor continued to fail for me, unable to find certain components of `ROOT`, so I manually added them. Check the relevant folders to your installation with `whereis root` after installing, or `whereis root | ls` to list the folder contents of the directory this command provides too, `/usr/include/root`.
 
 For me, the remaining files to download were `TMath.h`, `TRandom.h`, `TBranch.h`, `TLeaf.h`, `TFriendElement.h`, ...
 
@@ -57,6 +57,8 @@ wget https://root.cern.ch/root/html/TFriendElement.h
 ... and at that point it wasn't a missing file that stopped the compile anymore, rather warnings appeared that variables were redefined and then the `TMath.h` threw errors about "*** does not name a type".
 
 I assume this meant the version I got (the most recent) was stable, but incomplete or changed (as in, it now omits these 5 files in favour of doing things differently, and that's why adding them back in manually trips the compile process up). Possibly why 5.34.24 is recommended despite v6 being labelled Pro(duction)
+**Edit:** the xps [README](www.bioconductor.org/packages/release/bioc/readmes/xps/README) explains the binary was compiled with 5.34.x so that's why v6 doesn't work
+</blockquote>
 
 ### Removing Ubuntu's version of ROOT solves `ld` errors in `make`
 
