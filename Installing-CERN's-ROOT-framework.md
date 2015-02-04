@@ -42,8 +42,10 @@ where N is the number of CPU cores on your machine (`cat /proc/cpuinfo | grep 'c
 
 <blockquote>The compilation of <code>xps</code> module from Bioconductor continued to fail for me, unable to find certain components of <code>ROOT</code>, so I manually added them. Check the relevant folders to your installation with <code>whereis root</code> after installing, or <code>whereis root | ls</code> to list the folder contents of the directory this command provides too, <code>/usr/include/root</code>.
 
+<br /><br />
 For me, the remaining files to download were <code>TMath.h</code>, <code>TRandom.h</code>, <code>TBranch.h</code>, <code>TLeaf.h</code>, <code>TFriendElement.h</code>, ...
 
+<br /><br />
 <pre>
 sudo -i
 cd /usr/include/root
@@ -53,11 +55,12 @@ wget https://root.cern.ch/root/html/TBranch.h
 wget https://root.cern.ch/root/html/TLeaf.h
 wget https://root.cern.ch/root/html/TFriendElement.h
 </pre>
-
+<br />
 ... and at that point it wasn't a missing file that stopped the compile anymore, rather warnings appeared that variables were redefined and then the <code>TMath.h</code> threw errors about "*** does not name a type".
 
+<br /><br />
 I assume this meant the version I got (the most recent) was stable, but incomplete or changed (as in, it now omits these 5 files in favour of doing things differently, and that's why adding them back in manually trips the compile process up). Possibly why 5.34.24 is recommended despite v6 being labelled Pro(duction)
-
+<br /><br />
 <strong>Edit:</strong> the xps [README](www.bioconductor.org/packages/release/bioc/readmes/xps/README) explains the binary was compiled with 5.34.x so that's why v6 doesn't work
 </blockquote>
 
