@@ -33,3 +33,23 @@ where N is the number of CPU cores on your machine (`cat /proc/cpuinfo | grep 'c
 
 * For Ubuntu 14.04 run:
   `sudo mkdir /usr/include/freetype && sudo cp /usr/include/freetype2/freetype.h /usr/include/freetype/freetype.h`
+
+## Continued compile failure - manual resolution
+
+The compilation of `xps` module from Bioconductor continues to fail for me, unable to find certain components of `ROOT`, so I manually added them. Check the relevant folders to your installation with `whereis root` after installing, or `whereis root | ls` to list the folder contents of the directory this command provides too, `/usr/include/root`.
+
+For me, the remaining files to download were `TMath.h`, `TRandom.h`, `TBranch.h`, `TLeaf.h`, `TFriendElement.h`, ...
+
+<pre>
+sudo -i
+cd /usr/include/root
+wget https://root.cern.ch/root/html/TMath.h
+wget https://root.cern.ch/root/html/TRandom.h
+wget https://root.cern.ch/root/html/TBranch.h
+wget https://root.cern.ch/root/html/TLeaf.h
+wget https://root.cern.ch/root/html/TFriendElement.h
+</pre>
+
+... and at that point it wasn't a missing file that stopped the compile anymore, rather warnings appeared that variables were redefined and then the `TMath.h` threw errors about "*** does not name a type".
+
+I assume this means the version I got (the most recent) was stable, but incomplete or changed (as in, it now omits these 5 files in favour of doing things differently, and that's why adding them back in manually trips the compile process up).
