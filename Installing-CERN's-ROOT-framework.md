@@ -38,7 +38,7 @@ where N is the number of CPU cores on your machine (`cat /proc/cpuinfo | grep 'c
   `sudo mkdir /usr/include/freetype && sudo cp /usr/include/freetype2/freetype.h /usr/include/freetype/freetype.h`
   * **If you're uninstalling don't forget to take this out too**
 
-## Continued compile failure - manual provision of 'missing' files <br/><sup>(don't try this!)</sup>
+## Continued compile debug - manual provision of 'missing' files <br/><sup>(don't try this!)</sup>
 
 <blockquote>The compilation of `xps` module from Bioconductor continued to fail for me, unable to find certain components of `ROOT`, so I manually added them. Check the relevant folders to your installation with `whereis root` after installing, or `whereis root | ls` to list the folder contents of the directory this command provides too, `/usr/include/root`.
 
