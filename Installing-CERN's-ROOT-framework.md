@@ -26,8 +26,8 @@ sudo apt-get install t1-xfree86-nonfree ttf-xfree86-nonfree ttf-xfree86-nonfree-
 
 <pre>
 gzip -dc root_v5.34.24.source.tar.gz | tar -xf -
-mv root /opt/root
-cd /opt/root
+mv root ~
+cd ~/root
 ./configure --all
 make -j N
 </pre>
@@ -36,10 +36,11 @@ where N is the number of CPU cores on your machine (`cat /proc/cpuinfo | grep 'c
 
 * For Ubuntu 14.04 run:
   `sudo mkdir /usr/include/freetype && sudo cp /usr/include/freetype2/freetype.h /usr/include/freetype/freetype.h`
+  * **If you're uninstalling don't forget to take this out too**
 
 ## Continued compile failure - manual resolution
 
-The compilation of `xps` module from Bioconductor continues to fail for me, unable to find certain components of `ROOT`, so I manually added them. Check the relevant folders to your installation with `whereis root` after installing, or `whereis root | ls` to list the folder contents of the directory this command provides too, `/usr/include/root`.
+The compilation of `xps` module from Bioconductor continued to fail for me, unable to find certain components of `ROOT`, so I manually added them. Check the relevant folders to your installation with `whereis root` after installing, or `whereis root | ls` to list the folder contents of the directory this command provides too, `/usr/include/root`.
 
 For me, the remaining files to download were `TMath.h`, `TRandom.h`, `TBranch.h`, `TLeaf.h`, `TFriendElement.h`, ...
 
@@ -55,7 +56,7 @@ wget https://root.cern.ch/root/html/TFriendElement.h
 
 ... and at that point it wasn't a missing file that stopped the compile anymore, rather warnings appeared that variables were redefined and then the `TMath.h` threw errors about "*** does not name a type".
 
-I assume this means the version I got (the most recent) was stable, but incomplete or changed (as in, it now omits these 5 files in favour of doing things differently, and that's why adding them back in manually trips the compile process up).
+I assume this meant the version I got (the most recent) was stable, but incomplete or changed (as in, it now omits these 5 files in favour of doing things differently, and that's why adding them back in manually trips the compile process up). Possibly why 5.34.24 is recommended despite v6 being labelled Pro(duction)
 
 ### Removing Ubuntu's version of ROOT solves `ld` errors in `make`
 
@@ -65,6 +66,7 @@ I assume this means the version I got (the most recent) was stable, but incomple
 Rerunning make with config as `./configure --prefix=/home/louis/` works!
 
 * I think the prefix flag is equivalent to setting the `ROOTSYS` variable before `make` (I was using multiple guides and forgot to set it, but it worked regardless)
+* The [CERN ROOT installation from source page](https://root.cern.ch/drupal/content/installing-root-source) notes that `make install` is a NOOP... but it isn't installed unless you run this after `make`, so do it anyway
 
 <pre>
 ...?
