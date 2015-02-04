@@ -96,3 +96,5 @@ I'd expect biocLite('xps') to fail as the binary was created with ROOT v.5.34.05
 source("http://bioconductor.org/biocLite.R")
 biocLite("xps")
 </pre>
+
+and it works :-)
