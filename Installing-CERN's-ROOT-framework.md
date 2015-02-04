@@ -38,7 +38,7 @@ where N is the number of CPU cores on your machine (`cat /proc/cpuinfo | grep 'c
   `sudo mkdir /usr/include/freetype && sudo cp /usr/include/freetype2/freetype.h /usr/include/freetype/freetype.h`
   * **If you're uninstalling don't forget to take this out too**
 
-## Continued compile failure - manual investigation (don't try this)
+## Continued compile failure - manual provision of 'missing' files <br/><sup>(don't try this!)</sup>
 
 <blockquote>The compilation of `xps` module from Bioconductor continued to fail for me, unable to find certain components of `ROOT`, so I manually added them. Check the relevant folders to your installation with `whereis root` after installing, or `whereis root | ls` to list the folder contents of the directory this command provides too, `/usr/include/root`.
 
@@ -60,15 +60,15 @@ I assume this meant the version I got (the most recent) was stable, but incomple
 **Edit:** the xps [README](www.bioconductor.org/packages/release/bioc/readmes/xps/README) explains the binary was compiled with 5.34.x so that's why v6 doesn't work
 </blockquote>
 
-### Removing Ubuntu's version of ROOT solves `ld` errors in `make`
+### Removing Ubuntu's version of ROOT resolves `ld` errors in `make`
 
 `sudo apt-get purge root-system root-system-bin root-system-common`
 `export ROOTSYS=/home/louis/root`
 
-Rerunning make with config as `./configure --prefix=/home/louis/` works!
+Rerunning make with config as `./configure --prefix=/home/louis/` works
 
 * I think the prefix flag is equivalent to setting the `ROOTSYS` variable before `make` (I was using multiple guides and forgot to set it, but it worked regardless)
-* The [CERN ROOT installation from source page](https://root.cern.ch/drupal/content/installing-root-source) notes that `make install` is a NOOP... but it isn't installed unless you run this after `make`, so do it anyway
+* The [CERN ROOT installation from source page](https://root.cern.ch/drupal/content/installing-root-source) notes that `make install` is a "[NOOP](https://en.wikipedia.org/wiki/NOP)"... but it isn't installed unless you run this after `make`, so do it anyway
 
 Last step is to add $ROOTSYS/bin to PATH - add `source ~/bin/thisroot.sh` to your `~/.bashrc` (assuming your .bashrc is already sourced in new terminals)
 
@@ -92,11 +92,11 @@ If no errors appear, ROOT is working.
 
 ## Installing `xps`
 
-I'd expect biocLite('xps') to fail as the binary was created with ROOT v.5.34.05 ? But this was recommended by the maintainer so attempt anyway:
+I'd expect biocLite('xps') to fail as the binary was created with ROOT v.5.34.05... but the v5.34.24 was recommended by the maintainer so attempt it anyway:
 
 <pre>
 source("http://bioconductor.org/biocLite.R")
 biocLite("xps")
 </pre>
 
-and it works :-)
+and yeah, it works :-)
