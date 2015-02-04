@@ -103,4 +103,6 @@ source("http://bioconductor.org/biocLite.R")
 biocLite("xps")
 </pre>
 
-and yeah, it works :-)
+and it works :-)
+
+* It's also possible to download from source and bypass Bioconductor by running `R CMD INSTALL xps_1.26.0.tar.gz`
