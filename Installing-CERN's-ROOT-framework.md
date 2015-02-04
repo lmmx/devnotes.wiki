@@ -68,6 +68,31 @@ Rerunning make with config as `./configure --prefix=/home/louis/` works!
 * I think the prefix flag is equivalent to setting the `ROOTSYS` variable before `make` (I was using multiple guides and forgot to set it, but it worked regardless)
 * The [CERN ROOT installation from source page](https://root.cern.ch/drupal/content/installing-root-source) notes that `make install` is a NOOP... but it isn't installed unless you run this after `make`, so do it anyway
 
+Last step is to add $ROOTSYS/bin to PATH - add `source ~/bin/thisroot.sh` to your `~/.bashrc` (assuming your .bashrc is already sourced in new terminals)
+
+* For me, `ROOTSYS` is now set in shells. [The xps README](http://www.bioconductor.org/packages/release/bioc/readmes/xps/README) suggests you set it, but PATH isn't, so I proceeded to add the following to my .bashrc:
+
 <pre>
-...?
+export PATH=$ROOTSYS/bin:$PATH
+export LD_LIBRARY_PATH=$ROOTSYS/lib:$LD_LIBRARY_PATH
+</pre>
+
+`ROOT` should now be operational, and able to compile `xps`...
+
+* For some reason LD_LIBRARY_PATH doesn't get set but PATH does...? .bashrc is otherwise all working as expected
+
+<pre>cd $ROOTSYS/tutorials`
+root
+root [0] .x demos.C
+</pre>
+
+If no errors appear, ROOT is working.
+
+## Installing `xps`
+
+I'd expect biocLite('xps') to fail as the binary was created with ROOT v.5.34.05 ? But this was recommended by the maintainer so attempt anyway:
+
+<pre>
+source("http://bioconductor.org/biocLite.R")
+biocLite("xps")
 </pre>
