@@ -4,6 +4,14 @@ A recent conference streamed its videos online, but not within a service like Yo
 
 Streaming a video in Google Chrome generates flv files automatically on your local machine, which can be accessed simply. I read a blog post describing how Chrome's flash player (pepper) can be accessed from the command line on unix machines, from a store which is deliberately made to appear empty.
 
+* [This](http://liori.jogger.pl/2010/11/08/getting-flash-videos-from-almost-deleted-files/) wasn't the post, but describes how they're "almost deleted"
+
 While completing other work, I left all videos from this conference streaming - note that they must be left uninterrupted, and set to the highest quality where available. Skipping will create fragmented flv cache files.
 
-< How to download from process ID >
+## Find the PID of Chrome's flash plugin
+
+`ps ax | grep -i chrome | grep -i flash` <sup>[via](http://superuser.com/a/286116/244556)</sup>
+
+<pre>16452 ?        Sl    19:29 /opt/google/chrome/chrome --type=ppapi --channel=[not needed] --ppapi-flash-args --lang=en-GB</pre>
+
+The flash plugin used to be `libgcflashplayer` but is now `ppapi` (*Pepper Plugin API*).
