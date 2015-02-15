@@ -14,4 +14,14 @@ While completing other work, I left all videos from this conference streaming - 
 
 <pre>16452 ?        Sl    19:29 /opt/google/chrome/chrome --type=ppapi --channel=[not needed] --ppapi-flash-args --lang=en-GB</pre>
 
-The flash plugin used to be `libgcflashplayer` but is now `ppapi` (*Pepper Plugin API*).
+The flash plugin used to be `libgcflashplayer` but is now `ppapi` <small>(*Pepper Plugin API*)</small>. In my case the process ID (pid) is 16452:
+
+`sudo ls -al /proc/16452/fd` will show all symbolic links, including those '*deleted*', so grep them:
+
+```bash
+sudo ls -al /proc/16452/fd | grep 'deleted'
+```
+
+Each symlink is a number (seemingly below 100), pointing at `/run/shm/.com.google.Chrome.{6_character_alphanumeric_code}`, all marked `(deleted)`.
+
+`sudo cp /proc/{pid}/fd/{fileno} ~/Desktop/{filename}.flv` and `sudo chmod 777 ~/Desktop/video*.flv` afterwards.
