@@ -34,6 +34,6 @@ cpcommands=$(ls -al /proc/"$procnum"/fd | grep Chrome | awk -v procvar="$procnum
 while read line; do eval "$line"; done < <(echo "$cpcommands")
 ```
 
-> <small>NB awk won't take variables identically named to shell variables, so `procvar` ⇢ `procnum`</small>
+> <sup>NB awk won't take variables identically named to shell variables, so `procvar` ⇢ `procnum`
 
 `chmod 777 /home/louis/Desktop/video*.flv` afterwards.
