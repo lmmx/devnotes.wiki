@@ -1,4 +1,4 @@
-## Rmarkdown YAML header threading together a document from component Rmarkdown subsections
+An example of an Rmarkdown YAML header which threads together a document from component Rmarkdown subsections:
 
 <pre>---
 title: "Multi-part analysis"
@@ -17,7 +17,7 @@ output:
 ---</pre>
 
 * The `title:` field becomes a top-level header (`#`) in the output markdown
-* The `knit:` field replaces `rmarkdown::render` with a custom function specifying parameters for the rendering:
+* The `knit:` field ([a currently undocumented hook](https://github.com/rstudio/rmarkdown/issues/277)) replaces `rmarkdown::render` with a custom function specifying parameters for the rendering:
 
 ```r
 (
