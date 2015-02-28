@@ -34,6 +34,7 @@ function(inputFile, encoding) {
 
 Figuring this out reminded me of [a Software Carpentry video](http://youtu.be/Kfv12q28bQM?t=2m32s) on using makefiles for reproducible research, and it's with that style of setup in mind I'm documenting this for my own(/perhaps other researchers') use :octocat:
 
+The example above is to create a `README.md` file suitable for display in a standard GitHub repo (though it's not really a good idea to have sprawling READMEs) it could just as easily be `paper.pdf`:
+
 ![](https://pbs.twimg.com/media/Bt8dgH-CQAEYNzy.png)
-<blockquote class="twitter-tweet" lang="en-gb"><p>Utopian idea to reproduce entire paper from data <a href="https://twitter.com/swcarpentry">@swcarpentry</a> but AI/Inkscape fig&#39;s as well? 🎨 <a href="http://t.co/GCbcoBqF6z">http://t.co/GCbcoBqF6z</a> <a href="http://t.co/LUSWdhwbsP">pic.twitter.com/LUSWdhwbsP</a></p>&mdash; Louis (@biochemistries) <a href="https://twitter.com/biochemistries/status/495146925877112833">August 1, 2014</a></blockquote>
-<script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+> [via Software Carpentry](http://youtu.be/Kfv12q28bQM?t=2m32s)
