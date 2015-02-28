@@ -1,3 +1,5 @@
+## Rmarkdown YAML header threading together a document from component Rmarkdown subsections
+
 <pre>---
 title: "Multi-part analysis"
 knit: (function(inputFile, encoding) { for (section in list.files(pattern="analysis-part-.*?.Rmd")) { rmarkdown::render(section, encoding = "UTF-8", quiet=TRUE) }; rmarkdown::render(input = inputFile, encoding = encoding, output_file = paste0(dirname(inputFile),'/README.md')) })
