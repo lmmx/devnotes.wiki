@@ -9,9 +9,9 @@ output:
     variant: markdown_github
     includes:
       after_body: [
-        analysis-i.md,
-        analysis-ii.md,
-        analysis-iii.md
+        analysis-part-i.md,
+        analysis-part-ii.md,
+        analysis-part-iii.md
       ]
     toc: true
     toc_depth: 2
@@ -21,7 +21,7 @@ output:
 * The `title:` field becomes a top-level header (`#`) in the output markdown
 * The `knit:` field ([a currently undocumented hook](https://github.com/rstudio/rmarkdown/issues/277)) replaces `rmarkdown::render` with a custom function specifying parameters for the rendering.
 
-  Yes, it has to be a one-liner unless you have your own R package [with the function exported to the namespace] to source it from, as `package::function`. Here's the above function more clearly laid out:
+  Yes, unfortunately it has to be a huge one-liner unless you have your own R package [with the function exported to the namespace] to source it from (as `package::function`). Here's the above more clearly laid out:
   ```r
 (
 function(inputFile, encoding) {
@@ -33,36 +33,76 @@ function(inputFile, encoding) {
 })
 ```
 
-  * firstly every section's Rmarkdown file is rendered into markdown [with the [same name by default](https://github.com/rstudio/rmarkdown/blob/4c8b860f276bcceb9fe10722544ee189d1ae7548/R/render.R#L160-L162)] and included after the body of the first file (Header_example.Rmd), the quiet parameter stops the "Output created..." message which triggers the RStudio preview (and you don't want to see these intermediate files)
-  * after these are processed in the for loop, the final README markdown file is rendered, and previewed.
-* All Rmd files here contain headers (the constituent files having only the `output:md_document:variant` field)
+  * Firstly, every section's Rmarkdown file is rendered into markdown [with the [same name by default](https://github.com/rstudio/rmarkdown/blob/4c8b860f276bcceb9fe10722544ee189d1ae7548/R/render.R#L160-L162)]
+    * Each of these files are 'included' after the 'body' (*cf.* the header) of this README, if they're in the `includes: after_body:[...]` list.
+    * The `quiet=TRUE` parameter silences the standard "Output created: ..." message following `render()` which would trigger the RStudio file preview — presumably not wanting to see intermediate markdown.
+  * After component files are processed in the for loop, the final README markdown is rendered ('includes' appends their processed markdown contents), and this full document is previewed.
+* All Rmd files here contain a YAML headers, the constituent files having only the `output:md_document:variant` field:
+  ```YAML
+---
+output:
+  md_document:
+    variant: markdown_github
+---
+```
+
+  ...before their sub-section contents:
+
+  ```
+## Part 1: Comparison of cancer types surveyed
+
+Comparing cancer types in this paper to CRUK's most up to date prevalence statistics ([February 4th 2015](http://dx.doi.org/10.1038/bjc.2014.606)).
+```
 
 ## Alternative modular setup
 
 One of the problems custom knit functions can also solve is the time it takes for large manuscripts to compile.
 
-*E.g.*, if using `[knitcitations](https://github.com/cboettig/knitcitations)` each reference is obtained even where the bibliographic metadata has already been downloaded. Along with generating individual figures etc., the time to 'compile' an Rmarkdown document scales exorbitantly.
+*E.g.*, if using [`knitcitations`](https://github.com/cboettig/knitcitations), each reference is downloaded even if the bibliographic metadata has already been obtained. Along with generating individual figures etc., the time to 'compile' an Rmarkdown document can therefore scale exorbitantly when writing a moderately sized document, breaking the proper flow of writing and review.
 
-A modular structure is the only rational way of doing this - allowing changes to be previewed with a reasonable waiting time. A 'main' knit function as above would lack the first step of compiling each `.Rmd` ⇒ `.md`), so that `.md` files would just be `included` (instantly).
+A modular structure is the only rational way of doing this, but isn't described anywhere for Rmarkdown's dynamic documents.
+
+A 'main' knit function as above would lack the first step of compiling each `.Rmd` ⇒ `.md`), so that `.md` files would just be `included` (instantly):
 
 ```YAML
 knit: rmarkdown::render(inputFile, encoding = encoding, output_file = paste0(dirname(inputFile),'/README.md')) })
 ```
 
-Much more sensibly, only the edited Rmarkdown component file (subsection) need be re-processed, *e.g.* have all its references and figures generated.
+Much more sensibly, the edited Rmarkdown component files (subsections) wouldn't need to be re-processed, *e.g.* have all references and figures generated - this would be done per file, each one with custom `knit:` hooks:
 
-The component files in this case could have custom knit hooks:
-
-<pre>---
+```YAML
+---
 knit: (function(inputFile, encoding) { rmarkdown::render(inputFile, encoding = encoding, quiet=TRUE) })
 output:
   md_document:
     variant: markdown_github
----</pre>
+---
+```
 
-Figuring this out reminded me of [a Software Carpentry video](http://youtu.be/Kfv12q28bQM?t=2m32s) on using makefiles for reproducible research, and it's with that style of setup in mind I'm documenting this for my own(/perhaps other researchers') use :octocat:
+The idea would be to follow what [this Software Carpentry video](http://youtu.be/Kfv12q28bQM?t=2m32s) describes re: makefiles for reproducible research papers.
 
-The example above is to create a `README.md` file suitable for display in a standard GitHub repo (though it's not really a good idea to have sprawling READMEs) it could just as easily be `paper.pdf`:
+The example above creates a `README.md` file suitable for display in a standard GitHub repo (though it's not really a good idea to have sprawling READMEs). It could just as easily be tweaked to give a `paper.pdf`, using a PDF YAML header instead for the final `.md` ⇒ `.pdf` step.
 
 ![](https://pbs.twimg.com/media/Bt8dgH-CQAEYNzy.png)
 > [via Software Carpentry](http://youtu.be/Kfv12q28bQM?t=2m32s)
+
+For what it's worth, my current YAML header for a manuscript in PDF is:
+
+```YAML
+---
+bibliography: references.bib
+mainfont: Arial
+output:
+  pdf_document:
+    latex_engine: xelatex
+---
+```
+
+... and in the top matter (after the YAML, before the markdown, for the LaTeX engine & R):
+
+```latex
+`\fontsize{10}{16}`
+`r library(knitr)`
+`r library(knitcitations)`
+`r options("citation_format" = "pandoc")`
+```
