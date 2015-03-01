@@ -106,3 +106,17 @@ output:
 `r library(knitcitations)`
 `r options("citation_format" = "pandoc")`
 ```
+
+The way to provide titles programmatically for primary and secondary level headings is to put these at the top of the Rmarkdown body:
+
+The way to provide titles programmatically for primary and secondary level headings is to put these at the top of the Rmarkdown body:
+
+<pre>```{r echo=FALSE, results='asis', comment=''}
+cat("#", rmarkdown::metadata$title)
+```</pre>
+
+<pre>```{r echo=FALSE, results='asis', comment=''}
+cat("##", rmarkdown::metadata$title)
+```</pre>
+
+*etc.*
