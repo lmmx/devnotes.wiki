@@ -125,4 +125,10 @@ cat("##", rmarkdown::metadata$title)
 
   The analysis is a brief first time use of `dplyr`, and cross-references cancers in the recent Tomasetti & Vogelstein 'bad luck' paper in *Science* against Cancer Research UK's published prevalence statistics.
 
-* One further thing you can do here is pre-process the Rmarkdown with `brew`, as in [this example](http://stackoverflow.com/a/23458768/2668831), to programmatically set YAML headers, *e.g.* to dynamically pass a list of files to the `include: after_body:` field.
+* One further thing you can do here is pre-process the Rmarkdown with `brew`, as in [this example](http://stackoverflow.com/a/23458768/2668831), to programmatically set YAML headers, *e.g.* to dynamically pass a list of files to the `include: after_body:` field with something like
+  ```YAML
+  includes: 
+    after_body: <%= paste('[',paste(list.files(pattern = "analysis-part-*.md"), collapse=','),']') %>
+  ```
+  
+  (or something similar to generate the expected format)
