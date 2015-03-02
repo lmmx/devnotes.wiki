@@ -120,3 +120,5 @@ cat("##", rmarkdown::metadata$title)
 ```</pre>
 
 *etc.*
+
+* A little proof of concept one-click-knit Rmarkdown repo I've made from this is [here](https://github.com/lmmx/tomasetti-vogelstein-2015). All code is self-contained in the documents, and all the documents get sewn together when the main 'Analysis.Rmd' is 'knitted' (from within the documents sub-directory until I start using Konrad Rudolph's [modules](https://github.com/klmr/modules/) package. The analysis is a brief first time use of `dplyr`, and cross-references cancers in the recent Tomasetti & Vogelstein 'bad luck' paper in *Science* against Cancer Research UK's most recent prevalence statistics.
