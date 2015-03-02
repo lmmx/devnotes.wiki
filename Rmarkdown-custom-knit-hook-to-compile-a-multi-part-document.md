@@ -124,3 +124,5 @@ cat("##", rmarkdown::metadata$title)
 * A little proof of concept one-click-knit Rmarkdown repo I've made from this is [here](https://github.com/lmmx/tomasetti-vogelstein-2015). All code is self-contained in the documents, and all the documents get sewn together when the main 'Analysis.Rmd' is 'knitted' (from within the documents sub-directory until I start using Konrad Rudolph's [modules](https://github.com/klmr/modules/) package).
 
   The analysis is a brief first time use of `dplyr`, and cross-references cancers in the recent Tomasetti & Vogelstein 'bad luck' paper in *Science* against Cancer Research UK's published prevalence statistics.
+
+* One further thing you can do here is pre-process the Rmarkdown with `brew`, as in [this example](http://stackoverflow.com/a/23458768/2668831), to programmatically set YAML headers, *e.g.* to dynamically pass a list of files to the `include: after_body:` field.
