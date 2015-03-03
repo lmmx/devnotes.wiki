@@ -7,7 +7,7 @@ An example of an Rmarkdown YAML header which threads together a document from co
 ```YAML
 ---
 title: "Multi-part analysis"
-knit: (function(inputFile, encoding) { for (section in list.files(pattern="analysis-part-.*?.Rmd")) { rmarkdown::render(section, encoding = "UTF-8", quiet=TRUE) }; rmarkdown::render(inputFile, encoding = encoding, output_file = paste0(dirname(inputFile),'/README.md')) })
+knit: (function(inputFile, encoding) { for (section in list.files(pattern="analysis-part-.*?.Rmd")) { rmarkdown::render(section, encoding = encoding, quiet=TRUE) }; rmarkdown::render(inputFile, encoding = encoding, output_file = paste0(dirname(inputFile),'/README.md')) })
 output:
   md_document:
     variant: markdown_github
@@ -28,7 +28,7 @@ output:
 (
 function(inputFile, encoding) {
   for (section in list.files(pattern="analysis-part-.*?.Rmd")) {
-    rmarkdown::render(section, encoding = "UTF-8", quiet=TRUE)
+    rmarkdown::render(section, encoding = encoding, quiet=TRUE)
   };
   rmarkdown::render(inputFile, encoding = encoding,
                     output_file = paste0(dirname(inputFile),'/README.md'))
