@@ -1,4 +1,4 @@
-* The following notes accompany a blog post I've written on the topic: [One weird trick to compile multipartite dynamic documents with Rmarkdown](http://biochemistri.es/one-weird-rmd-trick)
+**Note to readers**: The following notes accompany a blog post I've written on the topic: [One weird trick to compile multipartite dynamic documents with Rmarkdown](http://biochemistri.es/one-weird-rmd-trick)
 
 An example of an Rmarkdown YAML header which threads together a document from component Rmarkdown subsections:
 
