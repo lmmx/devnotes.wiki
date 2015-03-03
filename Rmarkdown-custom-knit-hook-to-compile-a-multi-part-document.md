@@ -131,4 +131,4 @@ cat("##", rmarkdown::metadata$title)
     after_body: <%= paste('[',paste(list.files(pattern = "analysis-part-*.md"), collapse=','),']') %>
   ```
   
-  (or something similar to generate the expected format)
+  (or something similar to generate the expected format). A commenter on my GitHub wiki has suggested ending the 'main' document with a code chunk `{r child: list.files(...)}` as an alternative to `brew` - see [here](https://github.com/lmmx/devnotes/issues/1).
