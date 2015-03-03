@@ -17,8 +17,6 @@ output:
         analysis-part-ii.md,
         analysis-part-iii.md
       ]
-    toc: true
-    toc_depth: 2
 ---
 ```
 
