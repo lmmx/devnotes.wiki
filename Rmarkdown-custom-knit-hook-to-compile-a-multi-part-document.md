@@ -135,7 +135,7 @@ cat("##", rmarkdown::metadata$title)
   
   (or something similar to generate the expected format). A commenter on my GitHub wiki has suggested ending the 'main' document with a code chunk `{r child: list.files(...)}` as an alternative to `brew` - see [here](https://github.com/lmmx/devnotes/issues/1).
 
-* See also: [example compiling a project code notebook](https://gist.github.com/lmmx/c78fc428720146c2f939)
+* See also: [my current workbook](https://gist.github.com/lmmx/c78fc428720146c2f939) (not currently shareable in its entirety), which writes a fresh YAML header for the final HTML output programmatically, and compiles this one last time as Rmarkdown.
 
 [![](http://i.imgur.com/zUS7Wi5.png)](http://i.imgur.com/zUS7Wi5.png)
 [![](http://i.imgur.com/8nSh0iq.png)](http://i.imgur.com/8nSh0iq.png)
