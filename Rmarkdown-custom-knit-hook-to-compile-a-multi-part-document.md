@@ -135,7 +135,7 @@ cat("##", rmarkdown::metadata$title)
   
   (or something similar to generate the expected format). A commenter on my GitHub wiki has suggested ending the 'main' document with a code chunk `{r child: list.files(...)}` as an alternative to `brew` - see [here](https://github.com/lmmx/devnotes/issues/1).
 
-* See also: [my current workbook](https://gist.github.com/lmmx/c78fc428720146c2f939) (not currently shareable in its entirety), which writes a fresh YAML header for the final HTML output programmatically, and compiles this one last time as Rmarkdown.
+* See also: [this post describing my current workbook](http://biochemistri.es/modular-workbook) (not currently shareable in its entirety), which writes a fresh YAML header for the final HTML output programmatically, and compiles this one last time as Rmarkdown.
 
-[![](http://i.imgur.com/zUS7Wi5.png)](http://i.imgur.com/zUS7Wi5.png)
-[![](http://i.imgur.com/8nSh0iq.png)](http://i.imgur.com/8nSh0iq.png)
+[![](https://40.media.tumblr.com/fc1546c324aadf70c858c25fa7a88fdb/tumblr_nkp46iGOTm1styhl4o4_r1_1280.png)](http://biochemistri.es/modular-workbook)
+[![](http://40.media.tumblr.com/844f124310d8b3b05d6a64d4d8e2e04a/tumblr_nkp46iGOTm1styhl4o3_1280.png)](http://biochemistri.es/modular-workbook)
