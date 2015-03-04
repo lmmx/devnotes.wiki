@@ -1,0 +1,1 @@
+`!all(!as.logical(rmarkdown::metadata$potentially.absent.variable)`
