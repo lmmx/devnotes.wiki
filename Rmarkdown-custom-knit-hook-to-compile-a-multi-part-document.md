@@ -137,4 +137,4 @@ cat("##", rmarkdown::metadata$title)
 
 * See also: [example compiling a project code notebook](https://gist.github.com/lmmx/c78fc428720146c2f939)
 
-[![](https://pbs.twimg.com/media/B_Q6YyeWsAI2DxJ.png:large)](https://pbs.twimg.com/media/B_Q6YyeWsAI2DxJ.png:large)
+[![](http://i.imgur.com/o2jzSDQ.png)](http://i.imgur.com/o2jzSDQ.png)
