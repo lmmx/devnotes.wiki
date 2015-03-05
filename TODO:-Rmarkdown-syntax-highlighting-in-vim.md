@@ -4,7 +4,18 @@
 * A [Knitr issue thread](https://github.com/yihui/knitr/issues/252) details the task too
 
 ```bash
+sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
+libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
+libcairo2-dev libx11-dev libxpm-dev libxt-dev
+```
+
+`...`
+
+```bash
 ~ $ sudo apt-get build-dep vim-gnome
+```
+
+```
 Reading package lists... Done
 Building dependency tree       
 Reading state information... Done
