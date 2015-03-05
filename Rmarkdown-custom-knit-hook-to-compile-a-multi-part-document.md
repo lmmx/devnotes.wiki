@@ -1,6 +1,8 @@
 > <small>*The following notes accompany a blog post I've written on this undocumented RStudio/[`rmarkdown`](https://github.com/rstudio/rmarkdown) feature which may be more explanatory:*
 >
 > *[One weird trick to compile multipartite dynamic documents with Rmarkdown](http://biochemistri.es/one-weird-rmd-trick)*</small>
+>
+> and [another](http://biochemistri.es/modular-workbook) on my current modular code notebook.
 
 An example of an Rmarkdown YAML header which threads together a document from component Rmarkdown subsections:
 
