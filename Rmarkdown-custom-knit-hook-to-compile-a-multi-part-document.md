@@ -2,7 +2,7 @@
 >
 > *[One weird trick to compile multipartite dynamic documents with Rmarkdown](http://biochemistri.es/one-weird-rmd-trick)*</small>
 >
-> and [another](http://biochemistri.es/modular-workbook) on my current modular code notebook.
+> *and [another](http://biochemistri.es/modular-workbook) on my current 'modular' code notebook.*
 
 An example of an Rmarkdown YAML header which threads together a document from component Rmarkdown subsections:
 
