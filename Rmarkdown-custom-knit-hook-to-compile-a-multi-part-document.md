@@ -4,7 +4,7 @@
 >
 > *and another on my current 'modular' code notebook:*
 >
-> *[A modular Rmarkdown workbook in action](http://biochemistri.es/modular-workbook)</small>
+> [*A modular Rmarkdown workbook in action*](http://biochemistri.es/modular-workbook)</small>
 
 An example of an Rmarkdown YAML header which threads together a document from component Rmarkdown subsections:
 
