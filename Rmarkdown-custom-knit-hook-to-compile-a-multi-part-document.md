@@ -2,7 +2,7 @@
 >
 > * *[One weird trick to compile multipartite dynamic documents with Rmarkdown](http://biochemistri.es/one-weird-rmd-trick)*
 >
-> *and another on my current 'modular' code notebook:*
+> *...and another on my current 'modular' code notebook:*
 >
 > * [*A modular Rmarkdown workbook in action*](http://biochemistri.es/modular-workbook)</small>
 
