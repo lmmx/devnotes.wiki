@@ -29,3 +29,7 @@ i.e. mappings (`attrs` array) are correct on first iteration, then after URL is 
      * if *italic* start character ++1 (∵ `*X`), end character ++1 (∵ `*...X`)
      * if **bold** start character ++2 (∵ `**X`), end character ++2 (∵ `**...X`)
      * if ***bold italic*** start char ++3 (∵ `***X`), end char ++3 (∵ `***...X`)
+
+Common sense points to the former - make a single URL modification, and inform the styling sections of the change to the mapping of the original string.
+
+Equivalent in previously deployed R script: [abbreviation substitution algorithm, modifying variable for string length at each iteration](https://github.com/lmmx/scholaRdaemon/blob/d29e2f0d205da3a1602572557adef044603cf0fb/R/scholaRdaemon.R#L281).
