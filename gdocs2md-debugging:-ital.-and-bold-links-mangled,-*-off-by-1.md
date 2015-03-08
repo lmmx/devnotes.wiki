@@ -1,6 +1,13 @@
-> I've not looked at all forks properly, but [this](https://github.com/psychemedia/gdocs2md/blob/master/converttomarkdown.gapps) is a functioning version of the original script with `Save to Drive` UI menu rather than automatically sending to email.
+## Other people's improvements on the original code
 
-> The [diff comments](https://github.com/psychemedia/gdocs2md/commit/311320d02993873d964f11d283e9f1faefb5572f) are depressing though...
+* [This](https://github.com/psychemedia/gdocs2md/blob/master/converttomarkdown.gapps) is a functioning version of the original script with `Save to Drive` UI menu rather than automatically sending to email.
+   * The [diff comments](https://github.com/psychemedia/gdocs2md/commit/311320d02993873d964f11d283e9f1faefb5572f) are depressing though... Comments say it's 'hacky' and not recursive
+* [Jacksonicson's fork](https://github.com/jacksonicson/gdocs2md) comments describe it being recursive and systematic.
+* [This commit](https://github.com/trepidacious/gdocs2md/commit/c72c3636f09522ee7f92be987e1033ac83bb1825) in [`trepidacious`'s fork](https://github.com/trepidacious/gdocs2md) describes "improved handling of bold and italic formatting" (creation of a new function `processTextElement2`).
+* [`josuahdemangeon`'s fork](https://github.com/josuahdemangeon/gdocs2md) contains [a commit](https://github.com/josuahdemangeon/gdocs2md/commit/fea3d1c7fb90034ee9ee5809820f6d8598ef867f) which converts inline images to `<img>` tags with `data:image/png;base64` URL cf. file for each
+
+
+## My reading into the script
 
 I'm trying to figure out the cause within the code here, but italicised links are output as mangled markdown. For *e.g.* :
 
