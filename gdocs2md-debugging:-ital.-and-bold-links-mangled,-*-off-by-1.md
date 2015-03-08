@@ -2,7 +2,7 @@ I'm trying to figure out the cause within the code here, but italicised links ar
 
 ![](http://i.imgur.com/k8Aj6Jw.png)
 
-    `gdocs2md` markdown output:
+    <code>gdocs2md</code> markdown output:
 
 <blockquote>###### Notes on Tamara Munzer’s 2000 dissertation, [Interactive visualization of large graphs and networks](https://graphics.stanford.edu/papers/munzner_thesis/index.html) (*[pd*f](https://graphics.stanford.edu/papers/munzner_thesis/all.onscreen.pdf))
 
