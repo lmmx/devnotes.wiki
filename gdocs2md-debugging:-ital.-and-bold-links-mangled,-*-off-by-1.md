@@ -23,9 +23,9 @@ pOut = `"Notes on Tamara Munzer’s 2000 dissertation, Interactive visualization
 i.e. mappings (`attrs` array) are correct on first iteration, then after URL is processed two additional characters lead to off-by-one error. This is classic text-algo problem, potential for italic/bold within string means only OK if you either
 
 * apply URL `[]()` modification first, then update `attrs` array accordingly on relevant values
-   * benefit: always just start character +1 (because `[X`), end character +1 (because `[...X`)
+   * benefit: always just start character +1 (∵ `[X`), end character +1 (∵ `[...X`)
 * apply bold/italic modification first, then update `attrs` array accordingly
    * disadvantage: multiple parts of the if statement would need to be edited for different cases:
      * if *italic* start character ++1 (∵ `*X`), end character ++1 (∵ `*...X`)
      * if **bold** start character ++2 (∵ `**X`), end character ++2 (∵ `**...X`)
-     * if ***bold italic*** start char ++3, end char ++3
+     * if ***bold italic*** start char ++3 (∵ `***X`), end char ++3 (∵ `***...X`)
