@@ -1,5 +1,7 @@
 > I've not looked at all forks properly, but [this](https://github.com/psychemedia/gdocs2md/blob/master/converttomarkdown.gapps) is a functioning version of the original script with `Save to Drive` UI menu rather than automatically sending to email.
 
+> The diff comments are [depressing though](https://github.com/psychemedia/gdocs2md/commit/311320d02993873d964f11d283e9f1faefb5572f)
+
 I'm trying to figure out the cause within the code here, but italicised links are output as mangled markdown. For *e.g.* :
 
 ![](http://i.imgur.com/k8Aj6Jw.png)
