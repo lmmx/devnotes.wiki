@@ -1,3 +1,5 @@
+> I've not looked at all forks properly, but [this](https://github.com/psychemedia/gdocs2md/blob/master/converttomarkdown.gapps) is a functioning version of the original script with `Save to Drive` UI menu rather than automatically sending to email.
+
 I'm trying to figure out the cause within the code here, but italicised links are output as mangled markdown. For *e.g.* :
 
 ![](http://i.imgur.com/k8Aj6Jw.png)
@@ -33,3 +35,160 @@ i.e. mappings (`attrs` array) are correct on first iteration, then after URL is 
 Common sense points to the former - make a single URL modification, and inform the styling sections of the change to the mapping of the original string.
 
 Equivalent in previously deployed R script: [abbreviation substitution algorithm, modifying variable for string length at each iteration](https://github.com/lmmx/scholaRdaemon/blob/d29e2f0d205da3a1602572557adef044603cf0fb/R/scholaRdaemon.R#L281).
+
+## Solution
+
+Take the string `pOut` and check for a URL - when the URL is modified, increment the same `attr` entries that were used to place the `[`, `]`, `(` and `)`
+
+Currently runs as a core function `processTextElement`:
+
+```javascript
+function processTextElement(inSrc, txt) {
+  if (typeof(txt) === 'string') {
+    return txt;
+  }
+  
+  var pOut = txt.getText();
+  if (! txt.getTextAttributeIndices) {
+    return pOut;
+  }
+  
+  var attrs=txt.getTextAttributeIndices();
+  var lastOff=pOut.length;
+
+  for (var i=attrs.length-1; i>=0; i--) {
+    var off=attrs[i];
+    var url=txt.getLinkUrl(off);
+    var font=txt.getFontFamily(off);
+    if (url) {  // start of link
+      if (i>=1 && attrs[i-1]==off-1 && txt.getLinkUrl(attrs[i-1])===url) {
+        // detect links that are in multiple pieces because of errors on formatting:
+        i-=1;
+        off=attrs[i];
+        url=txt.getLinkUrl(off);
+      }
+      pOut=pOut.substring(0, off)+'['+pOut.substring(off, lastOff)+']('+url+')'+pOut.substring(lastOff);
+    } else if (font) {
+      if (!inSrc && font===font.COURIER_NEW) {
+        while (i>=1 && txt.getFontFamily(attrs[i-1]) && txt.getFontFamily(attrs[i-1])===font.COURIER_NEW) {
+          // detect fonts that are in multiple pieces because of errors on formatting:
+          i-=1;
+          off=attrs[i];
+        }
+        pOut=pOut.substring(0, off)+'`'+pOut.substring(off, lastOff)+'`'+pOut.substring(lastOff);
+      }
+    }
+    if (txt.isBold(off)) {
+      var d1 = d2 = "**";
+      if (txt.isItalic(off)) {
+        // edbacher: changed this to handle bold italic properly.
+        d1 = "**_"; d2 = "_**";
+      }
+      pOut=pOut.substring(0, off)+d1+pOut.substring(off, lastOff)+d2+pOut.substring(lastOff);
+    } else if (txt.isItalic(off)) {
+      // pOut=pOut.substring(0, off)+'*'+pOut.substring(off, lastOff)+'*'+pOut.substring(lastOff);
+      pOut=pOut.substring(0, off+1)+'*'+pOut.substring(off+1, lastOff+1)+'*'+pOut.substring(lastOff+1);
+    }
+    lastOff=off;
+  }
+  return pOut;
+}
+```
+
+This core function `processElement` runs within `processParagraph`, appending its pOut value to the running pOut (in the sub-function's parent scope):
+
+```javascript
+// Process each child element (not just paragraphs).
+function processParagraph(index, element, inSrc, imageCounter, listCounters) {
+  for (var i = 0; i < element.getNumChildren(); i++) {
+   if (t === DocumentApp.ElementType.TEXT) {
+    var txt=element.getChild(i);
+    pOut += txt.getText();
+    textElements.push(txt);
+  }
+     
+  if (textElements.length==0) {
+    // Isn't result empty now?
+    return result;
+  }
+    
+  prefix = findPrefix(inSrc, element, listCounters);
+  
+  var pOut = "";
+  for (var i=0; i<textElements.length; i++) {
+    pOut += processTextElement(inSrc, textElements[i]);
+  }
+    
+  // replace Unicode quotation marks
+  pOut = pOut.replace('\u201d', '"').replace('\u201c', '"');
+    
+  result.text = prefix+pOut;
+     
+  return result;
+}
+```
+
+(irrelevant sections removed)
+
+This function, `processParagraph` is called within `convertToMarkdown`, the top-level invoked function:
+
+```javascript
+function ConvertToMarkdown() {
+  var numChildren = DocumentApp.getActiveDocument().getActiveSection().getNumChildren();
+  var text = "";
+  var inSrc = false;
+  var inClass = false;
+  var globalImageCounter = 0;
+  var globalListCounters = {};
+  // edbacher: added a variable for indent in src <pre> block. Let style sheet do margin.
+  var srcIndent = "";
+  
+  var attachments = [];
+  
+  // Walk through all the child elements of the doc.
+  for (var i = 0; i < numChildren; i++) {
+    var child = DocumentApp.getActiveDocument().getActiveSection().getChild(i);
+    var result = processParagraph(i, child, inSrc, globalImageCounter, globalListCounters);
+    globalImageCounter += (result && result.images) ? result.images.length : 0;
+    if (result!==null) {
+      if (result.sourcePretty==="start" && !inSrc) {
+        inSrc=true;
+        text+="<pre class=\"prettyprint\">\n";
+      } else if (result.sourcePretty==="end" && inSrc) {
+        inSrc=false;
+        text+="</pre>\n\n";
+      } else if (result.source==="start" && !inSrc) {
+        inSrc=true;
+        text+="<pre>\n";
+      } else if (result.source==="end" && inSrc) {
+        inSrc=false;
+        text+="</pre>\n\n";
+      } else if (result.inClass==="start" && !inClass) {
+        inClass=true;
+        text+="<div class=\""+result.className+"\">\n";
+      } else if (result.inClass==="end" && inClass) {
+        inClass=false;
+        text+="</div>\n\n";
+      } else if (inClass) {
+        text+=result.text+"\n\n";
+      } else if (inSrc) {
+        text+=(srcIndent+escapeHTML(result.text)+"\n");
+      } else if (result.text && result.text.length>0) {
+        text+=result.text+"\n\n";
+      }
+      
+      if (result.images && result.images.length>0) {
+        for (var j=0; j<result.images.length; j++) {
+          attachments.push( {
+            "fileName": result.images[j].name,
+            "mimeType": result.images[j].type,
+            "content": result.images[j].bytes } );
+        }
+      }
+    } else if (inSrc) { // support empty lines inside source code
+      text+='\n';
+    }
+      
+  }
+}
+```
