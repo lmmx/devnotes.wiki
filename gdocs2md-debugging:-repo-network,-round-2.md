@@ -19,7 +19,7 @@ Forked a new repository: [`gdocs2Rmd`](https://github.com/lmmx/gdocs2Rmd/)
 - [ ] Switch from script editor to UI menu
 - [ ] Remove hard-coded folder ID (look at what other forks did to use currently active doc within UI)
 - [ ] `<h6>` tags to be interpreted as `> <sub>` for my own wayward formatting aims
-- [ ] (Option to) view output markdown in browser rather than saving/emailing
+- [ ] \(Option to) view output markdown in browser rather than saving/emailing
 - [ ] Publish to the Chrome web store (NB guidelines state )
      <pre><a href="https://developers.google.com/apps-script/add-ons/publish">The add-on must be fully functional — it can't be a “work in progress.”</a></pre>
    - see also [the guide to developing a plugin on supreetpal's fork](https://github.com/supreetpal/gdoc-markdown-converter/blob/develop/how-to-publish-google-doc-plugin.md)
