@@ -21,7 +21,7 @@
 
 ### Round 2
 
-[New wiki page](https://github.com/lmmx/devnotes/wiki/gdocs2md-debugging:-repo-network,-round-2)
+[New wiki page](https://github.com/lmmx/devnotes/wiki/gdocs2md-debugging:-repo-network,-round-2) (fixing off-by-one with the clearf fork, then integrating functionality present in other forks)
 
 ## My reading into the script
 
