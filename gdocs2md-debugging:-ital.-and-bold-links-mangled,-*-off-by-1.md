@@ -18,8 +18,6 @@
 
 ### Round 2
 
-* [psychemedia's fork](https://github.com/psychemedia/gdocs2md/blob/master/converttomarkdown.gapps) is a functioning version of the original script with `Save to Drive` UI menu rather than automatically sending to email.
-   * The [diff comments](https://github.com/psychemedia/gdocs2md/commit/311320d02993873d964f11d283e9f1faefb5572f) say it's 'hacky' and not recursive, possibly just an XML use(?)
 * [This commit](https://github.com/trepidacious/gdocs2md/commit/c72c3636f09522ee7f92be987e1033ac83bb1825) in [trepidacious's fork](https://github.com/trepidacious/gdocs2md) describes "improved handling of bold and italic formatting" (creation of a new function `processTextElement2`).
 * [supreetpal's fork](https://github.com/supreetpal/gdoc-markdown-converter) has [a commit](https://github.com/supreetpal/gdoc-markdown-converter/commit/a0c3a7a7daba16ac03046b8ee5d080df1045f54f) describing the option to configure output folder, and [a document](https://github.com/supreetpal/gdoc-markdown-converter/commit/8c09362ebdbaed38b5d96e57d5b89c145f24fbfd) describing [how to publish a Google Docs plugin](https://github.com/supreetpal/gdoc-markdown-converter/blob/develop/how-to-publish-google-doc-plugin.md)
  <blockquote>This means anyone can install it (accessible across all docs rather than using the script editor each time). Getting a doc plugin (in the long term) accepted as 'global'/both rather than solely publishing 'domain-restricted' takes longer (the script being subject to Google's scrutiny), but is available to anyone through the script plugin search feature.<br /><br />
