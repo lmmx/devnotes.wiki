@@ -1,6 +1,6 @@
 ## Other people's improvements on the original code
 
-> (Long story short: new repo - [`gdocs2Rmd`](https://github.com/lmmx/gdocs2Rmd/) forked off of [clearf's fork](https://github.com/clearf/gdocs2md), the only one in the network graph that had fixed the off-by-one error in bold/italics processing
+> (Long story short: new repo - [`gdocs2Rmd`](https://github.com/lmmx/gdocs2Rmd/) - forked off of [clearf's fork](https://github.com/clearf/gdocs2md), the only one in the network graph that had fixed the off-by-one error in bold/italics processing
 
 ### Round 1
 
