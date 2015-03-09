@@ -1,7 +1,9 @@
 ## Other people's improvements on the original code
 
-* [psychemedia's fork](https://github.com/psychemedia/gdocs2md/blob/master/converttomarkdown.gapps) is a functioning version of the original script with `Save to Drive` UI menu rather than automatically sending to email.
-   * The [diff comments](https://github.com/psychemedia/gdocs2md/commit/311320d02993873d964f11d283e9f1faefb5572f) say it's 'hacky' and not recursive, possibly just an XML use(?)
+### Round 1
+
+* <strike>[psychemedia's fork](https://github.com/psychemedia/gdocs2md/blob/master/converttomarkdown.gapps) is a functioning version of the original script with `Save to Drive` UI menu rather than automatically sending to email.</strike>
+   * <strike>The [diff comments](https://github.com/psychemedia/gdocs2md/commit/311320d02993873d964f11d283e9f1faefb5572f) say it's 'hacky' and not recursive, possibly just an XML use(?)</strike> off by 1 :-1: 
 * <strike>[Jacksonicson's fork](https://github.com/jacksonicson/gdocs2md) comments describe it being recursive and systematic</strike> [failed](https://gist.github.com/lmmx/ef16ff7a561c7a0fdc29#file-jacksonicson-gdoc2md-md) :-1:
 * [This commit](https://github.com/trepidacious/gdocs2md/commit/c72c3636f09522ee7f92be987e1033ac83bb1825) in [trepidacious's fork](https://github.com/trepidacious/gdocs2md) describes "improved handling of bold and italic formatting" (creation of a new function `processTextElement2`).
 * <strike>[josuahdemangeon's fork](https://github.com/josuahdemangeon/gdocs2md) contains [a commit](https://github.com/josuahdemangeon/gdocs2md/commit/fea3d1c7fb90034ee9ee5809820f6d8598ef867f) which converts inline images to `<img>` tags with `data:image/png;base64` URL *cf.* a new file for each</strike> off by 1 :-1: 
@@ -10,6 +12,19 @@
  It sounds like jumping through a few hoops, but surely less so than for publishing a Chrome Extension.</blockquote>
   ![](http://i.imgur.com/6rktRpr.png)
 * <strike>[bquast's fork](https://github.com/bquast/gdocs2md/) notes the README says [script manager rather than editor](https://github.com/bquast/gdocs2md/commit/ec5bdd3978ce0a336ce767f1eb7fb74cbdc446df)</strike> 1 off :-1: 
+* [clearf's fork](https://github.com/clearf/gdocs2md) has ['big changes to conversions'](https://github.com/clearf/gdocs2md/commit/a176ca9a534963a29e92257b1bc7d27f73314aa4), 'adding files to the google directory structure' - creating a `Markdown` folder if not existing in the source document's diretory, images in a subfolder of the `markdown` folder (`document.getName()+"_images"`)
+  * [Bingo](https://github.com/clearf/gdocs2md/commit/a176ca9a534963a29e92257b1bc7d27f73314aa4#diff-22699f26512f5a42cffea5f777e37110R406): `reformatted_txt.setLinkUrl(off, lastOff-1, url)` appears to be fixing the off-by-1...
+  * ... but folder ID is hard-coded (for developer's Drive folder!) and after accidentally setting it up app can't access markdown folder (one was made though)
+
+### Round 2
+
+* [psychemedia's fork](https://github.com/psychemedia/gdocs2md/blob/master/converttomarkdown.gapps) is a functioning version of the original script with `Save to Drive` UI menu rather than automatically sending to email.
+   * The [diff comments](https://github.com/psychemedia/gdocs2md/commit/311320d02993873d964f11d283e9f1faefb5572f) say it's 'hacky' and not recursive, possibly just an XML use(?)
+* [This commit](https://github.com/trepidacious/gdocs2md/commit/c72c3636f09522ee7f92be987e1033ac83bb1825) in [trepidacious's fork](https://github.com/trepidacious/gdocs2md) describes "improved handling of bold and italic formatting" (creation of a new function `processTextElement2`).
+* [supreetpal's fork](https://github.com/supreetpal/gdoc-markdown-converter) has [a commit](https://github.com/supreetpal/gdoc-markdown-converter/commit/a0c3a7a7daba16ac03046b8ee5d080df1045f54f) describing the option to configure output folder, and [a document](https://github.com/supreetpal/gdoc-markdown-converter/commit/8c09362ebdbaed38b5d96e57d5b89c145f24fbfd) describing [how to publish a Google Docs plugin](https://github.com/supreetpal/gdoc-markdown-converter/blob/develop/how-to-publish-google-doc-plugin.md)
+ <blockquote>This means anyone can install it (accessible across all docs rather than using the script editor each time). Getting a doc plugin (in the long term) accepted as 'global'/both rather than solely publishing 'domain-restricted' takes longer (the script being subject to Google's scrutiny), but is available to anyone through the script plugin search feature.<br /><br />
+ It sounds like jumping through a few hoops, but surely less so than for publishing a Chrome Extension.</blockquote>
+  ![](http://i.imgur.com/6rktRpr.png)
 * [clearf's fork](https://github.com/clearf/gdocs2md) has ['big changes to conversions'](https://github.com/clearf/gdocs2md/commit/a176ca9a534963a29e92257b1bc7d27f73314aa4), 'adding files to the google directory structure' - creating a `Markdown` folder if not existing in the source document's diretory, images in a subfolder of the `markdown` folder (`document.getName()+"_images"`)
   * [Bingo](https://github.com/clearf/gdocs2md/commit/a176ca9a534963a29e92257b1bc7d27f73314aa4#diff-22699f26512f5a42cffea5f777e37110R406): `reformatted_txt.setLinkUrl(off, lastOff-1, url)` appears to be fixing the off-by-1...
   * ... but folder ID is hard-coded (for developer's Drive folder!) and after accidentally setting it up app can't access markdown folder (one was made though)
