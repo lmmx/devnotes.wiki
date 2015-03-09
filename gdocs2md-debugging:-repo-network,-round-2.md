@@ -25,5 +25,6 @@ Forked a new repository: [`gdocs2Rmd`](https://github.com/lmmx/gdocs2Rmd/)
    - see also [the guide to developing a plugin on supreetpal's fork](https://github.com/supreetpal/gdoc-markdown-converter/blob/develop/how-to-publish-google-doc-plugin.md)
 - [ ] Way to add linked images (Google Docs by default converts to base64 for `![]({URL})`/`<img src="{URL}">` style images pasted in, and storing image files locally isn't er, 'scalable'. Hosting will be online anyway
 - [ ] Extensible way to add classes to objects, e.g. on `<pre>` elements
+- [ ] Some way to convert `<pre>` tag interior to HTML... `[This style]()` link formatting won't work within `<pre>` - Javascript post-processing?
 - [ ] Extensible way to pass HTML on (markdown can mix the 2)
 - [ ] Extensible way to add in DOIs
