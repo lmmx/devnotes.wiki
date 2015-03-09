@@ -21,7 +21,7 @@ Forked a new repository: [`gdocs2Rmd`](https://github.com/lmmx/gdocs2Rmd/)
 - [ ] `<h6>` tags to be interpreted as `> <sub>` for my own wayward formatting aims
 - [ ] \(Option to) view output markdown in browser rather than saving/emailing
 - [ ] Publish to the Chrome web store (NB guidelines state )
-     <pre><a href="https://developers.google.com/apps-script/add-ons/publish">The add-on must be fully functional — it can't be a “work in progress.”</a></pre>
+     <pre><a href="https://developers.google.com/apps-script/add-ons/publish">The add-on must be fully functional—it can't be a “work in progress.”</a></pre>
    - see also [the guide to developing a plugin on supreetpal's fork](https://github.com/supreetpal/gdoc-markdown-converter/blob/develop/how-to-publish-google-doc-plugin.md)
 - [ ] Way to add linked images (Google Docs by default converts to base64 for `![]({URL})`/`<img src="{URL}">` style images pasted in, and storing image files locally isn't er, 'scalable'. Hosting will be online anyway
 - [ ] Extensible way to add classes to objects, e.g. on `<pre>` elements
