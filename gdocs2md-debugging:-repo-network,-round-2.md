@@ -28,3 +28,4 @@ Forked a new repository: [`gdocs2Rmd`](https://github.com/lmmx/gdocs2Rmd/)
 - [ ] Some way to convert `<pre>` tag interior to HTML... `[This style]()` link formatting won't work within `<pre>` - Javascript post-processing?
 - [ ] Extensible way to pass HTML on (markdown can mix the 2)
 - [ ] Extensible way to add in DOIs
+   - perhaps use in-text like `{{cite:#DOI#}}` as implemented in [this](http://hublog.hubmed.org/archives/001946.html) Google Apps script already (*or* brilliantly `{{cite:http://dx.doi.org/#DOI#}}`
