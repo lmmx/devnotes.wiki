@@ -63,7 +63,9 @@ Equivalent in previously deployed R script: [abbreviation substitution algorithm
 
 ## Solution
 
-Take the string `pOut` and check for a URL - when the URL is modified, increment the same `attr` entries that were used to place the `[`, `]`, `(` and `)`
+<strike>Take the string `pOut` and check for a URL - when the URL is modified, increment the same `attr` entries that were used to place the `[`, `]`, `(` and `)`</strike> Already implemented [in this fork](https://github.com/clearf/gdocs2md).
+
+## Script workings
 
 Currently runs as a core function `processTextElement`:
 
