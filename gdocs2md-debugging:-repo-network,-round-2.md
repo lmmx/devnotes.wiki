@@ -16,16 +16,4 @@ Forked a new repository: [`gdocs2Rmd`](https://github.com/lmmx/gdocs2Rmd/)
 
 ## To do
 
-- [ ] Switch from script editor to UI menu
-- [ ] Remove hard-coded folder ID (look at what other forks did to use currently active doc within UI)
-- [ ] `<h6>` tags to be interpreted as `> <sub>` for my own wayward formatting aims
-- [ ] \(Option to) view output markdown in browser rather than saving/emailing
-- [ ] Publish to the Chrome web store (NB guidelines state )
-     <pre><a href="https://developers.google.com/apps-script/add-ons/publish">The add-on must be fully functional—it can't be a “work in progress.”</a></pre>
-   - see also [the guide to developing a plugin on supreetpal's fork](https://github.com/supreetpal/gdoc-markdown-converter/blob/develop/how-to-publish-google-doc-plugin.md)
-- [ ] Way to add linked images (Google Docs by default converts to base64 for `![]({URL})`/`<img src="{URL}">` style images pasted in, and storing image files locally isn't er, 'scalable'. Hosting will be online anyway
-- [ ] Extensible way to add classes to objects, e.g. on `<pre>` elements
-- [ ] Some way to convert `<pre>` tag interior to HTML... `[This style]()` link formatting won't work within `<pre>` - Javascript post-processing?
-- [ ] Extensible way to pass HTML on (markdown can mix the 2)
-- [ ] Extensible way to add in DOIs
-   - perhaps use in-text like `{{cite:#DOI#}}` as implemented in [this](http://hublog.hubmed.org/archives/001946.html) Google Apps script already (*or* brilliantly `{{cite:http://dx.doi.org/#DOI#}}`
+[See the rOpenSci wishlist page](https://github.com/ropensci/wishlist/wiki/Google-Docs-as-Rmarkdown-writing-GUI#to-do)
