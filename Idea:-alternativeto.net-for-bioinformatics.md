@@ -4,4 +4,6 @@ Like Biostars is the StackExchange/StackOverflow for bioinformatics, there needs
 * listing bioinformatics databases
 * relating them as alternatives to one another
 
-See also: [Society for Biocuration](http://www.biocurator.org/)
+See also: [Society for Biocuration](http://www.biocurator.org/), [biostar-central](https://github.com/ialbert/biostar-central) repository on GitHub (for a forum about disputes?)
+
+* Would a Wiki with talk pages on discrete 'tasks' be more appropriate?
