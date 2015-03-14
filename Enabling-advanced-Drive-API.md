@@ -13,7 +13,7 @@ From the [official docs](https://developers.google.com/apps-script/guides/servic
 * `Drive` will now be a shortcut to the otherwise HTTP-accessed Drive API
    * no fiddling with OAuth, just `Drive.{autocomplete suggestions appear}`
 
-Getting comments is now a case of:
+Getting comments ([`Drive.Comments.list`](https://developers.google.com/drive/v2/reference/comments/list)) is now a case of:
 
 ```gs
 var comments_list = Drive.Comments.list(document_id);
