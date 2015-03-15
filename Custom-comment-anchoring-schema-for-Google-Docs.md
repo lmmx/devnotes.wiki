@@ -15,3 +15,17 @@ None of the listed [supported region classifiers](https://developers.google.com/
 * `line` - a specific line in a text file or any files with lines in it
    * comments are not attached to entire lines (and this also failed when I tested it with Google Docs, leaving unanchored comments)
 * `matrix` - a  location in a matrix-like structure. Useful for defining row and columns in spreadsheet documents, or any other documents which have a row/column structure
+
+> ### Custom schemas
+> 
+> If you want to create a new class of region, you should namespace it by the app ID. For example, if your app has ID `1234` and creates a property called `Slide`, then the full classifier name would be `1234.Slide`. That way if another app publishes another `Slide`, then the two would not collide. The blank namespace should only be used by Google-published classifiers.
+
+The app ID is the first number in your client ID (obtained from [the Developer's console](https://console.developers.google.com/)). Since this is just a script for now, it doesn't appear [as a project](https://console.developers.google.com/project), but having [enabled the advanced Drive API](https://github.com/lmmx/devnotes/wiki/Enabling-advanced-Drive-API) it *does* have a project accessible in the Script editor from `Resources` > `Advanced Google Services` > link at the bottom.
+
+![](http://i.imgur.com/yKPwd0r.png)
+
+If so, go to **`APIs & auth`** > `Credentials` in the sidebar, and click the `Create new client ID` button (choosing 'Web application').
+
+> Client ID: **000000000000**-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+>
+> App ID: 000000000000
