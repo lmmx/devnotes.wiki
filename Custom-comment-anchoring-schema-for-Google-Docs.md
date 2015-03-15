@@ -29,3 +29,5 @@ If so, go to **`APIs & auth`** > `Credentials` in the sidebar, and click the `Cr
 > Client ID: **000000000000**-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 >
 > App ID: 000000000000
+
+It also appears when all user's apps are listed with [`Drive.Apps.list()`](https://developers.google.com/drive/v2/reference/apps/list)`.items` - but doesn't seem to be a way to "get currently running app's ID"...?
