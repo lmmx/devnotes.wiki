@@ -10,7 +10,8 @@ None of the listed [supported region classifiers](https://developers.google.com/
 * `page` - a page number in a pdf or tiff or other document with pages. Should also be used for documents with page-like elements. Eg. sheet (for spreadsheets), slide, layer etc.
 * `time` - a duration of time in a video or other document with a time dimension.
 * `txt` - a range of text
-   * could not be used on for example [inline images](https://developers.google.com/apps-script/reference/document/inline-image)
+   * could not be used on for example [inline images](https://developers.google.com/apps-script/reference/document/inline-image).
+    > See also: [`Enum Attribute`](https://developers.google.com/apps-script/reference/document/attribute)
 * `line` - a specific line in a text file or any files with lines in it
    * comments are not attached to entire lines (and this also failed when I tested it with Google Docs, leaving unanchored comments)
 * `matrix` - a  location in a matrix-like structure. Useful for defining row and columns in spreadsheet documents, or any other documents which have a row/column structure
