@@ -5,4 +5,4 @@ The client ID is a web address string, the app ID is the first portion of the cl
 The example given on the Drive REST API docs for the `Open` command are
 
 <pre>clientId: 1234567890-abcdefghijklmnopqrstuvwxyz.apps.googleusercontent.com
-appId: 1234567890</pre>
+appId:    1234567890</pre>
