@@ -2,7 +2,7 @@ This won't exist automatically for scripts, and scripts don't exist in the Devel
 
 The client ID is a web address string, the app ID is the first portion of the client ID (separated by a hyphen).
 
-The example given on the Drive REST API docs for the `Open` command are
+The example given on the Drive REST API [docs for the `Open` command](https://developers.google.com/drive/web/integrate-open) are
 
 <pre>clientId: 1234567890-abcdefghijklmnopqrstuvwxyz.apps.googleusercontent.com
 appId:    1234567890</pre>
