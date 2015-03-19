@@ -14,11 +14,12 @@ var url = 'https://www.googleapis.com/drive/v2/files/'
           + API_key
 
 var options = {
-    "method":              "PUT",
-    "oAuthServiceName":    "drive",
-    "oAuthUseToken":       "always",
-    "modifiedDate":        newModifiedDate,
-    "imageMediaMetadata":  {"date": newDateTaken}}
+    "method":                  "PUT",
+    "oAuthServiceName":        "drive",
+    "oAuthUseToken":           "always",
+    "modifiedDate":            newModifiedDate,
+    "imageMediaMetadata":      {"date": newDateTaken},
+    "X-HTTP-Method-Override": "PATCH"}
 
 var Response = UrlFetchApp.fetch(url,options)  
 var ResponseStr = Response.getContentText()
