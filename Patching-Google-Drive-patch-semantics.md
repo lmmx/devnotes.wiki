@@ -19,7 +19,8 @@ var options = {
     "oAuthUseToken":           "always",
     "modifiedDate":            newModifiedDate,
     "imageMediaMetadata":      {"date": newDateTaken},
-    "X-HTTP-Method-Override": "PATCH"}
+    "X-HTTP-Method-Override":  "PATCH"
+              }
 
 var Response = UrlFetchApp.fetch(url,options)  
 var ResponseStr = Response.getContentText()
