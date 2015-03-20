@@ -94,6 +94,6 @@ copy(imglinks1.join('\n'));
 // etc.
 ```
 
-Paste into OpenList, click the *TabSave* icon to have all images download (on my computer the default filename for these data-uri images is `download`).
+Paste into <strike>OpenList</strike> *TabSave* (OpenList actually Googles the data-uri...) to have all images download (on my computer the default filename for these data-uri images is `download`).
 
 ## Rendering animation
