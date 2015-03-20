@@ -90,7 +90,7 @@ imglinks4 = imglinks.slice(61,80);
 imglinks5 = imglinks.slice(81,100);
 imglinks6 = imglinks.slice(101,imglinks.length);
 
-copy(imglinks.join('\n'));
+copy(imglinks1.join('\n'));
 // etc.
 ```
 
