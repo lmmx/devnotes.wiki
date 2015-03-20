@@ -74,9 +74,24 @@ Run a loop over these elements, open them in new tabs with [OpenList](https://ch
 imgs = document.querySelectorAll('img');
 imglinks = [];
 for (i=0;i<imgs.length;i++) {
-  imglinks.push(imgs[i].href);
+  imglinks.push(imgs[i].src);
 }
-copy(imglinks.join('\n'));
 ```
+
+If you've got ∞ RAM and/or just a few frames, just `copy(imglinks.join('\n'))`, else slice the array into manageable windows (opening too many tabs in a window can make Chrome croak)
+
+```
+imglinks1 = imglinks.slice(0,20);
+imglinks2 = imglinks.slice(21,40);
+imglinks3 = imglinks.slice(41,60);
+imglinks4 = imglinks.slice(61,80);
+imglinks5 = imglinks.slice(81,100);
+imglinks6 = imglinks.slice(101,imglinks.length);
+
+copy(imglinks.join('\n'));
+// etc.
+```
+
+Paste into OpenList, click the *TabSave* icon to have all images download (on my computer the default filename for these data-uri images is `download`).
 
 ## Rendering animation
