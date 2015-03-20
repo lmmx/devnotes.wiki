@@ -25,3 +25,5 @@ var options = {
 var Response = UrlFetchApp.fetch(url,options)  
 var ResponseStr = Response.getContentText()
 ```
+
+`UrlFetchApp` has been replaced by 
