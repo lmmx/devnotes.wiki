@@ -101,3 +101,9 @@ copy(imglinks1.join('\n'));
 Paste into <strike>OpenList</strike> *TabSave* (OpenList actually Googles the data-uri...) to have all images download (on my computer the default filename for these data-uri images is `download`).
 
 ## Rendering animation
+
+GIMP: `Ctrl` + `Alt` + `O` to add on top of an original layer :+1: 
+
+![](https://github.com/lmmx/devnotes/blob/master/FTanimation.gif?raw=true)
+
+<sup>Example animation generated this way, from [this canvas](http://hascanvas.com/fftvisualize2)</sup>
