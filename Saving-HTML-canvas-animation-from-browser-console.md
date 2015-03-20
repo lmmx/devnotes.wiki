@@ -72,7 +72,7 @@ Run a loop over these elements, open them in new tabs with <strike>[OpenList](ht
 
 <sup>Actually there's no need to open the images in tabs, just go straight to saving by clicking the pencil icon in *TabSave*</sup>
 
-![](https://github.com/lmmx/devnotes/blob/master/TabSave%20data%20uri%20download%20screenshot.png?raw=true)
+[![](https://github.com/lmmx/devnotes/blob/master/TabSave%20data%20uri%20download%20screenshot.png?raw=true)](https://github.com/lmmx/devnotes/blob/master/TabSave%20data%20uri%20download%20screenshot.png?raw=true)
 
 ```javascript
 // process the resultant images by pasting into OneList, then let TabSave do the downloading
