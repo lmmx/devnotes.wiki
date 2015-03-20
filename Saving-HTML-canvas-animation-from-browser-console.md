@@ -1,6 +1,6 @@
 ### No cross origin scripts, image download post processing guide
 
-Modified version of [this wonderful answer](http://stackoverflow.com/a/3515279/2668831) to a StackOverflow question on how to reproduce a HTML canvas locally using javascript.
+...but otherwise only a slightly modified version of [this wonderful answer](http://stackoverflow.com/a/3515279/2668831) to a StackOverflow question on how to reproduce a HTML canvas locally using javascript.
 
 <strike>Below</strike> [gisted here](https://gist.github.com/lmmx/04a87c473df61d2f3696) is the same code, with actual JS in place of cross-site calls to `raw.github...` links, which Google Chrome is blocking. Anyone else using this should probably verify their contents (see original question) rather than take my word though! :-) For my own reference.
 
