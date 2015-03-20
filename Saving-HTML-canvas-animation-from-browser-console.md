@@ -68,7 +68,11 @@ var w = setTimeout(function() { // give external JS 1 second of time to load
 
 * Use `Ctrl` + `C` in Chrome to select the elements (find the first in the sequence, remove all others, same for the end to give a full sequence)
 
-Run a loop over these elements, open them in new tabs with [OpenList](https://chrome.google.com/webstore/detail/openlist/nkpjembldfckmdchbdiclhfedcngbgnl?hl=en) and save with (my extension!) [TabSave](https://chrome.google.com/webstore/detail/tab-save/lkngoeaeclaebmpkgapchgjdbaekacki?hl=en) :smiley: 
+Run a loop over these elements, open them in new tabs with <strike>[OpenList](https://chrome.google.com/webstore/detail/openlist/nkpjembldfckmdchbdiclhfedcngbgnl?hl=en) and</strike> save with (my extension!) [TabSave](https://chrome.google.com/webstore/detail/tab-save/lkngoeaeclaebmpkgapchgjdbaekacki?hl=en) :smiley: 
+
+<sup>Actually there's no need to open the images in tabs, just go straight to saving by clicking the pencil icon in *TabSave*</sup>
+
+![](https://github.com/lmmx/devnotes/blob/master/TabSave%20data%20uri%20download%20screenshot.png?raw=true)
 
 ```javascript
 // process the resultant images by pasting into OneList, then let TabSave do the downloading
