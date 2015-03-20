@@ -74,9 +74,9 @@ Run a loop over these elements, open them in new tabs with [OpenList](https://ch
 imgs = document.querySelectorAll('img');
 imglinks = [];
 for (i=0;i<imgs.length;i++) {
-  imglinks.push(imglinks[i].href);
+  imglinks.push(imgs[i].href);
 }
-copy(imglinks.join('\n');
+copy(imglinks.join('\n'));
 ```
 
 ## Rendering animation
