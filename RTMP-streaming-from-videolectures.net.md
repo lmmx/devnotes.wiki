@@ -19,6 +19,8 @@ Son Hua [noted](http://songuke.blogspot.co.uk/2012/03/videolecturesnet-rtmp-stre
 
 Re: that last point, VLC can also take the command so rather than fiddling with local files written from the command line you can just give this network stream.
 
+* Note that the flv address will end in `.flv`, which should be dropped when appending to `clip.netConnectionUrl` + `sub_folder` to make the RTMP address to enter in VLC
+
 For [David MacKay's *Gaussian Process Basics*](http://videolectures.net/gpip06_mackay_gpb/), the address for VLC is `rtmp://oxy.videolectures.net/video/gpip06_mackay_gpb/flv:v000/a7/u7mevpiqbufsbd2g7yglhtyjymodckhh`
 
 [![](https://github.com/lmmx/devnotes/blob/master/rtmp%20videolectures.png?raw=true)](https://github.com/lmmx/devnotes/blob/master/rtmp%20videolectures.png?raw=true)
