@@ -1,7 +1,7 @@
 Son Hua [noted](http://songuke.blogspot.co.uk/2012/03/videolecturesnet-rtmp-streaming-url.html) that an RTMP address for videolectures.net videos is *Streaming URL = `clip.netConnectionUrl` + `sub_folder` + `clip.url`*. These seem to have been removed from the source code for the page, but:
 
-* `clip.netConnectionUrl` = "rtmp://oxy.videolectures.net/video"
-* `sub_folder` = the webpage suffix, e.g. "gpip06_mackay_gpb/" for "http://videolectures.net/gpip06_mackay_gpb/"
+* `clip.netConnectionUrl` = `rtmp://oxy.videolectures.net/video`
+* `sub_folder` = the webpage suffix, e.g. `gpip06_mackay_gpb/` for "http://videolectures.net/gpip06_mackay_gpb/"
 * `clip.url` can be found as outlined in [this Quora answer](http://www.quora.com/What-are-good-ways-to-download-a-rtmp-video-from-videolectures-net?share=1):
 
 >1. Redirect all RTMP traffic:
@@ -18,3 +18,5 @@ Son Hua [noted](http://songuke.blogspot.co.uk/2012/03/videolecturesnet-rtmp-stre
 >5. Now just paste the command you copied in Step 3 above onto your terminal and it should start downloading the video.
 
 Re: that last point, VLC can also take the command so rather than fiddling with local files written from the command line you can just give this network stream.
+
+For [David MacKay's *Gaussian Process Basics*](http://videolectures.net/gpip06_mackay_gpb/), the address for VLC is `rtmp://oxy.videolectures.net/video/gpip06_mackay_gpb/flv:v000/a7/u7mevpiqbufsbd2g7yglhtyjymodckhh`
