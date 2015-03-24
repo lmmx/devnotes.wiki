@@ -37,3 +37,5 @@ ffcast -s % ffmpeg -y -f x11grab -show_region 1 -framerate 15 \
     -vf crop="iw-mod(iw\\,2):ih-mod(ih\\,2)" $TMP_AVI         \
 && convert -set delay 10 -layers Optimize $TMP_AVI out.gif
 ```
+
+`gifcast` is now a command to create `out.gif` from the screen in whichever directory you're running in :smiley: 
