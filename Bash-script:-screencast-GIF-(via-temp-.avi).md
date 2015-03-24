@@ -7,4 +7,10 @@ cd FFcast && ./bootstrap && ./configure --enable-xrectsel --prefix /usr --libexe
 chmod 755 /home/louis/opt/FFcast
 ```
 
-If `unable to located package autoreconf` install `dh-autoreconf` (`sudo apt-get install dh-autoreconf`) ([via](http://askubuntu.com/questions/265471/autoreconf-not-found-error-during-making-qemu-1-4-0))
+If `unable to located package autoreconf` install `dh-autoreconf`
+
+```bash
+sudo apt-get install dh-autoreconf
+```
+
+[via](http://askubuntu.com/questions/265471/autoreconf-not-found-error-during-making-qemu-1-4-0)
