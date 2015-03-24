@@ -15,7 +15,17 @@ sudo apt-get install dh-autoreconf
 
 [via](http://askubuntu.com/questions/265471/autoreconf-not-found-error-during-making-qemu-1-4-0)
 
-* Installing `ffcast` with `xrectsel` seems to require installation of xrectsel and adding on `PATH` first, but then oddly manages to delete `xrectsel` upon installation. Delete `xrectsel` from your PATH statement in `.bashrc`
+```bash
+./bootstrap && ./configure --enable-xrectsel --prefix /usr --libexecdir /usr/lib --sysconfdir /etc && make && make DESTDIR="/home/louis/opt/FFcast" install
+```
+
+* Installing `ffcast` with `xrectsel` seems to require installation of xrectsel and adding on `PATH` first, but then oddly manages to delete `xrectsel` upon installation. Delete `xrectsel` from your PATH statement in `.bashrc` (it will be in `{ffcast_DESTDIR}/usr/bin/` alongside `ffcast`
+
+```bash
+export PATH=$PATH:/home/louis/opt/FFcast/usr/bin
+```
+
+* Delete `git` source directories
 
 ```bash
 #!/bin/bash
