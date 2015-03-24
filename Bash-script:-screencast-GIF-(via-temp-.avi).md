@@ -15,6 +15,8 @@ sudo apt-get install dh-autoreconf
 
 [via](http://askubuntu.com/questions/265471/autoreconf-not-found-error-during-making-qemu-1-4-0)
 
+* Installing `ffcast` with `xrectsel` seems to require installation of xrectsel and adding on `PATH` first, but then oddly manages to delete `xrectsel` upon installation. Delete `xrectsel` from your PATH statement in `.bashrc`
+
 ```bash
 #!/bin/bash
 TMP_AVI=$(mktemp /tmp/outXXXXXXXXXX.avi)
