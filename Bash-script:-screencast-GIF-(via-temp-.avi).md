@@ -26,6 +26,8 @@ export PATH=$PATH:/home/louis/opt/FFcast/usr/bin
 ```
 
 * Delete `git` source directories
+* Now that `ffcast` is a command, it can be used in a bash script to make a screencast (GIF via temporary avi video file), and this script can also be put onto the `PATH` for ease of use [via](http://unix.stackexchange.com/questions/113695/gif-screencasting-the-unix-way/113696#113696).
+* Create a file in `/usr/local/bin/` named e.g. `gifcast` (and `chmod 755` it) :
 
 ```bash
 #!/bin/bash
@@ -35,5 +37,3 @@ ffcast -s % ffmpeg -y -f x11grab -show_region 1 -framerate 15 \
     -vf crop="iw-mod(iw\\,2):ih-mod(ih\\,2)" $TMP_AVI         \
 && convert -set delay 10 -layers Optimize $TMP_AVI out.gif
 ```
-
-[via](http://unix.stackexchange.com/questions/113695/gif-screencasting-the-unix-way/113696#113696)
