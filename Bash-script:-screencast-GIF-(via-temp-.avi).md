@@ -40,4 +40,4 @@ ffcast -s % ffmpeg -y -f x11grab -show_region 1 -framerate 15 \
 
 `gifcast` is now a command to create `out.gif` from the screen in whichever directory you're running in :smiley: 
 
-* Note: if the script errors out with `error: external command '%' not found`, try removing the `%` in the script
+* Note: if the script errors out with `error: external command '%' not found`, try removing the `%` in the script after `-s` (see `man` pages)
