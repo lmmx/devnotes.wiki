@@ -74,3 +74,30 @@ digraph adenine {
 [1]: nodes_edges
 ")
 ```
+
+Not working: KEGG IDs being displayed, potentially multiple names per KEGG ID so just explicitly write out :disappointed: 
+
+```r
+boxes_and_circles <- "
+digraph boxes_and_circles {
+    # several 'node' statements
+    node [shape = box,
+          fontname = Helvetica]
+    A; B; C; D; E; F
+    node [shape = circle,
+          fixedsize = true,
+          width = 0.9] // sets as circles
+    1; 2; 3; 4; 5; 6; 7; 8
+    # several 'edge' statements
+    P-ribosyl-PP->P-ribosylamine; P-ribosylamine->P-ribosylglycinamide
+    P-ribosylglycinamide->P-ribosylformyl glycinamide; P-ribosylformyl glycinamide->P-ribosylamino imidazole (AIR)
+    P-ribosylamino imidazole (AIR)->P-ribosylamino imidazolecarboxylate (CAIR)
+    P-ribosylamino imidazolecarboxylate (CAIR)->P-ribosylsuccino carboxamide aminoimidazole (SAICAIR)
+    P-ribosylsuccino carboxamide aminoimidazole (SAICAIR)->adenine
+    
+    # a 'graph' statement
+    graph [overlap = true, fontsize = 10]
+}
+"
+grViz(boxes_and_circles)
+```
