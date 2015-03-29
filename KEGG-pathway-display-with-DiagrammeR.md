@@ -78,26 +78,39 @@ digraph adenine {
 Not working: KEGG IDs being displayed, potentially multiple names per KEGG ID so just explicitly write out :disappointed: 
 
 ```r
-boxes_and_circles <- "
-digraph boxes_and_circles {
-    # several 'node' statements
+purine_graph <- "
+digraph purine_graph {
+    # enzyme 'node' statements
     node [shape = box,
           fontname = Helvetica]
-    A; B; C; D; E; F
+    ADE4; ADE5; ADE8; ADE6; ADE7; ADE2; ADE1; etc
+    # gene 'node' statements
     node [shape = circle,
           fixedsize = true,
           width = 0.9] // sets as circles
-    1; 2; 3; 4; 5; 6; 7; 8
+    P-ribosyl-PP; P-ribosylamine; P-ribosylglycinamide; P-ribosylformyl glycinamide; P-ribosylformyl glycinamidine; P-ribosylamino imidazole (AIR); P-ribosylamino imidazolecarboxylate (CAIR); P-ribosylsuccino carboxamide aminoimidazole (SAICAIR); adenine
+
     # several 'edge' statements
-    P-ribosyl-PP->P-ribosylamine; P-ribosylamine->P-ribosylglycinamide
-    P-ribosylglycinamide->P-ribosylformyl glycinamide; P-ribosylformyl glycinamide->P-ribosylamino imidazole (AIR)
-    P-ribosylamino imidazole (AIR)->P-ribosylamino imidazolecarboxylate (CAIR)
-    P-ribosylamino imidazolecarboxylate (CAIR)->P-ribosylsuccino carboxamide aminoimidazole (SAICAIR)
-    P-ribosylsuccino carboxamide aminoimidazole (SAICAIR)->adenine
+    P-ribosyl-PP->ADE4
+    ADE4->P-ribosylamine
+    P-ribosylamine->ADE5
+    ADE5->P-ribosylglycinamide
+    P-ribosylglycinamide->ADE8
+    ADE8->P-ribosylformyl glycinamide
+    P-ribosylformyl glycinamide->ADE6
+    ADE6->P-ribosylformyl glycinamidine
+    P-ribosylformyl glycinamide->ADE7
+    ADE7->P-ribosylamino imidazole (AIR)
+    P-ribosylamino imidazole (AIR)->ADE2
+    ADE2->P-ribosylamino imidazolecarboxylate (CAIR)
+    P-ribosylamino imidazolecarboxylate (CAIR)->ADE1
+    ADE1->P-ribosylsuccino carboxamide aminoimidazole (SAICAIR)
+    P-ribosylsuccino carboxamide aminoimidazole (SAICAIR)->etc
+    etc->adenine
     
     # a 'graph' statement
     graph [overlap = true, fontsize = 10]
 }
 "
-grViz(boxes_and_circles)
+grViz(purine_graph)
 ```
