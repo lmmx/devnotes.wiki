@@ -77,6 +77,8 @@ digraph adenine {
 
 Not working: KEGG IDs being displayed, potentially multiple names per KEGG ID so just explicitly write out :disappointed: 
 
+...the following will crash all your open Chrome windows...
+
 ```r
 purine_graph <- "
 digraph purine_graph {
@@ -110,6 +112,46 @@ digraph purine_graph {
     
     # a 'graph' statement
     graph [overlap = true, fontsize = 10]
+}
+"
+grViz(purine_graph)
+```
+
+Don't use node labels with non-alphanumeric character (yes this hugely limits the usefulness)
+
+```r
+purine_graph <- "
+digraph purine_graph {
+    # enzyme 'node' statements
+node [shape = box,
+fontname = Helvetica]
+ADE4; ADE5; ADE8; ADE6; ADE7; ADE2; ADE1; etc
+# gene 'node' statements
+node [shape = circle,
+fixedsize = true,
+width = 0.9] // sets as circles
+P_ribosyl_PP; P_ribosylamine; P_ribosylglycinamide; P_ribosylformyl_glycinamide; P_ribosylformyl_glycinamidine; AIR; CAIR; SAICAIR; adenine
+
+# several 'edge' statements
+P_ribosyl-PP->ADE4
+ADE4->P_ribosylamine
+P_ribosylamine->ADE5
+ADE5->P_ribosylglycinamide
+P_ribosylglycinamide->ADE8
+ADE8->P_ribosylformyl_glycinamide
+P_ribosylformyl_glycinamide->ADE6
+ADE6->P_ribosylformyl_glycinamidine
+P_ribosylformyl_glycinamide->ADE7
+ADE7->AIR
+AIR->ADE2
+ADE2->CAIR
+CAIR->ADE1
+ADE1->SAICAIR
+SAICAIR->etc
+etc->adenine
+
+# a 'graph' statement
+graph [overlap = true, fontsize = 10]
 }
 "
 grViz(purine_graph)
