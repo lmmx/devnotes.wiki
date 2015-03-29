@@ -29,5 +29,48 @@ purine.graph <- parseKGML2DataFrame(purine.kgml, genesOnly = FALSE)
 `DiagrammeR` works with [DOT language](https://en.wikipedia.org/wiki/DOT_(graph_description_language)) graph specifications. `graphViz` can create these from this data frame (actually I think it's a `Diagrammer` function) :
 
 ```r
+nodes_edges <-
+    graphviz_single_df(
+        df = purine.graph,
+        edge_between = c("from -> to"),
+        node_attr = c("from:
+                   shape = circle,
+                   style = filled,
+                   height = 2,
+                   layer = 'all',
+                   fontname = Helvetica,
+                   fontsize = 42,
+                   fillcolor = lightblue",
+                      "to: 
+                   shape = circle,
+                   style = filled,
+                   height = 1,
+                   layer = 'all',
+                   fontname = Helvetica,
+                   fontsize = 0,
+                   fillcolor = seagreen3"),
+        edge_attr = "1:
+                   color = #ff000040,
+                   arrowhead = dot
+                  "
+    )
 
+# this is for the radial plot (stolen from flights example)
+
+grViz("
+digraph adenine {
+
+  # Graph statements
+  graph [layout = twopi,
+         overlap = false,
+         fixedsize = true,
+         ranksep = 11,
+         outputorder = edgesfirst]
+
+  # Nodes and edges
+  @@1
+
+}
+[1]: nodes_edges
+")
 ```
