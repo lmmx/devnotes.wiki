@@ -20,8 +20,10 @@ function sneakyRename() {
 
 On page load (including AJAX page loads) the likes of 
 
-> biochemistri.es/post/93627278206
+* [biochemistri.es/post/93627278206/pairing-and-stacking](http://biochemistri.es/post/93627278206/pairing-and-stacking)
 
-Change to their redirect short URL:
+... where the post title is appended to the ID, changes to the redirect short URL:
 
-> biochemistri.es/pairing-and-stacking
+* [biochemistri.es/pairing-and-stacking](http://biochemistri.es/pairing-and-stacking)
+
+Looks much nicer in the browser!
