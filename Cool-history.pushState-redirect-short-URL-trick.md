@@ -4,7 +4,7 @@ For a website which has redirect links with more readable names, you can
 * update the presented URL (if on that page) so that anyone wanting to share it will use the more readable redirect
   * if anyone doesn't have a modern browser it won't change anyway! :-)
 
-Very neat! 
+Very neat in practice! 
 
 
 ```javascript
