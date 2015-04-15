@@ -29,3 +29,6 @@ On page load (including AJAX page loads) the likes of
 :tada:
 
 Looks much nicer in the browser, and much more readable 'down the line' if someone chooses to share the page (they don't have to be aware of the redirects I've set up to take advantage of them)
+
+* Sites like Twitter truncate URLs so only the uninformative '/post/1234…' gets seen
+* Other sites like Wordpress automatically give at least date-informative URLs, and self-hosted PHP nightmares obviously have these neat customisable short URLs. This is the cheat's way to get that
