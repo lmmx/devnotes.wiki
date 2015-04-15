@@ -26,4 +26,6 @@ On page load (including AJAX page loads) the likes of
 
 * [biochemistri.es/pairing-and-stacking](http://biochemistri.es/pairing-and-stacking)
 
+:tada:
+
 Looks much nicer in the browser, and much more readable 'down the line' if someone chooses to share the page (they don't have to be aware of the redirects I've set up to take advantage of them)
