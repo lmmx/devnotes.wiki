@@ -33,7 +33,7 @@ function getgot		  {
 
 ### `gnews`
 
-`gnews` reports the `git status --porcelain` on a single line - this output uses the same syntax as the short format and will remain stable in the future of git (see [man pages](https://www.kernel.org/pub/software/scm/git/docs/git-status.html)). Python is run inline to parse the format neatly, and outputs a 'report' such as
+`gnews` reports the `git status --porcelain` on a single line - this output uses the same syntax as the short format and will remain stable in the future of git (see [man pages](https://www.kernel.org/pub/software/scm/git/docs/git-status.html)). Python is run inline to parse the format neatly, but since regular indent-parsing can't be used, it's done with iterable lists. The output is a 'report' string such as
 
 * Changed myfile.txt
 * Changed myfile.txt, myotherfile.txt
