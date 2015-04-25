@@ -2,9 +2,9 @@
 
 ```bash
 function take-shot      (){
-  # Allow take-shot to be used on its own by creating array if one doesn't exist
-  # ...this would leave an array lying around so still needs a wrapper: make-shots
-  # if [ -z ${shots+x} ]; then shots=(); fi
+  # Allow take-shot to be used on its own: create array if doesn't exist
+  if [ -z ${shots+x} ]; then shots=(); fi
+  # ...would leave an array lying around so still needs a wrapper: make-shots
   shootyear="$(date | awk '{print $6}')";
   shootmonth="$(date | awk '{print $2}')";
   mkdir -p "/gits/shots/$shootyear/$shootmonth";
