@@ -28,7 +28,7 @@ function shoot      (){
 }
 ```
 
-## `take-shots`
+### `take-shots`
 
 > [gist](https://gist.github.com/lmmx/ff57a8f7dff07effda2a)
 `take-shots`:
@@ -38,7 +38,7 @@ function shoot      (){
 * Repeats the URLs to use (percent-encoding characters thanks to Python [`urllib.quote`]()),
 * Returns to the original directory
 
-## `make-shots`
+### `make-shots`
 
 `make-shots` just copies the file(s) into the directory (make a commit when you're ready).
 
