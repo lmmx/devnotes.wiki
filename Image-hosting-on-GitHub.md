@@ -28,10 +28,9 @@ function shoot      (){
 }
 ```
 
-### `take-shots`
-
 > [gist](https://gist.github.com/lmmx/ff57a8f7dff07effda2a)
-`take-shots`:
+
+### `take-shots`
 
 * Adds one or more images to git-versioned repository,
 * Commits and pushes,
