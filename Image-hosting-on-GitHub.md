@@ -8,8 +8,11 @@ function take-shot      (){
   shootyear="$(date | awk '{print $6}')";
   shootmonth="$(date | awk '{print $2}')";
   mkdir -p "/gits/shots/$shootyear/$shootmonth";
-  cp $@ "/gits/shots/$shootyear/$shootmonth";
-  shots+=("https://raw.githubusercontent.com/lmmx/shots/master/$shootyear/$shootmonth/$(basename $@)");
+  shotfile="$(echo "$@")";
+  cp "$shotfile" "/gits/shots/$shootyear/$shootmonth";
+  shotfilename=$(basename "$shotfile");
+  encodedshot="$(python -c 'from urllib import quote; print quote("'"$shotfilename"'").encode("utf-8")')"
+  shots+=("https://raw.githubusercontent.com/lmmx/shots/master/$shootyear/$shootmonth/$encodedshot");
 }
 function make-shots     (){ for shot in "$@"; do take-shot $shot; done; shots=""; }
 function take-shots     (){ for shot in "$@"; do take-shot $shot; done; }
@@ -20,7 +23,7 @@ function shoot          (){
   git add .;
   git commit -m "Added $@";
   git push origin master;
-  cd -;
+  cd - > /dev/null;
   printf '%s\n' "${shots[@]}";
 }
 ```
@@ -29,7 +32,7 @@ function shoot          (){
 
 * Adds one or more images to git-versioned repository,
 * Commits and pushes,
-* Repeats the URLs to use (assuming no non-URL-friendly characters in filenames),
+* Repeats the URLs to use (percent-encoding characters thanks to Python [`urllib.quote`]()),
 * Returns to the original directory
 
 `make-shots` just copies the file(s) into the directory (make a commit when you're ready)
