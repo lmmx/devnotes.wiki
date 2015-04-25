@@ -1,15 +1,19 @@
 `.bashrc` functions to automate image hosting at [github.com/lmmx/shots](http://github.com/lmmx/shots) 
 
 ```bash
-function take-shot  (){
+function take-shot      (){
+  # Allow take-shot to be used on its own by creating array if one doesn't exist
+  # ...this would leave an array lying around so still needs a wrapper: make-shots
+  # if [ -z ${shots+x} ]; then shots=(); fi
   shootyear="$(date | awk '{print $6}')";
   shootmonth="$(date | awk '{print $2}')";
   mkdir -p "/gits/shots/$shootyear/$shootmonth";
   cp $@ "/gits/shots/$shootyear/$shootmonth";
   shots+=("https://raw.githubusercontent.com/lmmx/shots/master/$shotyear/$shotmonth/$(basename $@)");
 }
-function take-shots (){ for shot in "$@"; do take-shot $shot; done; }
-function shoot      (){
+function make-shots     (){ for shot in "$@"; do take-shot $shot; done; shots=""; }
+function take-shots     (){ for shot in "$@"; do take-shot $shot; done; }
+function shoot          (){
   shots=();
   take-shots "$@";
   cd /gits/shots/;
