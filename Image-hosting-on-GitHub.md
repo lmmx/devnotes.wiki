@@ -25,9 +25,13 @@ function shoot          (){
 }
 ```
 
+`take-shots`:
+
 * Adds one or more images to git-versioned repository,
 * Commits and pushes,
 * Repeats the URLs to use (assuming no non-URL-friendly characters in filenames),
 * Returns to the original directory
+
+`make-shots` just copies the files into the directory (make commit when you're ready)
 
 > [gist](https://gist.github.com/lmmx/ff57a8f7dff07effda2a)
