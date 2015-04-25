@@ -21,4 +21,9 @@ function shoot      (){
 }
 ```
 
+* Adds one or more images to git-versioned repository,
+* Commits and pushes,
+* Repeats the URLs to use (assuming no non-URL-friendly characters in filenames),
+* Returns to the original directory
+
 > [gist](https://gist.github.com/lmmx/ff57a8f7dff07effda2a)
