@@ -41,4 +41,4 @@ function shoot      (){
 
 `make-shots` just copies the file(s) into the directory (make a commit when you're ready).
 
-See also: [`gnews`](https://github.com/lmmx/devnotes/wiki/Automated-git-status-summary), which parses the `git status --porcelain` output to produce an automated summary message for a git commit. Useful here if you add multiple shots separately with `make-shots` then want to move everything to `origin master` (can be done with a single-command function, see link above).
+See also: [`gnews`](https://github.com/lmmx/devnotes/wiki/Automated-git-status-summary), which parses the `git status --porcelain` output to produce an automated summary message for a git commit. Useful here for adding multiple shots separately (`make-shots`) then moving everything to `origin master`, automating git commit message in a single command
