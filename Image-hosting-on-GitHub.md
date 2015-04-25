@@ -9,7 +9,7 @@ function take-shot      (){
   shootmonth="$(date | awk '{print $2}')";
   mkdir -p "/gits/shots/$shootyear/$shootmonth";
   cp $@ "/gits/shots/$shootyear/$shootmonth";
-  shots+=("https://raw.githubusercontent.com/lmmx/shots/master/$shotyear/$shotmonth/$(basename $@)");
+  shots+=("https://raw.githubusercontent.com/lmmx/shots/master/$shootyear/$shootmonth/$(basename $@)");
 }
 function make-shots     (){ for shot in "$@"; do take-shot $shot; done; shots=""; }
 function take-shots     (){ for shot in "$@"; do take-shot $shot; done; }
