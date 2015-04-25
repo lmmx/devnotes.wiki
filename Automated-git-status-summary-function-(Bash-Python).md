@@ -1,0 +1,40 @@
+Uses the regularly formatted `git status --porcelain`
+
+```bash
+function gnews		  {
+	gitnews="$(git status --porcelain)";
+	export gitnews;
+	gitreport="$(python -c 'from os import environ as e; gnew=e["gitnews"].split("\n");\
+	mods=[stat[3:] for stat in gnew if stat[0]=="M"];\
+	adds=[stat[3:] for stat in gnew if stat[0]=="A"];\
+	dels=[stat[3:] for stat in gnew if stat[0]=="D"];\
+	rens=[stat[3:] for stat in gnew if stat[0]=="R"];\
+	cops=[stat[3:] for stat in gnew if stat[0]=="C"];\
+	upds=[stat[3:] for stat in gnew if stat[0]=="U"];\
+	modreport=["Changed ".join(["",", ".join(statuslist)]) for statuslist in [mods] if len(mods)>0];\
+	addreport=["Added ".join(["",", ".join(statuslist)]) for statuslist in [adds] if len(adds)>0];\
+	delreport=["Deleted ".join(["",", ".join(statuslist)]) for statuslist in [dels] if len(dels)>0];\
+	renreport=["Renamed ".join(["",", ".join(statuslist)]) for statuslist in [rens] if len(rens)>0];\
+	copreport=["Copied ".join(["",", ".join(statuslist)]) for statuslist in [cops] if len(cops)>0];\
+	updreport=["Updated ".join(["",", ".join(statuslist)]) for statuslist in [upds] if len(upds)>0];\
+	report=[". ".join(stats) for stats in [modreport,addreport,delreport,renreport,copreport,updreport] if len(stats)>0];\
+	print ". ".join(report)')";
+	echo "$gitreport";
+}
+function getgot		  {
+	git add .;
+	commitment="$(gnews)";
+	git commit -m "$commitment";
+	git push origin master;
+}
+```
+
+> [gist](https://gist.github.com/lmmx/99d2f45c690d16e2a307)
+
+Makes reports using `git status --porcelain`, which uses the same syntax as the short format and will remain stable in the future of git (see [man pages](https://www.kernel.org/pub/software/scm/git/docs/git-status.html)). Python is run inline to parse the `--porcelain` format neatly, and outputs a 'report' such as
+
+* Changed myfile.txt
+* Changed myfile.txt, myotherfile.txt
+* Changed myfile.txt. Added myotherfile.txt
+
+and so on, for all possible variations of git-monitored activity. This is similar to the feature seen on GitHub, when modifying a file and allowing the web interface to make an automatic commit message.
