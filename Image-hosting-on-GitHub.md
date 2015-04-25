@@ -1,15 +1,15 @@
 `.bashrc` functions to automate image hosting at [github.com/lmmx/shots](http://github.com/lmmx/shots) 
 
 ```bash
-function take-shot      (){
+function take-shot  (){
   shootyear="$(date | awk '{print $6}')";
   shootmonth="$(date | awk '{print $2}')";
   mkdir -p "/gits/shots/$shootyear/$shootmonth";
   cp "$@" "/gits/shots/$shootyear/$shootmonth";
   shots+=("https://raw.githubusercontent.com/lmmx/shots/master/$shotyear/$shotmonth/$(basename $@)");
 }
-function take-shots     (){ for shot in "$@"; do take-shot $shot; done; }
-function shoot          (){
+function take-shots (){ for shot in "$@"; do take-shot $shot; done; }
+function shoot      (){
   shots=();
   take-shots "$@";
   cd /gits/shots/;
