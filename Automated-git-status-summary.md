@@ -19,6 +19,7 @@ function gnews		  {
 	updreport=["Updated ".join(["",", ".join(statuslist)]) for statuslist in [upds] if len(upds)>0];\
 	report=[". ".join(stats) for stats in [modreport,addreport,delreport,renreport,copreport,updreport] if len(stats)>0];\
 	print ". ".join(report)')";
+	unset gitnews;
 	echo "$gitreport";
 }
 function getgot		  {
