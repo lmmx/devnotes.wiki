@@ -2,22 +2,22 @@
 
 ```bash
 function take-shot      (){
-        shootyear="$(date | awk '{print $6}')";
-        shootmonth="$(date | awk '{print $2}')";
-        mkdir -p "/gits/shots/$shootyear/$shootmonth";
-        cp "$@" "/gits/shots/$shootyear/$shootmonth";
-        shots+=("https://raw.githubusercontent.com/lmmx/shots/master/$shotyear/$shotmonth/$(basename $@)");
+  shootyear="$(date | awk '{print $6}')";
+  shootmonth="$(date | awk '{print $2}')";
+  mkdir -p "/gits/shots/$shootyear/$shootmonth";
+  cp "$@" "/gits/shots/$shootyear/$shootmonth";
+  shots+=("https://raw.githubusercontent.com/lmmx/shots/master/$shotyear/$shotmonth/$(basename $@)");
 }
 function take-shots     (){ for shot in "$@"; do take-shot $shot; done; }
 function shoot          (){
-        shots=();
-        take-shots "$@";
-        cd /gits/shots/;
-        git add .;
-        git commit -m "Added $@";
-        git push origin master;
-        cd -;
-        printf '%s\n' "${shots[@]}";
+  shots=();
+  take-shots "$@";
+  cd /gits/shots/;
+  git add .;
+  git commit -m "Added $@";
+  git push origin master;
+  cd -;
+  printf '%s\n' "${shots[@]}";
 }
 ```
 
