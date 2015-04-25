@@ -31,7 +31,7 @@ function getgot		  {
 
 > [gist](https://gist.github.com/lmmx/99d2f45c690d16e2a307)
 
-## `gnews`
+### `gnews`
 
 `gnews` reports the `git status --porcelain` on a single line - this output uses the same syntax as the short format and will remain stable in the future of git (see [man pages](https://www.kernel.org/pub/software/scm/git/docs/git-status.html)). Python is run inline to parse the format neatly, and outputs a 'report' such as
 
@@ -41,6 +41,6 @@ function getgot		  {
 
 and so on, for all possible variations of git-monitored activity. This is similar to the feature seen on GitHub, when modifying a file and allowing the web interface to make an automatic commit message.
 
-## `getgot`
+### `getgot`
 
 This wrapper for `gnews` runs the `git add` command on the current directory, makes a commit with the `gnews`-generated report and pushes to `origin master`.
