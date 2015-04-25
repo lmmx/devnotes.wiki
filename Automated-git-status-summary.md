@@ -1,4 +1,4 @@
-Uses the regularly formatted `git status --porcelain`
+Uses the regular format from the `--porcelain` flag to produce a string summarising `git status`.
 
 ```bash
 function gnews		  {
@@ -31,10 +31,16 @@ function getgot		  {
 
 > [gist](https://gist.github.com/lmmx/99d2f45c690d16e2a307)
 
-Makes reports using `git status --porcelain`, which uses the same syntax as the short format and will remain stable in the future of git (see [man pages](https://www.kernel.org/pub/software/scm/git/docs/git-status.html)). Python is run inline to parse the `--porcelain` format neatly, and outputs a 'report' such as
+## `gnews`
+
+`gnews` reports the `git status --porcelain` on a single line - this output uses the same syntax as the short format and will remain stable in the future of git (see [man pages](https://www.kernel.org/pub/software/scm/git/docs/git-status.html)). Python is run inline to parse the format neatly, and outputs a 'report' such as
 
 * Changed myfile.txt
 * Changed myfile.txt, myotherfile.txt
 * Changed myfile.txt. Added myotherfile.txt
 
 and so on, for all possible variations of git-monitored activity. This is similar to the feature seen on GitHub, when modifying a file and allowing the web interface to make an automatic commit message.
+
+## `getgot`
+
+This wrapper for `gnews` runs the `git add` command on the current directory, makes a commit with the `gnews`-generated report and pushes to `origin master`.
