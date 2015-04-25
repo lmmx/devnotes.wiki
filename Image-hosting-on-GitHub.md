@@ -35,6 +35,8 @@ function shoot      (){
 * Repeats the URLs to use (percent-encoding characters thanks to Python [`urllib.quote`]()),
 * Returns to the original directory
 
-`make-shots` just copies the file(s) into the directory (make a commit when you're ready)
+`make-shots` just copies the file(s) into the directory (make a commit when you're ready).
+
+See also: [`getgot`](https://github.com/lmmx/devnotes/wiki/Automated-git-status-summary), which parses the `git status --porcelain` output to produce an automated summary message for a git commit. Useful here if you add multiple shots separately with `make-shots` then want to move everything to `origin master`.
 
 > [gist](https://gist.github.com/lmmx/ff57a8f7dff07effda2a)
