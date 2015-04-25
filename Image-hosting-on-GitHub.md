@@ -34,7 +34,7 @@ function shoot      (){
 
 * Adds one or more images to git-versioned repository,
 * Commits and pushes,
-* Repeats the URLs to use (percent-encoding characters thanks to Python [`urllib.quote`]()),
+* Repeats the URLs to use (percent-encodes characters with Python [`urllib.quote`](http://stackoverflow.com/questions/6431061/python-encoding-characters-with-urllib-quote)),
 * Returns to the original directory
 
 ### `make-shots`
