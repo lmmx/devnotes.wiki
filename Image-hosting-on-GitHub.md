@@ -18,4 +18,4 @@ function shoot          (){
 }
 ```
 
-> ([gist](https://gist.github.com/lmmx/ff57a8f7dff07effda2a))
+> [gist](https://gist.github.com/lmmx/ff57a8f7dff07effda2a)
