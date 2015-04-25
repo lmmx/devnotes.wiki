@@ -43,4 +43,6 @@ and so on, for all possible variations of git-monitored activity. This is simila
 
 ### `getgot`
 
-This wrapper for `gnews` runs the `git add` command on the current directory, makes a commit with the `gnews`-generated report and pushes to `origin master`. Dumb function names are for ease of tab completion unique to my .bashrc and installed programs, feel free to rename for your own system :smile: 
+This wrapper for `gnews` runs the `git add` command on the current directory, makes a commit with the `gnews`-generated report and pushes to `origin master`.
+
+**Disclaimer** Odd function names are for ease of tab completion unique to my .bashrc and installed programs, feel free to rename for your own system :smile: 
