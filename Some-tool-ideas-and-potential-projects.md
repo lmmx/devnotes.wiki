@@ -5,3 +5,8 @@
 * [Journal statistics analysis](https://twitter.com/clathrin/status/593352758914326528)
 * Check out [Ben Moore's work](https://twitter.com/benjaminlmoore/status/593374614560100352) in more detail ([github.com/blmoore/blmR](https://github.com/blmoore/blmR/))
 * Check out [rforbiochemists](http://rforbiochemists.blogspot.co.uk/) workshop
+
+Also
+
+* [Computational Protein Structure Prediction and Design](https://www.youtube.com/playlist?list=PLHn7WmALbthnAwbJ4mWw5gk8dgqsjRL87)
+* [Integrated Analysis in Systems Biology](https://www.coursera.org/course/integratedanalysis)
