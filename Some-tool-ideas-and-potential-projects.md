@@ -5,6 +5,7 @@
 * [Journal statistics analysis](https://twitter.com/clathrin/status/593352758914326528)
 * Check out [Ben Moore's work](https://twitter.com/benjaminlmoore/status/593374614560100352) in more detail ([github.com/blmoore/blmR](https://github.com/blmoore/blmR/))
 * Check out [rforbiochemists](http://rforbiochemists.blogspot.co.uk/) workshop
+* Parse the Jack Baskin School of Engineering [class listings](https://courses.soe.ucsc.edu/) for free course materials
 
 Also
 
