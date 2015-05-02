@@ -6,6 +6,7 @@
 * Check out [Ben Moore's work](https://twitter.com/benjaminlmoore/status/593374614560100352) in more detail ([github.com/blmoore/blmR](https://github.com/blmoore/blmR/))
 * Check out [rforbiochemists](http://rforbiochemists.blogspot.co.uk/) workshop
 * Parse the Jack Baskin School of Engineering [class listings](https://courses.soe.ucsc.edu/) for free course materials
+  * e.g. [Application and Analysis of Microarrays](https://classes.soe.ucsc.edu/bme210/Winter03/ProbSet2.html)
 
 Also
 
