@@ -1,6 +1,6 @@
 * Academic document editor
 * Altmetrics network explorer
-* Update TabSave:
+* Update [TabSave](https://github.com/lmmx/tabsave):
   * CrossRef for PDF metadata not Google Scholar perhaps for reliability
   * Twitter timeline access for tweeted papers ([via Vaughn](https://twitter.com/vscooper/status/594477060191551488))
   * ...better DOI performance
