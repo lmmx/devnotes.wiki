@@ -13,6 +13,7 @@
   * e.g. [Application and Analysis of Microarrays](https://classes.soe.ucsc.edu/bme210/Winter03/ProbSet2.html)
 * Read about [iterators in Julia](http://slendermeans.org/julia-iterators.html)
 * Read annotation-related junk like [this](https://medium.com/meedan-labs/web-annotation-is-already-at-scale-8bb0dbfc0c9)
+* Try [Kallisto](http://pachterlab.github.io/kallisto/) (see [review](http://nextgenseek.com/2015/05/kallisto-a-new-ultra-fast-rna-seq-quantitation-method/))
 
 Also
 
