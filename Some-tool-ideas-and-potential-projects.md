@@ -12,6 +12,7 @@
 * Parse the Jack Baskin School of Engineering [class listings](https://courses.soe.ucsc.edu/) for free course materials
   * e.g. [Application and Analysis of Microarrays](https://classes.soe.ucsc.edu/bme210/Winter03/ProbSet2.html)
 * Read about [iterators in Julia](http://slendermeans.org/julia-iterators.html)
+* Read annotation-related junk like [this](https://medium.com/meedan-labs/web-annotation-is-already-at-scale-8bb0dbfc0c9)
 
 Also
 
