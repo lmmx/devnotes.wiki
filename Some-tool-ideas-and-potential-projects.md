@@ -4,6 +4,9 @@
   * CrossRef for PDF metadata not Google Scholar perhaps for reliability
   * Twitter timeline access for tweeted papers ([via Vaughn](https://twitter.com/vscooper/status/594477060191551488))
   * ...better DOI performance
+* One-click citation button:
+  
+  doi ==> `<a href="http://dx.doi.org/..." title="{via CrossRef}" data-doi="{doi}">{APA citation}</a>` ?
 * GO tool/s ? In future, [non-protein entities will be annotated](http://nar.oxfordjournals.org/content/43/D1/D1057.full.pdf)
 * Make an R package?
 * [Journal statistics analysis](https://twitter.com/clathrin/status/593352758914326528)
