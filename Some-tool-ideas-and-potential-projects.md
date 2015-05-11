@@ -18,7 +18,7 @@
 * Read about [iterators in Julia](http://slendermeans.org/julia-iterators.html)
 * Read annotation-related junk like [this](https://medium.com/meedan-labs/web-annotation-is-already-at-scale-8bb0dbfc0c9)
 * Try [Kallisto](http://pachterlab.github.io/kallisto/) (see [review](http://nextgenseek.com/2015/05/kallisto-a-new-ultra-fast-rna-seq-quantitation-method/))
-
+* Latest Shiny has [ability to communicate Google Maps API change to R](http://r-video-tutorial.blogspot.co.uk/2015/05/exchange-data-between-r-and-google-maps.html)
 Also
 
 * [Computational Protein Structure Prediction and Design](https://www.youtube.com/playlist?list=PLHn7WmALbthnAwbJ4mWw5gk8dgqsjRL87)
