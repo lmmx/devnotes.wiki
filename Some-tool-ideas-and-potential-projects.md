@@ -28,4 +28,5 @@ Also
 
 Site junk:
 
-* Post pagination link URL rewrite with aliases, "«TITLE«" // "»TITLE»"
+* Post pagination link URL rewrite with aliases, `«POST TITLE«` // `»POST TITLE»`
+   * maybe a `data-` attrib `::before:hover` popover thing rather than olde worlde `title` attribute tooltip
