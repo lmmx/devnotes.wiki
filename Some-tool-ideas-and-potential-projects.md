@@ -25,3 +25,7 @@ Also
 * [Integrated Analysis in Systems Biology](https://www.coursera.org/course/integratedanalysis)
 * `learn.pl`
 * [Entropy/enthalpy compensation](https://twitter.com/rgcjk/status/596070716329496576)
+
+Site junk:
+
+* Post pagination link URL rewrite with aliases, "«TITLE«" // "»TITLE»"
