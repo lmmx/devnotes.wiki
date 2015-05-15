@@ -34,3 +34,7 @@ Site junk:
 Memo:
 
 * Review MVC listings
+
+Chodera lab:
+
+* ["Replace GBSA param reading with standard format"](https://github.com/choderalab/gbff/blob/master/utils.py#L59)
