@@ -4,6 +4,8 @@
   * CrossRef for PDF metadata not Google Scholar perhaps for reliability
   * Twitter timeline access for tweeted papers ([via Vaughn](https://twitter.com/vscooper/status/594477060191551488))
   * ...better DOI performance
+  * Reply to Tarecq / test on Mac
+  * [Use this](http://stackoverflow.com/questions/6293893/how-to-force-files-to-open-in-browser-instead-of-download-pdf) with ResearchGate PDFs somehow?
 * One-click citation button:
   
   doi ==> `<a href="http://dx.doi.org/..." title="{via CrossRef}" data-doi="{doi}">{APA citation}</a>` ?
