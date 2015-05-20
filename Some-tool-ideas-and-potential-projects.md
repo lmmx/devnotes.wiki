@@ -37,7 +37,10 @@ Memo:
 
 * Former MVC listings, SB1, DtR
 * Mustafa's [V&A talk](http://www.vam.ac.uk/content/articles/f/friday-late/) Friday 29th May 18:30-20:00
+* Email Eriko re: further sources of antibiotics than polyketides/NRPS
+
 
 Chodera lab:
 
 * ["Replace GBSA param reading with standard format"](https://github.com/choderalab/gbff/blob/master/utils.py#L59)
+
