@@ -1,5 +1,5 @@
 * Download [swig](http://www.swig.org/download.html) - `apt-get install swig` for ease
-* Download [Sphinxbase](http://sourceforge.net/projects/cmusphinx/files/sphinxbase/5prealpha/sphinxbase-5prealpha.tar.gz/download) (currently v.5, check [sourceforge for latest](http://cmusphinx.sourceforge.net/wiki/download))
+* Download [Sphinxbase](http://sourceforge.net/projects/cmusphinx/files/sphinxbase/5prealpha/sphinxbase-5prealpha.tar.gz/download) (currently v.5, check [<strike>sourceforge</strike>](http://cmusphinx.sourceforge.net/wiki/download) [GitHub](https://github.com/cmusphinx/pocketsphinx/) for latest)
   * `mv sphinxbase-XXXX sphinxbase; cd sphinxbase`
   * `./configure`
   * `make`
