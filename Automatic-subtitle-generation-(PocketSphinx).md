@@ -8,7 +8,7 @@
   * `./configure`
   * `make clean all`
 
-             ../../src/libpocketsphinx/.libs/libpocketsphinx.so: undefined reference to `cmd_ln_print_values_r'
+          ../../src/libpocketsphinx/.libs/libpocketsphinx.so: undefined reference to `cmd_ln_print_values_r'
 
   * <strike>`make check`</strike>
   * <strike>`sudo make install`</strike>
