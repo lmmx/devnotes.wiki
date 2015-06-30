@@ -12,3 +12,14 @@
 
   * <strike>`make check`</strike>
   * <strike>`sudo make install`</strike>
+
+---
+
+## Accurate subtitles (provided in text file) to .srt
+
+* Install `maven2` and then build [sphinx4](https://github.com/cmusphinx/sphinx4)
+* Make a test video clip, transcribe it manually, convert video to proper format:
+
+    ffmpeg -i Short_clip.mp4 -acodec pcm_s16le -ac 1 -ar 16000 Short_clip.wav
+
+* Use [long audio alignment](http://cmusphinx.sourceforge.net/2014/07/long-audio-aligner-landed-in-trunk/) being developed in Sphinx
