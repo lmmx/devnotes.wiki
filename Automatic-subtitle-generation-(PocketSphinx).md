@@ -23,3 +23,5 @@
 `ffmpeg -i Short_clip.mp4 -acodec pcm_s16le -ac 1 -ar 16000 Short_clip.wav`
 
 * Use [long audio alignment](http://cmusphinx.sourceforge.net/2014/07/long-audio-aligner-landed-in-trunk/) being developed in Sphinx
+
+`java -cp sphinx4-samples/target/sphinx4-samples-1.0-SNAPSHOT-jar-with-dependencies.jar sphinx4-core/src/main/java/edu/cmu/sphinx/alignment/LongTextAligner.java Short_clip.wav file.txt en-us-generic cmudict-5prealpha.dict cmudict-5prealpha.fst.ser`
