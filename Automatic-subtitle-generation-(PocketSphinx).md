@@ -24,4 +24,8 @@
 
 * Use [long audio alignment](http://cmusphinx.sourceforge.net/2014/07/long-audio-aligner-landed-in-trunk/) being developed in Sphinx
 
-`java -cp sphinx4-samples/target/sphinx4-samples-1.0-SNAPSHOT-jar-with-dependencies.jar sphinx4-core/src/main/java/edu/cmu/sphinx/alignment/LongTextAligner.java Short_clip.wav file.txt en-us-generic cmudict-5prealpha.dict cmudict-5prealpha.fst.ser`
+* <strike>`videogrep --input Short_clip.mp4 --transcribe` produces `Short_clip.mp4.transcription.txt`</strike>
+
+* Manually transcribe to `Short_clip_manual_transcription.txt`
+
+>  java -cp sphinx4-samples/target/sphinx4-samples-1.0-SNAPSHOT-jar-with-dependencies.jar edu.cmu.sphinx.demo.aligner.AlignerDemo Short_clip.wav Short_clip_manual_transcription.txt en-us-generic cmudict-5prealpha.dict cmudict-5prealpha.fst.ser
