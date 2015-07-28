@@ -4,9 +4,9 @@
 > ---
 > Qs. How should one go about learning the Go language? What material (books, eBooks, online tutorials etc.) would you recommend?
 
-> Andrew: First stop is the Go Tour. Then get Go installed and you must read the “How to Write Go Code” page. Then, check out the articles linked from golang.org/doc/ and the Go Blog in general. I like Go By Example for lots of clean examples of Go in action. There’s also the very nice Learn Go in Y minutes document, which walks through most of Go’s language features.
+> Andrew: First stop is the [Go Tour](http://tour.golang.org/). Then get Go installed and **you must read** the “[How to Write Go Code](http://golang.org/doc/code.html)” page. Then, check out the articles linked from [golang.org/doc/](http://golang.org/doc/) and the [Go Blog](http://blog.golang.org/) in general. I like [Go By Example](https://gobyexample.com/) for lots of clean examples of Go in action. There’s also the very nice [Learn Go in Y minutes](http://learnxinyminutes.com/docs/go/) document, which walks through most of Go’s language features.
 
-> If you’re the kind of person who would prefer to kick back and watch some videos, try my “Code that grows with grace” and “A simple programming environment”, as well as Russ Cox’s “A Tour of Go”.
+> If you’re the kind of person who would prefer to kick back and watch some videos, try my “[Code that grows with grace](http://talks.golang.org/2012/chat.slide#1)” and “[A simple programming environment](http://talks.golang.org/2012/simple.slide#1)”, as well as Russ Cox’s “[A Tour of Go](http://youtu.be/ytEkHepK08c)”.
 
 > ---
 
