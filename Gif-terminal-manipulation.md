@@ -47,3 +47,5 @@ gifsicle -O3 --lossy=30 -o output.gif input_reduced_x2.gif
 ```
 
 Unlike the hosted service at [ezgif.com/optimize](http://ezgif.com/optimize) (which is great!), can use any value for the `--lossy` flag.
+
+* todo: add optional `$3` parameter to declare output file on that bashrc function
