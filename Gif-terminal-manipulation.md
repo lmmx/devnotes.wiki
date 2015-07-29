@@ -35,7 +35,7 @@ function gifopt() {
 }
 ```
 
-Replace /usr/bin/gifsicle with new release (static binary) [via](https://pornel.net/lossygif) current GitHub release: [1.82.1](https://github.com/pornel/giflossy/releases/tag/lossy%2F1.82.1)
+Replace `/usr/bin/gifsicle` with new release (static binary) [via](https://pornel.net/lossygif) current GitHub release: [1.82.1](https://github.com/pornel/giflossy/releases/tag/lossy%2F1.82.1)
 
 ```sh
 gifsicle -O3 --lossy=30 -o output.gif input_reduced_x2.gif
@@ -65,6 +65,21 @@ function gifopt() {
 	local oldfilesize=$(du -h $inputgif | cut -f1)
 	local newfilesize=$(du -h $outputgif | cut -f1)
 	echo "File reduced from $oldfilesize to $newfilesize as $outputgif"
+}
+```
+
+You can then chain them together, first making a suitable frame reduction towards file size (roughly half frames gives half file size), followed by as heavy a lossy setting as needed to get to whatever max. file size you're aiming at.
+
+I've added one more function to quickly modify the output gif (in-place) if its speed isn't quite right after going through the frame reduction.
+
+```sh
+function gifspeedchange() {
+  # args: $gif_path $frame_delay (1 = 0.1s)
+  local orig_gif="${1?'Missing GIF filename parameter'}"
+  local frame_delay=${2?'Missing frame delay parameter'}
+  gifsicle --batch --delay $frame_delay $orig_gif
+  local newframerate=$(echo "$frame_delay*10" | bc)
+  echo "new GIF frame rate: $newframerate ms"
 }
 ```
 
