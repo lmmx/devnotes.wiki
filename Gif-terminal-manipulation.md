@@ -100,6 +100,7 @@ alias recentsizes='du -h $(recent)'
 alias recent='ls -ht | head'
 ```
 
-* `gif_framecount_reducer flashy.gif 4; gifopt flashy_r*4.gif 60` - run at a setting of 60 on the result of a framecount reduction step (on the output `flashy_reduced_x4.gif`)
+* `gif_framecount_reducer flashy.gif 4; gifopt flashy_r*4.gif 60` - run at a setting of 60 on the result of a framecount reduction step (on the output `flashy_reduced_x4.gif`), the `_reduced_x{number}` gets stripped off to give `flashy-opt.gif`
+* In the upload preview (or open directly in a browser) if the speed isn't right, change it (almost instant): e.g `gifspeedchange flashy-opt.gif 4` to use 40ms frame delay for all frames
 
 * related: [`ffcast`/`xrectsel` GIF screencast function](https://github.com/lmmx/devnotes/wiki/Bash-script:-screencast-GIF-(via-temp-.avi))
