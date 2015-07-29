@@ -100,6 +100,6 @@ alias recentsizes='du -h $(recent)'
 alias recent='ls -ht | head'
 ```
 
-* `gif_framecount_reducer flashy.gif 4; gifopt flashy_r*4.gif 60` - run at a setting of 60 immediately after (on the output `flashy_reduced_x4.gif`)
+* `gif_framecount_reducer flashy.gif 4; gifopt flashy_r*4.gif 60` - run at a setting of 60 on the result of a framecount reduction step (on the output `flashy_reduced_x4.gif`)
 
 * related: [`ffcast`/`xrectsel` GIF screencast function](https://github.com/lmmx/devnotes/wiki/Bash-script:-screencast-GIF-(via-temp-.avi))
