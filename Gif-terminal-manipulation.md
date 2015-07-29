@@ -59,8 +59,8 @@ function gifopt() {
 	fi
 	local inputgif="${1?'Missing input file parameter'}"
 	local gifname="$(basename $inputgif .gif)"
-	basegifname=$(echo "$gifname" | sed 's/_reduced_x[0-9]//g')
-	outputgif="$basegifname-opt.gif"
+	local basegifname=$(echo "$gifname" | sed 's/_reduced_x[0-9]//g')
+	local outputgif="$basegifname-opt.gif"
 	gifsicle -O3 --lossy="$loss_level" -o "$outputgif" "$inputgif";
 	local oldfilesize=$(du -h $inputgif | cut -f1)
 	local newfilesize=$(du -h $outputgif | cut -f1)
