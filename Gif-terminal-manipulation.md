@@ -48,5 +48,29 @@ gifsicle -O3 --lossy=30 -o output.gif input_reduced_x2.gif
 
 Unlike the hosted service at [ezgif.com/optimize](http://ezgif.com/optimize) (which is great!), can use any value for the `--lossy` flag.
 
-* todo: add optional `$3` parameter to declare output file on that bashrc function
+```sh
+function gifopt() {
+	# args: $input_file ($loss_level)
+	if [ -z "$2" ]
+	then
+		# use default of 30
+		loss_level=30
+	elif [[ "$2" =~ ^[0-9]+$ ]] && [ "$2" -ge 30 -a "$2" -le 200 ]
+	then
+		loss_level=$2
+	else
+		echo "${2:-"Loss level parameter must be an integer from 30-200"}" 1>&2
+		exit 1
+	fi
+	local inputgif="${1?'Missing input file parameter'}"
+	local gifname="$(basename $inputgif .gif)"
+	basegifname=$(echo "$gifname" | sed 's/_reduced_x[0-9]//g')
+	outputgif="$basegifname-opt.gif"
+	gifsicle -O3 --lossy="$loss_level" -o "$outputgif" "$inputgif";
+	local oldfilesize=$(du -h $inputgif | cut -f1)
+	local newfilesize=$(du -h $outputgif | cut -f1)
+	echo "File reduced from $oldfilesize to $newfilesize as $outputgif"
+}
+```
+
 * related: [`ffcast`/`xrectsel` GIF screencast function](https://github.com/lmmx/devnotes/wiki/Bash-script:-screencast-GIF-(via-temp-.avi))
