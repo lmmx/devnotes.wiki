@@ -83,4 +83,23 @@ function gifspeedchange() {
 }
 ```
 
+## The workflow
+
+> Tip: the optimisation will work best on animations with consistently unchanging regions - i.e. it seeks to make these transparent across frames.
+
+An example workflow then might look like this:
+
+* run [`gifcast`](https://github.com/lmmx/devnotes/wiki/Bash-script:-screencast-GIF-(via-temp-.avi)), selecting a video playing on the screen
+* manually modify the output gif (crop, cut off surplus end frames, "merge down" starting frames appropriately) in Photoshop/GIMP etc.
+* quickly check the filesizes (I use the alias below to get a neat `head` of recently modified files with their sizes), get an idea of frame rate
+   * roughly aim for a frame reduction equivalent to `current file size` / `2 x final file size`
+   * if you have a 30MB GIF to start with, aiming for 3 MB (e.g. for Twitter), reduce maybe 4x, towards ~7MB. Optimisation at a light (`--lossy=30`) default setting will likely reach 3MB - the output will let you know the file size it reaches.
+
+```sh
+alias recentsizes='du -h $(recent)'
+alias recent='ls -ht | head'
+```
+
+* `gif_framecount_reducer flashy.gif 4; gifopt flashy_r*4.gif 60` - run at a setting of 60 immediately after (on the output `flashy_reduced_x4.gif`)
+
 * related: [`ffcast`/`xrectsel` GIF screencast function](https://github.com/lmmx/devnotes/wiki/Bash-script:-screencast-GIF-(via-temp-.avi))
