@@ -36,4 +36,4 @@ while read line; do eval "$line"; done < <(echo "$cpcommands")
 
 > <sup>NB awk won't take variables identically named to shell variables, so `procvar` ⇢ `procnum`
 
-`chmod 777 /home/louis/Desktop/video*.flv` afterwards.
+`chmod 777 /home/louis/Desktop/vid*.flv` afterwards.
