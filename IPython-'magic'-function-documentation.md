@@ -2108,57 +2108,63 @@ causes ipython to simply issue system('ls'), typing:
     
     This is very useful when trying to use such lists as arguments to
     system commands.
-%system:
-    Shell execute - run shell command and capture output (!! is short-hand).
+
+## %system
+
+Shell execute - run shell command and capture output (!! is short-hand).
     
     %sx command
+
+IPython will run the given command using commands.getoutput(), and
+return the result formatted as a list (split on '\n').  Since the
+output is _returned_, it will be stored in ipython's regular output
+cache Out[N] and in the '_N' automatic variables.
     
-    IPython will run the given command using commands.getoutput(), and
-    return the result formatted as a list (split on '\n').  Since the
-    output is _returned_, it will be stored in ipython's regular output
-    cache Out[N] and in the '_N' automatic variables.
+Notes:
     
-    Notes:
+1) If an input line begins with '!!', then %sx is automatically
+invoked.  That is, while:
     
-    1) If an input line begins with '!!', then %sx is automatically
-    invoked.  That is, while:
+    !ls
     
-      !ls
+causes ipython to simply issue system('ls'), typing:
     
-    causes ipython to simply issue system('ls'), typing:
+    !!ls
     
-      !!ls
+is a shorthand equivalent to:
     
-    is a shorthand equivalent to:
+    %sx ls
     
-      %sx ls
+2) %sx differs from %sc in that %sx automatically splits into a list,
+like '%sc -l'.  The reason for this is to make it as easy as possible
+to process line-oriented shell output via further python commands.
+%sc is meant to provide much finer control, but requires more
+typing.
+
+3) Just like %sc -l, this is a list with special attributes:
     
-    2) %sx differs from %sc in that %sx automatically splits into a list,
-    like '%sc -l'.  The reason for this is to make it as easy as possible
-    to process line-oriented shell output via further python commands.
-    %sc is meant to provide much finer control, but requires more
-    typing.
+    .l (or .list) : value as list.
+    .n (or .nlstr): value as newline-separated string.
+    .s (or .spstr): value as whitespace-separated string.
     
-    3) Just like %sc -l, this is a list with special attributes:
-    
-      .l (or .list) : value as list.
-      .n (or .nlstr): value as newline-separated string.
-      .s (or .spstr): value as whitespace-separated string.
-    
-    This is very useful when trying to use such lists as arguments to
-    system commands.
-%tb:
-    Print the last traceback with the currently active exception mode.
-    
-    See %xmode for changing exception reporting modes.
-%time:
-    Time execution of a Python statement or expression.
-    
-    The CPU and wall clock times are printed, and the value of the
-    expression (if any) is returned.  Note that under Win32, system time
-    is always reported as 0, since it can not be measured.
-    
-    This function can be used both as a line and cell magic:
+This is very useful when trying to use such lists as arguments to
+system commands.
+
+## %tb
+
+Print the last traceback with the currently active exception mode.
+
+See %xmode for changing exception reporting modes.
+
+## %time
+
+Time execution of a Python statement or expression.
+
+The CPU and wall clock times are printed, and the value of the
+expression (if any) is returned.  Note that under Win32, system time
+is always reported as 0, since it can not be measured.
+
+This function can be used both as a line and cell magic:
     
     - In line mode you can time a single-line statement (though multiple
       ones can be chained with using semicolons).
@@ -2188,41 +2194,47 @@ causes ipython to simply issue system('ls'), typing:
       CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s
       Wall time: 0.00
     
-      Note that the time needed by Python to compile the given expression
-      will be reported if it is more than 0.1s.  In this example, the
-      actual exponentiation is done by Python at compilation time, so while
-      the expression can take a noticeable amount of time to compute, that
-      time is purely due to the compilation:
+Note that the time needed by Python to compile the given expression
+will be reported if it is more than 0.1s.  In this example, the
+actual exponentiation is done by Python at compilation time, so while
+the expression can take a noticeable amount of time to compute, that
+time is purely due to the compilation:
     
-      In [5]: %time 3**9999;
-      CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s
-      Wall time: 0.00 s
+    In [5]: %time 3**9999;
+    CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s
+    Wall time: 0.00 s
+  
+    In [6]: %time 3**999999;
+    CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s
+    Wall time: 0.00 s
+    Compiler : 0.78 s
+
+## %timeit
+
+Time execution of a Python statement or expression
     
-      In [6]: %time 3**999999;
-      CPU times: user 0.00 s, sys: 0.00 s, total: 0.00 s
-      Wall time: 0.00 s
-      Compiler : 0.78 s
-%timeit:
-    Time execution of a Python statement or expression
-    
-    Usage, in line mode:
-      %timeit [-n<N> -r<R> [-t|-c] -q -p<P> -o] statement
-    or in cell mode:
-      %%timeit [-n<N> -r<R> [-t|-c] -q -p<P> -o] setup_code
-      code
-      code...
+Usage, in line mode:
+  
+    %timeit [-n<N> -r<R> [-t|-c] -q -p<P> -o] statement
+
+or in cell mode:
+
+    %%timeit [-n<N> -r<R> [-t|-c] -q -p<P> -o] setup_code
+    code
+    code...
     
     Time execution of a Python statement or expression using the timeit
     module.  This function can be used both as a line and cell magic:
     
-    - In line mode you can time a single-line statement (though multiple
-      ones can be chained with using semicolons).
+- In line mode you can time a single-line statement (though multiple
+  ones can be chained with using semicolons).
+
+- In cell mode, the statement in the first line is used as setup code
+  (executed but not timed) and the body of the cell is timed.  The cell
+  body has access to any variables created in the setup code.
     
-    - In cell mode, the statement in the first line is used as setup code
-      (executed but not timed) and the body of the cell is timed.  The cell
-      body has access to any variables created in the setup code.
-    
-    Options:
+Options:
+  
     -n<N>: execute the given statement <N> times in a loop. If this value
     is not given, a fitting value is chosen.
     
@@ -2244,7 +2256,6 @@ causes ipython to simply issue system('ls'), typing:
     -o: return a TimeitResult that can be stored in a variable to inspect
         the result in more details.
     
-    
 ### Examples
  
       In [1]: %timeit pass
@@ -2264,139 +2275,154 @@ causes ipython to simply issue system('ls'), typing:
       1 loops, best of 3: 2 s per loop
     
     
-    The times reported by %timeit will be slightly higher than those
-    reported by the timeit.py script when variables are accessed. This is
-    due to the fact that %timeit executes the statement in the namespace
-    of the shell, compared with timeit.py, which uses a single setup
-    statement to import function or create variables. Generally, the bias
-    does not matter as long as results from timeit.py are not mixed with
-    those from %timeit.
-%unalias:
-    Remove an alias
-%unload_ext:
-    Unload an IPython extension by its module name.
+The times reported by %timeit will be slightly higher than those
+reported by the timeit.py script when variables are accessed. This is
+due to the fact that %timeit executes the statement in the namespace
+of the shell, compared with timeit.py, which uses a single setup
+statement to import function or create variables. Generally, the bias
+does not matter as long as results from timeit.py are not mixed with
+those from %timeit.
+
+## %unalias:
+  
+Remove an alias
+
+## %unload_ext:
+
+Unload an IPython extension by its module name.
+
+Not all extensions can be unloaded, only those which define an
+``unload_ipython_extension`` function.
+
+## %who
+
+Print all interactive variables, with some minimal formatting.
+
+If any arguments are given, only variables whose type matches one of
+these are printed.  For example:
     
-    Not all extensions can be unloaded, only those which define an
-    ``unload_ipython_extension`` function.
-%who:
-    Print all interactive variables, with some minimal formatting.
-    
-    If any arguments are given, only variables whose type matches one of
-    these are printed.  For example:
-    
-      %who function str
-    
-    will only list functions and strings, excluding all other types of
-    variables.  To find the proper type names, simply use type(var) at a
-    command line to see how python prints type names.  For example:
+    %who function str
+
+will only list functions and strings, excluding all other types of
+variables.  To find the proper type names, simply use type(var) at a
+command line to see how python prints type names.  For example:
       
-      In [1]: type('hello')
-      Out[1]: <type 'str'>
+    In [1]: type('hello')
+    Out[1]: <type 'str'>
+
+indicates that the type name for strings is 'str'.
+
+``%who`` always excludes executed names loaded through your configuration
+file and things which are internal to IPython.
+
+This is deliberate, as typically you may load many modules and the
+purpose of %who is to show you only what you've manually defined.
     
-    indicates that the type name for strings is 'str'.
+### Examples
+
+Define two variables and list them with who:
+  
+    In [1]: alpha = 123
+  
+    In [2]: beta = 'test'
+  
+    In [3]: %who
+    alpha   beta
+  
+    In [4]: %who int
+    alpha
+  
+    In [5]: %who str
+    beta
+
+## %who_ls
+
+Return a sorted list of all interactive variables.
+
+If arguments are given, only variables of types matching these
+arguments are returned.
     
-    ``%who`` always excludes executed names loaded through your configuration
-    file and things which are internal to IPython.
+### Examples
+
+Define two variables and list them with who_ls:
     
-    This is deliberate, as typically you may load many modules and the
-    purpose of %who is to show you only what you've manually defined.
+    In [1]: alpha = 123
+  
+    In [2]: beta = 'test'
+  
+    In [3]: %who_ls
+    Out[3]: ['alpha', 'beta']
+  
+    In [4]: %who_ls int
+    Out[4]: ['alpha']
+  
+    In [5]: %who_ls str
+    Out[5]: ['beta']
+
+## %whos
+
+Like %who, but gives some extra information about each variable.
+
+The same type filtering of %who can be applied here.
+
+For all variables, the type is printed. Additionally it prints:
     
-    Examples
-    --------
+- For {},[],(): their length.
+
+- For numpy arrays, a summary with shape, number of
+  elements, typecode and size in memory.
+
+- Everything else: a string representation, snipping their middle if
+  too long.
     
-    Define two variables and list them with who:
+### Examples
     
-      In [1]: alpha = 123
+Define two variables and list them with whos:
     
-      In [2]: beta = 'test'
-    
-      In [3]: %who
-      alpha   beta
-    
-      In [4]: %who int
-      alpha
-    
-      In [5]: %who str
-      beta
-%who_ls:
-    Return a sorted list of all interactive variables.
-    
-    If arguments are given, only variables of types matching these
-    arguments are returned.
-    
-    Examples
-    --------
-    
-    Define two variables and list them with who_ls:
-    
-      In [1]: alpha = 123
-    
-      In [2]: beta = 'test'
-    
-      In [3]: %who_ls
-      Out[3]: ['alpha', 'beta']
-    
-      In [4]: %who_ls int
-      Out[4]: ['alpha']
-    
-      In [5]: %who_ls str
-      Out[5]: ['beta']
-%whos:
-    Like %who, but gives some extra information about each variable.
-    
-    The same type filtering of %who can be applied here.
-    
-    For all variables, the type is printed. Additionally it prints:
-    
-      - For {},[],(): their length.
-    
-      - For numpy arrays, a summary with shape, number of
-        elements, typecode and size in memory.
-    
-      - Everything else: a string representation, snipping their middle if
-        too long.
-    
-    Examples
-    --------
-    
-    Define two variables and list them with whos:
-    
-      In [1]: alpha = 123
-    
-      In [2]: beta = 'test'
-    
-      In [3]: %whos
+    In [1]: alpha = 123
+  
+    In [2]: beta = 'test'
+  
+    In [3]: %whos
+
       Variable   Type        Data/Info
       --------------------------------
       alpha      int         123
       beta       str         test
-%xdel:
-    Delete a variable, trying to clear it from anywhere that
-    IPython's machinery has references to it. By default, this uses
-    the identity of the named object in the user namespace to remove
-    references held under other names. The object is also removed
-    from the output history.
+
+## %xdel
+
+Delete a variable, trying to clear it from anywhere that
+IPython's machinery has references to it. By default, this uses
+the identity of the named object in the user namespace to remove
+references held under other names. The object is also removed
+from the output history.
     
-    Options
-      -n : Delete the specified name from all namespaces, without
-      checking their identity.
-%xmode:
-    Switch modes for the exception handlers.
-    
-    Valid modes: Plain, Context and Verbose.
-    
-    If called without arguments, acts as a toggle.
-%%!:
-    Shell execute - run shell command and capture output (!! is short-hand).
-    
+Options
+
+    -n : Delete the specified name from all namespaces, without
+         checking their identity.
+
+## %xmode
+
+Switch modes for the exception handlers.
+
+Valid modes: Plain, Context and Verbose.
+
+If called without arguments, acts as a toggle.
+
+## %%!
+
+Shell execute - run shell command and capture output (!! is short-hand).
+
     %sx command
-    
-    IPython will run the given command using commands.getoutput(), and
-    return the result formatted as a list (split on '\n').  Since the
-    output is _returned_, it will be stored in ipython's regular output
-    cache Out[N] and in the '_N' automatic variables.
-    
-    Notes:
-    
-    1) If an input line begins with '!!', then %sx is automatically
-    invoked. 
+
+IPython will run the given command using commands.getoutput(), and
+return the result formatted as a list (split on '\n').  Since the
+output is _returned_, it will be stored in ipython's regular output
+cache Out[N] and in the '_N' automatic variables.
+
+Notes:
+
+1) If an input line begins with '!!', then %sx is automatically
+invoked. 
