@@ -31,7 +31,7 @@
 |[`%tb`](#tb)|[`%time`](#time)|[`%timeit`](#timeit)|
 |[`%unalias:`](#unalias)|[`%unload_ext:`](#unload_ext)|[`%who`](#who)|
 |[`%who_ls`](#who_ls)|[`%whos`](#whos)|[`%xdel`](#xdel)|
-|[`%xmode`](#xmode)|[`%%!`](#)|
+|[`%xmode`](#xmode)|`%%!`|
 
 The magic function system provides a series of functions which allow you to control the behavior of IPython itself, plus a lot of system-type features. There are 
 two kinds of magics, line-oriented and cell-oriented.  Line magics are prefixed with the % character and work much like OS command-line calls: they get as an argument
