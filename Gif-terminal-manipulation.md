@@ -104,3 +104,4 @@ alias recent='ls -ht | head'
 * In the upload preview (or open directly in a browser) if the speed isn't right, change it (almost instant) with e.g `gifspeedchange flashy-opt.gif 4` to use 40ms frame delay for all frames
 
 * related: [`ffcast`/`xrectsel` GIF screencast function](https://github.com/lmmx/devnotes/wiki/Bash-script:-screencast-GIF-(via-temp-.avi))
+* video to frames: `ffmpeg -i Video.mpg Pictures%d.png`
