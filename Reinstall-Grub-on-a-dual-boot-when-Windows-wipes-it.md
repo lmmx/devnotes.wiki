@@ -2,8 +2,8 @@ Windows (8.1, but probably others) has wiped GRUB twice now when I ran it. To fi
 
 * insert Linux Mint live CD
 * restart
-* hit F12 to enter manual BIOS( or is it EFI?) boot select
-* select the ATAPI CD ROM (below the Windows boot)
+* hit F12 to enter manual BIOS boot select
+* select the CD ROM drive (below the Windows boot)
 
 This will run the 'trial CD' of a Linux Mint operating system, with access to a shell from which to chroot into the system and install GRUB.
 
