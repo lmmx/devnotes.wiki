@@ -21,7 +21,9 @@ From the terminal:
 * `for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /mnt$i; done`
 * `sudo chroot /mnt`
 * `grub-install --target=x86_64-efi --efi-directory=/boot/efi /dev/sda`
-   * If you receive any errors (man pages/Google to resolve them) next time run using the `--recheck` flag, which deletes a 'device map' (see full workflow explanation [here](http://ubuntuforums.org/showthread.php?t=1692144))
+
+> If you receive any errors (use man pages/Google to resolve them), next time ensure to run `grub-install` using the `--recheck` flag, which deletes a 'device map' (see full workflow explanation [here](http://ubuntuforums.org/showthread.php?t=1692144))
+
 * `update-grub`
 * (`Ctrl` + `D` out of chroot or) `exit`
 * `sudo reboot`
