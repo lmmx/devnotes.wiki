@@ -34,5 +34,6 @@ All done. You may want to have a look at the results with `ls /boot/efi` before 
 (Not necessary to unmount things)
 
 1. First attempt to do this did not work :disappointed: 
+2. Second attempt adding `--root-directory=/mnt/` ([via](http://community.linuxmint.com/tutorial/view/245)) did not work :disappointed: 
 
 NB [the Arch installation wiki](https://wiki.archlinux.org/index.php/GRUB#Installation_2) goes into the details of the flags (such as `grub-install`'s `--efi-directory`, without which I received an error "cannot find EFI directory"). However, the wiki implies this flag should be `/boot`, whereas it is specified explicitly in [this](https://bbs.archlinux.org/viewtopic.php?id=173187) Arch user thread as `/boot/efi` (obviously after chrooting into `/mnt` these directories are actually below `/mnt`)
