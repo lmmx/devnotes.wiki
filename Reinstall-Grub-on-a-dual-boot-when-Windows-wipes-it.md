@@ -28,4 +28,4 @@ From the terminal:
 
 (Not necessary to unmount things)
 
-NB the Arch installation wiki goes into the details of the flags (such as `grub-install`'s `--efi-directory`, without which I received an error "cannot find EFI directory"). However, the wiki implies this flag should be `/boot`, whereas it is specified explicitly in [this](https://bbs.archlinux.org/viewtopic.php?id=173187) Arch user thread as `/boot/efi` (obviously after chrooting into `/mnt` these directories are actually below `/mnt`)
+NB [the Arch installation wiki](https://wiki.archlinux.org/index.php/GRUB#Installation_2) goes into the details of the flags (such as `grub-install`'s `--efi-directory`, without which I received an error "cannot find EFI directory"). However, the wiki implies this flag should be `/boot`, whereas it is specified explicitly in [this](https://bbs.archlinux.org/viewtopic.php?id=173187) Arch user thread as `/boot/efi` (obviously after chrooting into `/mnt` these directories are actually below `/mnt`)
