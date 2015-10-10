@@ -1,0 +1,29 @@
+Windows (8.1, but probably others) has wiped GRUB twice now when I ran it. To fix ([via](https://help.ubuntu.com/community/Grub2/Installing)):
+
+* insert Linux Mint live CD
+* restart
+* hit F12 to enter manual BIOS( or is it EFI?) boot select
+* select the ATAPI CD ROM (below the Windows boot)
+
+This will run the 'trial CD' of a Linux Mint operating system, with access to a shell from which to chroot into the system and install GRUB.
+
+> Partitions are observed by running gparted on the Linux Mint OS.
+>
+> NB my Linux system partition is `sda6` - change as appropriate.
+> NB I have an EFI System Partition (ESP) - a boot partition - if you don't, omit the line using `sda3`
+>
+> In general only view this as a guide, see [the Ubuntu help page](https://help.ubuntu.com/community/Grub2/Installing)
+
+From the terminal:
+
+* `sudo mount /dev/sda6 /mnt`
+* `sudo mount /dev/sda3 /mnt/boot`
+* `for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /mnt$i; done`
+* `sudo chroot /mnt`
+* `grub-install --target=x86_64-efi /dev/sda`
+* `grub-install --recheck /dev/sda`
+* `update-grub`
+* (`Ctrl` + `D` out of chroot or) `exit`
+* `sudo reboot`
+
+(Not necessary to unmount things)
