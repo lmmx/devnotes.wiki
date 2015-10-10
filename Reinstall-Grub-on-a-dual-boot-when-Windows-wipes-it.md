@@ -20,10 +20,12 @@ From the terminal:
 * `sudo mount /dev/sda3 /mnt/boot`
 * `for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /mnt$i; done`
 * `sudo chroot /mnt`
-* `grub-install --target=x86_64-efi /dev/sda`
+* `grub-install --target=x86_64-efi --efi-directory=/boot/efi /dev/sda`
 * `grub-install --recheck /dev/sda`
 * `update-grub`
 * (`Ctrl` + `D` out of chroot or) `exit`
 * `sudo reboot`
 
 (Not necessary to unmount things)
+
+NB the Arch installation wiki goes into the details of the flags (such as `grub-install`'s `--efi-directory`, without which I received an error "cannot find EFI directory"). However, the wiki implies this flag should be `/boot`, whereas it is specified explicitly in [this](https://bbs.archlinux.org/viewtopic.php?id=173187) Arch user thread as `/boot/efi` (obviously after chrooting into `/mnt` these directories are actually below `/mnt`)
