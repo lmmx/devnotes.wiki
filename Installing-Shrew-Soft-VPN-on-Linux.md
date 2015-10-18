@@ -6,7 +6,7 @@ Main ServiceDesk page: [How To:Install the Shrew Soft client on 64-bit linux](ht
 
 As the ServiceDesk page suggests, install Shrew Soft by first downloading `ike` from [the shrew.net page](http://www.shrew.net/download/ike) (most recent **stable release**).
 
-* Extract it -- simply right click and 'extract here' in the file viewer, or `tar -xzf ike*` on the command line (see README)
+* Extract it -- simply right click and 'extract here' in the file viewer, or `tar xvzf ike*` on the command line (see README)
 * enter the directory in a terminal (`cd ike`), and (as explained in the README) run a command to build the program: first though, this command has some important system requirements to sort out.
 
 
