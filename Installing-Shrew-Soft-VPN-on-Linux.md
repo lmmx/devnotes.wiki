@@ -66,7 +66,7 @@ With this setup, each time you want to use VPN you have to open a terminal, type
 
 The easier way is to map keyboard bindings on Linux Mint to these 2 steps of VPN initiation. From the main menu (via the 'Windows button'), navigate to `Keyboard` > `Keyboard shortcuts` > `Custom shortcuts` > `Add new shortcut`, and add:
 
-* "VPN step 1", command: `gnome-terminal -e "bash -c \"sudo iked;\"" --geometry 30x3 -t VPN` - this will open a small, 30-characters-wide-by-3-lines-tall, terminal window with a window title "VPN" and ask for your password (nice and 'user friendly' :relieved:) 
+* "VPN step 1", command: `gnome-terminal -e "bash -c \"sudo iked;\"" --geometry 30x3 -t VPN` - this will open a small, 30-characters-wide-by-3-lines-tall, terminal window with a window title "VPN" and ask for your password then close itself (nice and 'user friendly' :relieved:) 
 * "VPN step 2", command: `qikea`
 * after you add these shortcuts you'll see "_Keyboard bindings: unassigned_" when one is selected in the shortcut list - double click _unassigned_ and the text will change to say "_Pick an accelerator_".  I use `Ctrl` + `Alt` + `V` for step 1, then `Windows key` + `Alt` + `V` for step 2, for pretty quick access to VPN.
 
