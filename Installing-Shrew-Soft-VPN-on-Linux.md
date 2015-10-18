@@ -26,7 +26,7 @@ Not listed in the README but also potential source of build problems:
 
 (This list is current as of October 2015, feel free to type `sudo apt-get install` and then the first few letters of a package name, then hit tab, to quickly list the available packages)
 
-# Building
+## Building
 
 Again as specified in the README, for Linux:
 
@@ -60,7 +60,7 @@ To check `ike` is now installed, run `iked`. If it is, you should receive a snar
 * run `sudo iked` - the terminal will request your password
 * run `ps cax | grep 'iked` - there should now be a process running called "iked".
 
-# Optional - keyboard bindings to start the VPN
+## Optional - keyboard bindings to start the VPN
 
 With this setup, each time you want to use VPN you have to open a terminal, type `sudo iked`, enter your password, run `qikea &` to make the VPN program run in the background (else closing the terminal window would end your session...) and it'd all be a bit awkward.
 
@@ -70,7 +70,7 @@ The easier way is to map keyboard bindings on Linux Mint to these 2 steps of VPN
 * "VPN step 2", command: `qikea`
 * after you add these shortcuts you'll see "_Keyboard bindings: unassigned_" when one is selected in the shortcut list - double click _unassigned_ and the text will change to say "_Pick an accelerator_".  I use `Ctrl` + `Alt` + `V` for step 1, then `Windows key` + `Alt` + `V` for step 2, for pretty quick access to VPN.
 
-# Using the VPN
+## Using the VPN
 
 Either by the keyboard shortcuts (`Ctrl` + `Alt` + `V` followed by `Windows key` + `Alt` + `V` after the popup terminal requests your password), or by terminal commands (`sudo iked` followed by `qikea &` and closing the terminal) you can now open the graphical program `qikea`. 
 
