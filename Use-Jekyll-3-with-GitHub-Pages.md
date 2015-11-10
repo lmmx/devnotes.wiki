@@ -65,6 +65,21 @@ git pull origin master
 
    The submodule is now up to date with the `origin master` branch, and you want to discard everything above it.
 
-* `git filter-branch --subdirectory-filter _site -- --all` will move all the `_site/*` files up to the parent within the submodule (until now you've just put a copy of the whole Jekyll project inside itself under `_site`), and clean out the rest of the (submodule) repo. 
+* I used `git filter-branch --subdirectory-filter _site -- --all` to move all the files in `_site` up to the parent within the submodule (until now you've just put a copy of the whole Jekyll project inside itself under `_site`), and clean out the rest of the (submodule) repo. It did that, but then I was prompted to `git pull origin master`, which resulted in an apparent reversion to the original organisation. If you have all the Jekyll files then there's no need to pull here.
+* At this point there's an odd-looking setup with branches, but it's nothing to worry about. I attempted to commit and push the changed refs, then `git pull origin master` as prompted, but there is no need to.
+* Do this however you want to, but just retain the `.git` and `_site` folders from what was in the original repo, deleting everything else, then shift the contents of `_site/_site` out into just `_site` (i.e. make the submodule just contain the static site files). I did so by putting them in the parent and removing everything in the submodule, then bringing them back down <sup>([note RE: file deletion](http://unix.stackexchange.com/q/77127/89254))</sup>:
 
-You can now build your site, files will be generated in `_site`, and versioned separately.
+   ```
+mkdir movingstorage
+mv .git movingstorage
+mv _site/* movingstorage
+mv _site/.* movingstorage
+mv movingstorage ..
+rm -r ./*
+rm -r ./.*
+mv ../movingstorage/* .
+mv ../movingstorage/.* .
+rm -r ../movingstorage/
+```
+
+* Everything's looking good finally, so you can now build your site, files will be generated in `_site`, and versioned separately from the submodule there.
