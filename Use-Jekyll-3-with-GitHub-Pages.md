@@ -1,4 +1,4 @@
-GitHub Pages does not currently support Jekyll version 3 (2.4 at time of writing, though v3 was recently released and [a pull request](https://github.com/github/pages-gem/pull/175) to the `github/pages-gem` repo seems ready to roll any day now.
+GitHub Pages [does not currently support](https://pages.github.com/versions/) Jekyll version 3 - 2.4 at time of writing, though v3 was recently released and [a pull request](https://github.com/github/pages-gem/pull/175) to the `github/pages-gem` repo seems ready to roll any day now.
 
 To use Jekyll's collections (with the syntax currently documented on site), I need Jekyll 3, so will build the static site locally rather than let let GitHub do it for me, instead providing just the static site generated under the `_site` directory.
 
