@@ -3,9 +3,9 @@ Installing IPython 3 on Linux while retaining IPython 2 is possible (as describe
 * First install `conda` (miniconda is the bare build necessities rather than 100+ other FOSS packages, installer available as a simple shell script [here](http://conda.pydata.org/docs/install/quick.html))
 * `bash Miniconda*-latest-Linux-x86_64.sh`
 
-Warning received:
+   Warning received:
 
-```
+   ```
 WARNING:
     You currently have a PYTHONPATH environment variable set. This may cause
     unexpected behavior when running the Python interpreter in Miniconda3.
@@ -14,10 +14,10 @@ WARNING:
     in Miniconda3: /home/louis/Downloads/yes
 ```
 
-* once installed you can use a Conda python3 session to pip install IPython 3, 
+* once installed you can use a Conda python3 session to pip install IPython 3, specifying the current version of python (I think this is optional - I changed it from 3.4 on the [Duke guide](http://people.duke.edu/~ccc14/sta-663/Jupyter.html))
 
    ```sh
-conda create -n python3 python=3.4 anaconda
+conda create -n python3 python=3.5 anaconda
 source activate python3
 pip install -U ipython
 ipython3 kernelspec install-self
