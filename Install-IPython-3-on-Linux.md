@@ -19,7 +19,8 @@ WARNING:
    ```sh
 conda create -n python3 python=3.5 anaconda
 source activate python3
-# this will install 100+ packages...? takes ages - numpy, libxslt, lxml etc
+# this will install 100+ packages...?
+# takes ages - numpy, libxslt, lxml etc
 pip install -U ipython
 ipython3 kernelspec install-self
 ```
