@@ -6,9 +6,9 @@ For Linux (Ubuntu-based distros), you can install Seaview with simply
 sudo apt-get install seaview
 ```
 
-However the binaries of `muscle` and `clustalo` will not be included - download these from the project site and for each, put them in your path with `mv /usr/bin {file}`
+However the binaries of `muscle` and `clustalo` will not be included - download these from [the project site](http://doua.prabi.fr/software/seaview) and for each, (extract and) put them in your path with `mv /usr/bin {file}` (you can also overwrite the seaview binary in `/usr/bin/seaview` if you want)
 
-You can just use the download package - however you won't get the `.desktop` file (menu item in your launcher)
+You can just put the archived binaries from the project site onto your path - however you won't get the `.desktop` file (menu item in your launcher)
 
 ### AliView
 
