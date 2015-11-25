@@ -21,7 +21,7 @@ WARNING:
     unexpected behavior when running the Python interpreter in Miniconda3.
     For best results, please verify that your PYTHONPATH only points to
     directories of packages that are compatible with the Python interpreter
-    in Miniconda3: /home/louis/Downloads/Anaconda3
+    in Miniconda3: /home/louis/Downloads/Miniconda3
 ```
 
 * once installed you can use a Conda python3 session to pip install IPython 3, specifying the current version of python (I think this is optional - I changed it from 3.4 on the [Duke guide](http://people.duke.edu/~ccc14/sta-663/Jupyter.html))
