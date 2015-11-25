@@ -2,6 +2,8 @@
 
 > I went ahead and installed the full Anaconda3 using Python3.5 (takes a quick few minutes)
 
+> During the course of this, I also [made `python3` the default `python`](http://askubuntu.com/questions/320996/make-default-python-command-to-use-python-3) with `alias python='python3'` in my `.bashrc` (see note on PEP 394)
+
 Installing IPython 3 on Linux while retaining IPython 2 is possible (as described [here](http://people.duke.edu/~ccc14/sta-663/Jupyter.html#installing-python3-while-keeping-python2)):
 
 * First install `conda` (miniconda is the bare build necessities rather than 100+ other FOSS packages, installer available as a simple shell script [here](http://conda.pydata.org/docs/install/quick.html))
@@ -52,5 +54,7 @@ export COMMAND_NOT_FOUND_FORCE_PYTHON2 # weird Anaconda-produced bug
 ```
 > ### Now, restart your notebook server
 > If you were successful, you should now see a large number of kernnel options in the New drop dwon menu.
+
+![](https://raw.githubusercontent.com/lmmx/devnotes/master/images/ipy4_demo.png)
 
 > Note that you can also change the kernel used for each individual cell!
