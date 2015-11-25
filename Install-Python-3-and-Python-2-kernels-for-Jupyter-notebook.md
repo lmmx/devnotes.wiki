@@ -57,7 +57,7 @@ Added to my `.bashrc`:
 export COMMAND_NOT_FOUND_FORCE_PYTHON2 # weird Anaconda-produced bug
 ```
 > ### Now, restart your notebook server
-> If you were successful, you should now see a large number of kernnel options in the New drop dwon menu.
+> If you were successful, you should now see a large number of kernel options in the New drop down menu.
 
 ![](https://raw.githubusercontent.com/lmmx/devnotes/master/images/ipy4_demo.png)
 
