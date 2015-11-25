@@ -47,7 +47,7 @@ Aborted
 
 Added to my `.bashrc`:
 
-```
+```bash
 export COMMAND_NOT_FOUND_FORCE_PYTHON2 # weird Anaconda-produced bug
 ```
 > ### Now, restart your notebook server
