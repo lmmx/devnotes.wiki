@@ -28,6 +28,24 @@ pip install -U ipython
 ipython3 kernelspec install-self
 ```
 
+[Weird Anaconda/bash bug appeared](https://gist.github.com/lmmx/d26cb26ded6d79feccae)... was from [`command_not_found_handle`](https://gist.github.com/lmmx/bd3cd73cded5b84378be) function using Python3
+
+```
+Could not find platform independent libraries <prefix>
+Could not find platform dependent libraries <exec_prefix>
+Consider setting $PYTHONHOME to <prefix>[:<exec_prefix>]
+Fatal Python error: Py_Initialize: Unable to get the locale encoding
+ImportError: No module named 'encodings'
+
+Current thread 0x00007f78508cf740 (most recent call first):
+Aborted
+```
+
+Added to my `.bashrc`:
+
+```
+export COMMAND_NOT_FOUND_FORCE_PYTHON2 # weird Anaconda-produced bug
+```
 > ### Now, restart your notebook server
 > If you were successful, you should now see a large number of kernnel options in the New drop dwon menu.
 
