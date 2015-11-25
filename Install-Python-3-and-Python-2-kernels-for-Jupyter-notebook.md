@@ -4,7 +4,11 @@
 
 > During the course of this, I also [made `python3` the default `python`](http://askubuntu.com/questions/320996/make-default-python-command-to-use-python-3) with `alias python='python3'` in my `.bashrc` (see note on PEP 394)
 
-Installing IPython 3 on Linux while retaining IPython 2 is possible (as described [here](http://people.duke.edu/~ccc14/sta-663/Jupyter.html#installing-python3-while-keeping-python2)):
+> NB: the latest IPython is version 4. `ipython3` and `ipython2` are not to be confused with `python2` and `python3` - these are the language "kernels". If you have a Python2.7 interpreter as your default, then IPython will install a Python2 kernel: you must install the Py3 kernel on top of that. If you have a Python3 installation, you get Python3 and have to install Python2 kernel in addition.
+
+> Anaconda handles dependency installation, and the steps below will set Python3 as default `python` through creation of an "[environment](http://conda.pydata.org/docs/using/envs.html)"
+
+Installing Python 3 on Linux while retaining Python 2 is possible (as described [here](http://people.duke.edu/~ccc14/sta-663/Jupyter.html#installing-python3-while-keeping-python2)):
 
 * First install `conda` (miniconda is the bare build necessities rather than 100+ other FOSS packages, installer available as a simple shell script [here](http://conda.pydata.org/docs/install/quick.html))
 * `bash Miniconda*-latest-Linux-x86_64.sh`
