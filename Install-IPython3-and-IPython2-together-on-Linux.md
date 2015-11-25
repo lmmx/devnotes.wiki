@@ -1,3 +1,7 @@
+> I don't think it's a problem to do this, but after I did it I uninstalled Miniconda, see notes on Anaconda3/Bash bug on Linux Mint: requires setting an environment variable. tl;dr go ahead with the following instructions, you can uninstall Miniconda at any point (just [consists of removing a directory](http://stackoverflow.com/questions/22585235/python-anaconda-how-to-safely-uninstall) anyway), you will keep all the scientific Python packages it installs along the way.
+
+> I went ahead and installed the full Anaconda3 using Python3.5 (takes a quick few minutes)
+
 Installing IPython 3 on Linux while retaining IPython 2 is possible (as described [here](http://people.duke.edu/~ccc14/sta-663/Jupyter.html#installing-python3-while-keeping-python2)):
 
 * First install `conda` (miniconda is the bare build necessities rather than 100+ other FOSS packages, installer available as a simple shell script [here](http://conda.pydata.org/docs/install/quick.html))
