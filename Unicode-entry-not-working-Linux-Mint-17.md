@@ -6,8 +6,6 @@ Debugging:
 * [Ubuntu composition (incl. unicode entry) details](https://help.ubuntu.com/community/ComposeKey#Unicode_composition)
 * ibus is usually default... may fix to reset to ibus rather than xim... but apparently can work with `xim` on Linux Mint 17
 
-Too difficult to figure out and people on IRC being unfriendly ("you may not be new to Linux... but sounds like you are") so putting on ice
-
 # :snowman: :snowman: :snowman: 
 
 Potential resolutions:
