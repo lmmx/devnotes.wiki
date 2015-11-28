@@ -13,3 +13,9 @@ Potential resolutions:
 * [Japanese Input on Linux Mint 17 Qiana (Cinnamon)](http://www.localizingjapan.com/blog/2014/07/29/japanese-input-on-linux-mint-17-qiana-cinnamon/)
 * search: [`ibus` vs `scim`](https://www.google.co.uk/search?q=ibus+vs+scim)
 * search: [install ibus on mint cinnamon](https://www.google.co.uk/search?q=install+ibus+on+linux+mint+cinnamon)
+
+### edit: reinstall fixed it
+
+```
+sudo apt-get install --reinstall unicode
+```
