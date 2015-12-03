@@ -1,3 +1,5 @@
+[couldn't get to search feeds]
+
 * Move to `/usr/local/bin/rssowl`
 * Add to `bash_profile` [or something sourced in there:
 
@@ -28,3 +30,5 @@ Via [this](https://github.com/rssowl/RSSOwl/wiki/FAQ#item_6j), to get the Ctrl+S
    ```
 -Dorg.eclipse.swt.browser.XULRunnerPath=/usr/local/share/xulrunner
 ```
+
+* moved to `/home/louis/.xulrunner` in case it was permissions related but still didn't work
