@@ -20,3 +20,5 @@ if (pos < indentation) indentString += spaceStr(indentation - pos);
 ```
 
 i.e. it approaches `indentation` in steps of `tabSize` through addition/removal of string `indentString`, `"\t"`
+
+This will probably not be that useful for Go, since it's compiled and the IPy/Jupyter kernel developers have accordingly [stopped work on it](https://github.com/takluyver/igo#support).
