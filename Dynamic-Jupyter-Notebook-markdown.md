@@ -67,3 +67,52 @@ from: can't read /var/mail/traitlets.config.loader
 ```
 
 ...maybe not then
+
+## ...without trying to install any other extensions
+
+Copied the `IPython-notebook-extensions/extensions/pre_pymarkdown.py` file into `$PYTHONPATH` as recommended
+
+> In order to have `nbconvert` show the preprocessed output, copy the `pymdpreprocessor.py` file to a location in your `PYTHONPATH`
+
+(it must have been renamed to `pre_pymarkdown.py` to indicate preprocessor)
+
+* `PYTHONPATH` is `~/lib/root` for me
+
+```sh
+chmod +x pre_pymarkdown.py
+cp pre_pymarkdown.py ~/lib/root/
+```
+
+### :tada: _Installed_ :tada: 
+
+```
+>>> import pre_pymarkdown
+>>> pre_pymarkdown.
+pre_pymarkdown.CSSHTMLHeaderPreprocessor(    pre_pymarkdown.__lt__(
+pre_pymarkdown.ClearOutputPreprocessor(      pre_pymarkdown.__name__
+pre_pymarkdown.ConvertFiguresPreprocessor(   pre_pymarkdown.__ne__(
+pre_pymarkdown.ExecutePreprocessor(          pre_pymarkdown.__new__(
+pre_pymarkdown.ExtractOutputPreprocessor(    pre_pymarkdown.__package__
+pre_pymarkdown.HighlightMagicsPreprocessor(  pre_pymarkdown.__reduce__(
+pre_pymarkdown.LatexPreprocessor(            pre_pymarkdown.__reduce_ex__(
+pre_pymarkdown.Preprocessor(                 pre_pymarkdown.__repr__(
+pre_pymarkdown.PyMarkdownPreprocessor(       pre_pymarkdown.__setattr__(
+pre_pymarkdown.RevealHelpPreprocessor(       pre_pymarkdown.__sizeof__(
+pre_pymarkdown.SVG2PDFPreprocessor(          pre_pymarkdown.__spec__
+pre_pymarkdown.__cached__                    pre_pymarkdown.__str__(
+pre_pymarkdown.__class__(                    pre_pymarkdown.__subclasshook__(
+pre_pymarkdown.__delattr__(                  pre_pymarkdown.base
+pre_pymarkdown.__dict__                      pre_pymarkdown.clearoutput
+pre_pymarkdown.__dir__(                      pre_pymarkdown.coalesce_streams(
+pre_pymarkdown.__doc__                       pre_pymarkdown.coalescestreams
+pre_pymarkdown.__eq__(                       pre_pymarkdown.convertfigures
+pre_pymarkdown.__file__                      pre_pymarkdown.csshtmlheader
+pre_pymarkdown.__format__(                   pre_pymarkdown.execute
+pre_pymarkdown.__ge__(                       pre_pymarkdown.extractoutput
+pre_pymarkdown.__getattribute__(             pre_pymarkdown.highlightmagics
+pre_pymarkdown.__gt__(                       pre_pymarkdown.latex
+pre_pymarkdown.__hash__(                     pre_pymarkdown.re
+pre_pymarkdown.__init__(                     pre_pymarkdown.revealhelp
+pre_pymarkdown.__le__(                       pre_pymarkdown.svg2pdf
+pre_pymarkdown.__loader__ 
+```
