@@ -17,6 +17,12 @@ c.Exporter.preprocessors = [ 'pymdpreprocessor.PyMarkdownPreprocessor' ]
 
 to the end of the file
 
+...but later noticed the rename in a recent `nbextensions` repo update and changed the last line to
+
+```python
+c.Exporter.preprocessors = [ 'pre_pymarkdown.PyMarkdownPreprocessor' ]
+```
+
 Note this warning:
 
 > Caution: There is no restriction in the expression you can embed in `{{ }}`. Be careful as you might crash your browser if you return too large datasets.
@@ -115,4 +121,50 @@ pre_pymarkdown.__hash__(                     pre_pymarkdown.re
 pre_pymarkdown.__init__(                     pre_pymarkdown.revealhelp
 pre_pymarkdown.__le__(                       pre_pymarkdown.svg2pdf
 pre_pymarkdown.__loader__ 
+```
+
+...I stumbled upon [this issue](https://github.com/ipython-contrib/IPython-notebook-extensions/issues/381#issuecomment-152864086) comment from 1st Nov 2015, not recommending Conda installation, just simply python installation (my `python` is actually in the `anaconda3` environment...)
+
+> The easiest way is to install all extensions using `python setup.py install`, start the jupyter notebook and then go to [http://localhost:8888/nbextensions](http://localhost:8888/nbextensions) where you should see this:
+>
+> ![](https://github.com/ipython-contrib/IPython-notebook-extensions/raw/master/nbextensions/config/icon.png)
+>
+> Now you can activate/deactivate all available extensions. Using jupyter nbextensions enable <name> leads to the difficulties you encountered, i.e. you specify an extension name that is not the name of the actual file.
+
+* I'd already downloaded the master branch and unzipped to `~/.ipython/nbextensions/IPython-notebook-extensions`
+* it installed without problem
+* ticking the Python Markdown option at the link above enabled the config (in `~/.jupyter/nbconfig/notebook.json`) :
+
+```json
+{
+  "load_extensions": {
+    "usability/python-markdown/main": true,
+    "python-markdown/main": true
+  }
+}
+```
+
+plus added a `jupyter_notebook_config.json` directly under `~/.jupyter
+
+```json
+{
+  "Exporter": {
+    "preprocessors": [
+      "pre_codefolding.CodeFoldingPreprocessor",
+      "pre_pymarkdown.PyMarkdownPreprocessor"
+    ],
+    "template_path": [
+      "/home/louis/.local/share/jupyter/templates"
+    ]
+  },
+  "NbConvertApp": {
+    "postprocessor_class": "post_embedhtml.EmbedPostProcessor"
+  },
+  "NotebookApp": {
+    "server_extensions": [
+      "nbextensions"
+    ]
+  },
+  "version": 1
+}
 ```
