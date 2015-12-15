@@ -2,7 +2,11 @@ Chrome Canary isn't available on Linux, but the daily build of Chromium is - not
 
 * Step 1: get the .desktop file via install `sudo apt-get install chromium`
    * defaults to `/usr/share/applications/chromium-browser.desktop` (see [upload](https://github.com/lmmx/desktops/blob/master/chromium-browser.desktop))
-* HT GitHub Gist: [povrazor/chromium.sh](https://gist.github.com/povrazor/be8200cbf420fc034d32)
+
+## Sources
+
+* [[How To] Install Daily builds of Chrome in Ubuntu](http://www.omgubuntu.co.uk/2012/12/how-to-install-daily-builds-of-chrome-in-ubuntu)
+* GitHub Gist: [povrazor/chromium.sh](https://gist.github.com/povrazor/be8200cbf420fc034d32)
 
 ## `chromium-canary`
 
