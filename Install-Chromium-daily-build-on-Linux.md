@@ -1,0 +1,29 @@
+Chrome Canary isn't available on Linux, but the daily build of Chromium is - not via PPA, but at [download-chromium.appspot.com](https://download-chromium.appspot.com)
+
+* Step 1: get the .desktop file via install `sudo apt-get install chromium`
+   * defaults to `/usr/share/applications/chromium-browser.desktop` (see [upload](https://github.com/lmmx/desktops/blob/master/chromium-browser.desktop))
+* HT GitHub Gist: [povrazor/chromium.sh](https://gist.github.com/povrazor/be8200cbf420fc034d32)
+
+## `chromium-canary`
+
+My chosen installation (i.e. download) location: `~/opt/chromium-canary`
+
+```sh
+~/opt/chromium-canary/chrome --user-data-dir=~/.config/chromium-canary --disable-setuid-sandbox
+```
+
+## `get_chromium_canary`
+
+This probably doesn't work, would need to specify output file names ?
+
+```sh
+wget https://download-chromium.appspot.com/dl/Linux_x64 -O /tmp/chromium.zip
+rm -fr ~/opt/chromium-canary
+unzip -o /tmp/chromium.zip
+mv chrome-linux .chromium-linux
+```
+
+## To do
+
+* save on path as `chromium-canary`, and edit the PPA-downloaded .desktop file to use this instead
+* automate the redownloading process with the `get_chromium_canary` shell script (and put on path too)
