@@ -16,9 +16,19 @@ My chosen installation (i.e. download) location: `~/opt/chromium-canary`
 ~/opt/chromium-canary/chrome --user-data-dir=~/.config/chromium-canary --disable-setuid-sandbox
 ```
 
+so place a symbolic link at `/usr/bin/chrome-canary`, move the PPA-installed chromium to `/usr/bin/chromium-browser-old` and place a shell script at `/usr/bin/chromium-browser` instead:
+
+```sh
+#!/usr/bin/env bash
+
+chromium-canary --user-data-dir=~/.config/chromium-canary --disable-setuid-sandbox $@
+```
+
+(`$@` to pass in any command line arguments) The `.desktop` file will then still work, no change to icons needed.
+
 ## `get_chromium_canary`
 
-This probably doesn't work, would need to specify output file names ?
+This probably doesn't work, would need to specify output file names ? Not of interest for me right now...
 
 ```sh
 wget https://download-chromium.appspot.com/dl/Linux_x64 -O /tmp/chromium.zip
@@ -29,5 +39,5 @@ mv chrome-linux .chromium-linux
 
 ## To do
 
-* save on path as `chromium-canary`, and edit the PPA-downloaded .desktop file to use this instead
-* automate the redownloading process with the `get_chromium_canary` shell script (and put on path too)
+* [x] save on path as `chromium-canary`, and edit the PPA-downloaded .desktop file to use this instead
+* [ ] automate the redownloading process with the `get_chromium_canary` shell script (and put on path too)
