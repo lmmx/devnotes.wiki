@@ -1,4 +1,4 @@
-# Automate secure passwordless login with SSH keys
+# Automate secure passwordless login/file sync with SSH keys
 
 Logging into the University of Manchester HYDRA server:
 
@@ -9,7 +9,8 @@ ssh username@hydra.itservices.manchester.ac.uk
 Assuming already generated SSH keys for use with GitHub (see [notes on regenerating them if needed](https://github.com/lmmx/devnotes/wiki/Regenerating-SSH-keys-on-Linux)), no need to run `ssh-keygen` and `ssh-add` to store keys in a keychain (for secure handling with `ssh-agent`).
 
 * After `ssh`ing into the server, `ls ~/.ssh/authorized_keys` will show the presence of keys on the server, i.e. it supports SSH key automated logins rather than manual password each time
-* run `ssh-copy-id username@hydra.itservices.manchester.ac.uk` to add your SSH key to the server, provide the server your password to confirm, the above `ssh` command will no longer prompt for a password.
+* run `ssh-copy-id username@hydra.itservices.manchester.ac.uk` to add your SSH key to the server, provide the server your password to confirm
+* the above `ssh` command will no longer prompt for a password, nor will `scp`/`rsync`.
 
 # Alias `ssh`
 
