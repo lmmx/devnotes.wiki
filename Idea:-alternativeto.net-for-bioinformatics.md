@@ -13,3 +13,5 @@ See also: [Society for Biocuration](http://www.biocurator.org/), [biostar-centra
 * Not really a Wiki... that's what Wikipedia's for. Talk pages on discrete 'tasks'
 
 Should probably just link to Wikipedia, improve Wikipedia entries, then parse those through Wikipedia's API for things like publication records.
+
+**Edit** note to self look into [omictools.com](http://omictools.com/)...
