@@ -96,7 +96,7 @@ save(installedpackages, file="~/Downloads/installed_packages.rda")
 #
 # installs each package from the stored list of packages
 
-load("~/Downloads/installed_packages.rda") # optional if you've already upgraded R at this point
+load("~/Downloads/installed_packages.rda") # optional if you've already upgraded R
 
 for (count in 1:length(installedpackages)) install.packages(installedpackages[count])
 ```
