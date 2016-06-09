@@ -92,5 +92,6 @@ To retain this setting, edit the `Rprofile.site` in the R installation's `/etc/`
 * ```
 ls -l /etc/R/Rprofile.site 
 -rw-r--r-- 1 root root 807 Dec 11  2014 /etc/R/Rprofile.site
-  ```
+  ```  
+  
 * `sudo vim /etc/R/Rprofile.site` and add the `.libPaths` line above [as appropriate]
