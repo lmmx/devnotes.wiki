@@ -1,6 +1,8 @@
-> NB - if on Windows, use Tal Galili's [`installr`](https://github.com/talgalili/installr/) (upgrade R from within R!)
+# Preliminary notes
 
-**Advice** - save a list (as text file) from the vector of `installed.packages()` before updating
+* NB - if on Windows, use Tal Galili's [`installr`](https://github.com/talgalili/installr/) (upgrade R from within R!)
+
+* you may want to save a list (as text file) from the vector of `installed.packages()` before updating
 
 > `store_packages.R` :
 
@@ -9,13 +11,14 @@
   #
   # stores a list of your currently installed packages
   
->  tmp.pkg.list <- installed.packages()
+  >  tmp.pkg.list <- installed.packages()
   
->  installedpackages <- as.vector(tmp.pkg.list[is.na(tmp.pkg.list[,"Priority"]), 1])
+  >  installedpackages <- as.vector(tmp.pkg.list[is.na(tmp.pkg.list[,"Priority"]), 1])
   save(installedpackages, file="~/Downloads/installed_packages.rda")
   ```
 
-(If you forget to do this you can still do it later with the `lib.loc` parameter to `installed.packages()`)
+* If you forget to do this you can still do it later with the `lib.loc` parameter to `installed.packages()`. It's also better to use the `lib.loc` parameter as you can specify only those packages that are tied to the version of R.
+    * `.libPaths()` shows the version-specific path: for me it is `~/R/x86_64-pc-linux-gnu-library/3.*`
 
 - - -
 
