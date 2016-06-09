@@ -97,7 +97,7 @@ load("~/Downloads/installed_packages.rda")
 for (count in 1:length(installedpackages)) install.packages(installedpackages[count])
 ```
 
-...however that's potentially wasteful of space, and you could instead move your packages to a new path which will persist across further upgrades, as recommended [here](http://stackoverflow.com/questions/1401904/painless-way-to-install-a-new-version-of-r)
+...however this duplication is potentially wasteful of space over time. Instead you could move your packages to a new path which will persist across further upgrades, as recommended [here](http://stackoverflow.com/questions/1401904/painless-way-to-install-a-new-version-of-r)
 
 Here, I'm using `~/opt/R/libs/` as my new personal package library
 
