@@ -45,3 +45,34 @@ R version 3.3.0 (2016-05-03) -- "Supposedly Educational"
 ```
 
 Upgrade complete :sunglasses: 
+
+# Reinstalling packages
+
+![](https://pbs.twimg.com/media/CkgyAZSWsAAE2vg.jpg:large)
+
+You could reinstall all packages in the new version of R using [this trick](https://hlplab.wordpress.com/2012/06/01/transferring-installed-packages-between-different-installations-of-r/)
+
+`store_packages.R` :
+
+```R
+# store_packages.R
+#
+# stores a list of your currently installed packages
+
+tmp = installed.packages()
+
+installedpackages = as.vector(tmp[is.na(tmp[,"Priority"]), 1])
+save(installedpackages, file="~/Downloads/installed_packages.rda")
+```
+
+`restore_packages.R` :
+
+```R
+# restore_packages.R
+#
+# installs each package from the stored list of packages
+
+load("~/Desktop/installed_packages.rda")
+
+for (count in 1:length(installedpackages)) install.packages(installedpackages[count])
+```
