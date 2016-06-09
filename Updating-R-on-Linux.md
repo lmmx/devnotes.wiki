@@ -83,7 +83,7 @@ You could reinstall all packages in the new version of R using [this trick](http
 #
 # stores a list of your currently installed packages
 
-tmp.pkg.list <- installed.packages()
+tmp.pkg.list <- installed.packages() # I'd advise using the lib.loc parameter, see note above
 
 installedpackages <- as.vector(tmp.pkg.list[is.na(tmp.pkg.list[,"Priority"]), 1])
 save(installedpackages, file="~/Downloads/installed_packages.rda")
@@ -96,7 +96,7 @@ save(installedpackages, file="~/Downloads/installed_packages.rda")
 #
 # installs each package from the stored list of packages
 
-load("~/Downloads/installed_packages.rda")
+load("~/Downloads/installed_packages.rda") # optional if you've already upgraded R at this point
 
 for (count in 1:length(installedpackages)) install.packages(installedpackages[count])
 ```
