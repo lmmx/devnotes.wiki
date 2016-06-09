@@ -1,5 +1,22 @@
 > NB - if on Windows, use Tal Galili's [`installr`](https://github.com/talgalili/installr/) (upgrade R from within R!)
 
+**Advice** - save a list (as text file) from the vector of `installed.packages()` before updating
+
+> `store_packages.R` :
+
+> ```R
+  # store_packages.R
+  #
+  # stores a list of your currently installed packages
+  
+>  tmp.pkg.list <- installed.packages()
+  
+>  installedpackages <- as.vector(tmp.pkg.list[is.na(tmp.pkg.list[,"Priority"]), 1])
+  save(installedpackages, file="~/Downloads/installed_packages.rda")
+  ```
+
+(If you forget to do this you can still do it later with the `lib.loc` parameter to `installed.packages()`)
+
 - - -
 
 * `sudo vim /etc/apt/sources.list`
@@ -59,9 +76,9 @@ You could reinstall all packages in the new version of R using [this trick](http
 #
 # stores a list of your currently installed packages
 
-tmp = installed.packages()
+tmp.pkg.list <- installed.packages()
 
-installedpackages = as.vector(tmp[is.na(tmp[,"Priority"]), 1])
+installedpackages <- as.vector(tmp.pkg.list[is.na(tmp.pkg.list[,"Priority"]), 1])
 save(installedpackages, file="~/Downloads/installed_packages.rda")
 ```
 
