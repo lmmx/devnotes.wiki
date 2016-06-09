@@ -1,0 +1,47 @@
+> NB - if on Windows, use Tal Galili's [`installr`](https://github.com/talgalili/installr/) (upgrade R from within R!)
+
+- - -
+
+* `sudo vim /etc/apt/sources.list`
+* Add `deb https://mirrors.ebi.ac.uk/CRAN/bin/linux/ubuntu trusty/`
+  * `deb `___`MIRROR_URL`___`/bin/linux/ubuntu `___`LINUX_CODENAME`___`/`  
+  ↳ __`MIRROR_URL`__ : `https://mirrors.ebi.ac.uk/CRAN/` — via [list of mirrors here](https://cran.r-project.org/mirrors.html)  
+  ↳ __`LINUX_CODENAME`__ : `trusty` — via `cat /etc/*-release`
+* `sudo apt-get update`
+
+- - -
+
+### Problem: GPG key has expired (R's Secure APT)
+
+* https://mirrors.ebi.ac.uk/CRAN gave:  
+  ```
+  GPG error: https://mirrors.ebi.ac.uk trusty/ Release: The following signatures were invalid: KEYEXPIRED 1445181253 KEYEXPIRED 1445181253 KEYEXPIRED 1445181253
+  ```  
+  ...switched to https://www.stats.bris.ac.uk/R/ - same there
+* switched off HTTPS using http://mirrors.ebi.ac.uk/CRAN/ and problem persisted
+
+### Solution: add new key [given here](https://cran.r-project.org/bin/linux/ubuntu/README.html#secure-apt)
+
+* [Via notes at CRAN on _Secure APT_](https://cran.r-project.org/bin/linux/ubuntu/README.html#secure-apt) via [this ServerFault question](http://serverfault.com/questions/730316/error-when-running-apt-get-update-on-ubuntu-14)
+* run `sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys `___`GPG_KEY`___  
+  ↳ __`GPG_KEY`__ : currently `E084DAB9` (June 2016, apparently changed mid-Oct '15)  
+  ↳ `sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E084DAB9`
+- - -
+
+* `sudo apt-get install r-base`
+
+> Users who need to compile R packages from source [e.g. package maintainers, or anyone installing packages with install.packages()] should also install the r-base-dev package:
+
+> ```
+sudo apt-get install r-base-dev
+```
+
+* (Followed the system hint to run `sudo apt-get update` again after this step)
+
+```sh
+~ $ R
+
+R version 3.3.0 (2016-05-03) -- "Supposedly Educational"
+```
+
+Upgrade complete :sunglasses: 
