@@ -76,3 +76,21 @@ load("~/Desktop/installed_packages.rda")
 
 for (count in 1:length(installedpackages)) install.packages(installedpackages[count])
 ```
+
+...however that's potentially wasteful of space, and you could instead move your packages to a new path which will persist across further upgrades, as recommended [here](http://stackoverflow.com/questions/1401904/painless-way-to-install-a-new-version-of-r)
+
+Here, I'm using `~/opt/R/libs/` as my new personal package library
+
+```R
+new.lib.path <- path.expand("~/opt/R/libs/")
+.libPaths(new.lib.path)
+```
+
+To retain this setting, edit the `Rprofile.site` in the R installation's `/etc/` directory.
+
+* find (or confirm) the `/etc/` location with `whereis R`
+* ```
+ls -l /etc/R/Rprofile.site 
+-rw-r--r-- 1 root root 807 Dec 11  2014 /etc/R/Rprofile.site
+  ```
+* `sudo vim /etc/R/Rprofile.site` and add the `.libPaths` line above [as appropriate]
