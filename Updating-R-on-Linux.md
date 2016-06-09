@@ -18,7 +18,11 @@
   ```
 
 * If you forget to do this you can still do it later with the `lib.loc` parameter to `installed.packages()`. It's also better to use the `lib.loc` parameter as you can specify only those packages that are tied to the version of R.
-    * `.libPaths()` shows the version-specific path: for me it is `~/R/x86_64-pc-linux-gnu-library/3.*`
+    * `.libPaths()` shows the version-specific path: for me it is `~/R/x86_64-pc-linux-gnu-library/3.*`. Using just the most recent one (since I was working fine without those in pre-3.2 versions), replace the line above with:  
+        
+      ```R
+      tmp.pkg.list <- installed.packages(lib.loc = "~/R/x86_64-pc-linux-gnu-library/3.2")
+      ```
 
 - - -
 
