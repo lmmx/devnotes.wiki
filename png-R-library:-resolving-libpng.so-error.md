@@ -85,14 +85,17 @@ I have 3.3, and [use a personal package library](https://github.com/lmmx/devnote
 ```bash
 mkdir -p ~/opt/R/libs/png/libs/
 # old version's built library:
-ln -s ~/R/x86_64-pc-linux-gnu-library/3.2/png/libs/png.so ~/opt/R/libs/png/libs/
-ln -s ~/anaconda3/lib/libpng16.so.16 ~/opt/R/libs/png/libs/
-ln -s ~/anaconda3/lib/libpng16.so.16.17.0 ~/opt/R/libs/png/libs/
-```
+ln -s /usr/lib/x86_64-linux-gnu/imlib2/loaders/png.so ~/opt/R/libs/png/libs/
+ln -s /home/louis/anaconda3/lib/libpng16.so.16 ~/opt/R/libs/png/libs/
+ln -s /home/louis/anaconda3/lib/libpng16.so.16.17.0 ~/opt/R/libs/png/libs/
 
-There'll still be the same error if you run `install.packages('png')` - you need to run `sudo ldconfig` inside the folder with the `.so` files (what it does is explained [here](http://stackoverflow.com/a/28460293/2668831))
+# There'll still be the same error if you run `install.packages('png')`
+# you need to run `sudo ldconfig` inside the folder with the `.so` files
+# (what it does is explained here: http://stackoverflow.com/a/28460293/2668831
 
-```bash
 cd ~/opt/R/libs/png/libs/
 sudo ldconfig
 ```
+
+* __Note__: trial and error showed only the `/usr/lib/x86_64-linux-gnu/imlib2/loaders/png.so` version would work
+* I had to start R with `sudo` to get the copy from the above location to work
