@@ -134,3 +134,5 @@ for (count in 1:length(installedpackages)) {
   }
 }
 ```
+
+* I had trouble with the `png` package, [notes here](https://github.com/lmmx/devnotes/wiki/png-R-library:-resolving-libpng.so-error)
