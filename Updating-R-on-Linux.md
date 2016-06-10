@@ -119,3 +119,17 @@ ls -l /etc/R/Rprofile.site
   ```  
   
 * `sudo vim /etc/R/Rprofile.site` and add the `.libPaths` line above [as appropriate]
+
+# Finishing the job
+
+This can fail for some (perhaps because it installs the packages alphabetically, whereas the dependencies aren't necessarily needed in that order...?) so a second run is useful:
+
+```R
+load("~/Downloads/installed_packages.rda")
+for (count in 1:length(installedpackages)) {
+  each.pkg <- installedpackages[count]
+  if (! each.pkg %in% installed.packages()) {
+    install.packages(each.pkg)
+  }
+}
+```
