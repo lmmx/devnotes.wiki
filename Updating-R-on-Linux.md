@@ -136,3 +136,36 @@ for (count in 1:length(installedpackages)) {
 ```
 
 * I had trouble with the `png` package, [notes here](https://github.com/lmmx/devnotes/wiki/png-R-library:-resolving-libpng.so-error)
+
+## Non-CRAN packages
+
+The `install.packages` loop should give some warnings and tell you to run `warnings()` to see them, along the lines of _package `packagename` is not available (for R version *.*.*)_.
+
+## Bioconductor packages
+
+These will be in the list if you're a biologist, otherwise ignore this section. 
+
+```
+> source("https://bioconductor.org/biocLite.R")
+Bioconductor version 3.0 (BiocInstaller 1.16.5), ?biocLite for help
+BiocInstaller version 3.0 is too old for R version 3.3.0;
+...
+A new version of Bioconductor is available after installing the most recent
+  version of R; see http://bioconductor.org/install
+```
+
+You may have to run `sudo R` if `BiocInstaller` is in a root access area, e.g. for me `/usr/local/lib/R/site-library/`, found via shell command:
+
+```bash
+function findafile (){ find / -iname "$@" 2>/dev/null; }
+findafile BiocInstaller
+```
+
+If installations appear, but these locations are not found by running the R function `.libPaths()`, then no need to remove them.
+
+```R
+# remove.packages("BiocInstaller") didn't work as it looked in the default library for me
+remove.packages("BiocInstaller", lib="/usr/local/lib/R/site-library/")
+source("http://bioconductor.org/biocLite.R")
+biocLite()
+```
