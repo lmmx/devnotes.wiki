@@ -123,7 +123,7 @@ ls -l /etc/R/Rprofile.site
   
 ## Finishing the job
 
-This can fail for some (perhaps because it installs the packages alphabetically, whereas the dependencies aren't necessarily needed in that order...?) so a second run is useful:
+This batch install may fail for some along the way, but you'll probably have trouble seeing which in the huge logs, so a second run is useful:
 
 ```R
 load("~/Downloads/installed_packages.rda")
