@@ -86,6 +86,6 @@ I have 3.3, and [use a personal package library](https://github.com/lmmx/devnote
 mkdir -p ~/opt/R/libs/png/libs/
 # old version's built library:
 cp ~/R/x86_64-pc-linux-gnu-library/3.2/png/libs/png.so ~/opt/R/libs/png/libs/
-cp ~/anaconda3/lib/libpng16.so.16 /home/tlu/R/x86_64-pc-linux-gnu-library/3.2/png/libs/
-cp ~/anaconda3/lib/libpng16.so.16.17.0 /home/tlu/R/x86_64-pc-linux-gnu-library/3.2/png/libs/
+cp ~/anaconda3/lib/libpng16.so.16 ~/opt/R/libs/png/libs/
+cp ~/anaconda3/lib/libpng16.so.16.17.0 ~/opt/R/libs/png/libs/
 ```
