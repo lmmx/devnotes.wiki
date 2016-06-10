@@ -78,16 +78,16 @@ ln -s /home/kuragari/anaconda/lib/libpng16.so.16 /home/tlu/R/x86_64-pc-linux-gnu
 ln -s /home/kuragari/anaconda/lib/libpng16.so.16.17.0 /home/tlu/R/x86_64-pc-linux-gnu-library/3.2/png/libs/
 ```
 
-[Info on shared libraries here](http://www.thegeekstuff.com/2012/06/linux-shared-libraries/). You can copy rather than symlink, which makes it less fragile - i.e. rather than tying your `png` library to both Anaconda [Python] and an outdated version of R [which you may want to delete].
+[Info on shared libraries here](http://www.thegeekstuff.com/2012/06/linux-shared-libraries/).
 
 I have 3.3, and [use a personal package library](https://github.com/lmmx/devnotes/wiki/Updating-R-on-Linux/) at `~/opt/R/libs/`, so it was:
 
 ```bash
 mkdir -p ~/opt/R/libs/png/libs/
 # old version's built library:
-cp ~/R/x86_64-pc-linux-gnu-library/3.2/png/libs/png.so ~/opt/R/libs/png/libs/
-cp ~/anaconda3/lib/libpng16.so.16 ~/opt/R/libs/png/libs/
-cp ~/anaconda3/lib/libpng16.so.16.17.0 ~/opt/R/libs/png/libs/
+ln -s ~/R/x86_64-pc-linux-gnu-library/3.2/png/libs/png.so ~/opt/R/libs/png/libs/
+ln -s ~/anaconda3/lib/libpng16.so.16 ~/opt/R/libs/png/libs/
+ln -s ~/anaconda3/lib/libpng16.so.16.17.0 ~/opt/R/libs/png/libs/
 ```
 
 There'll still be the same error if you run `install.packages('png')` - you need to run `sudo ldconfig` inside the folder with the `.so` files (what it does is explained [here](http://stackoverflow.com/a/28460293/2668831))
