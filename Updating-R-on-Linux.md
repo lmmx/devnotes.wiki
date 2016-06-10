@@ -119,8 +119,9 @@ ls -l /etc/R/Rprofile.site
   ```  
   
 * `sudo vim /etc/R/Rprofile.site` and add the `.libPaths` line above [as appropriate]
-
-# Finishing the job
+  
+  
+## Finishing the job
 
 This can fail for some (perhaps because it installs the packages alphabetically, whereas the dependencies aren't necessarily needed in that order...?) so a second run is useful:
 
