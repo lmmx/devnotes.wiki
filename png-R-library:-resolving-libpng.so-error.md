@@ -89,3 +89,10 @@ cp ~/R/x86_64-pc-linux-gnu-library/3.2/png/libs/png.so ~/opt/R/libs/png/libs/
 cp ~/anaconda3/lib/libpng16.so.16 ~/opt/R/libs/png/libs/
 cp ~/anaconda3/lib/libpng16.so.16.17.0 ~/opt/R/libs/png/libs/
 ```
+
+There'll still be the same error if you run `install.packages('png')` - you need to run `sudo ldconfig` inside the folder with the `.so` files (what it does is explained [here](http://stackoverflow.com/a/28460293/2668831))
+
+```bash
+cd ~/opt/R/libs/png/libs/
+sudo ldconfig
+```
