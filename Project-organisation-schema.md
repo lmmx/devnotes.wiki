@@ -1,5 +1,3 @@
-# New note-taking schema
-
 Previous note taking file format specs have gotten abandoned but won't happen if instantiate this in code/software compatibility from the ground up.
 
 ## Directories
