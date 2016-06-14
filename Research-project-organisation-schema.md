@@ -1,9 +1,10 @@
-Previous note taking file format specs have gotten abandoned but won't happen if instantiate this in code/software compatibility from the ground up.
+Previous note taking file format specs I've tried to use have gotten abandoned through awkwardness of sticking with them, but that won't happen if the best option is instantiated in code/software compatibility on up (i.e. making the best option the easiest option).
 
 ## Directories
 
-using '.' as top level dir for a generic research project:
+using `./` as top level dir for a generic research project:
 
+```
 ./code/
 ./data/
 ./data/results/
@@ -16,6 +17,7 @@ using '.' as top level dir for a generic research project:
 ./readings/bio/originals/
 ./readings/cs/
 ./readings/cs/originals/
+```
 
 To set up such a template project simply run:
 
@@ -25,7 +27,7 @@ mkdir -p code/ data/results/images notes/images readings/bio/originals readings/
 
 ## Code files
 
-If it's likely going to be helpful to have separate folders, make sub-dir's for e.g. `r` and `py`, or by task, etc. (just don't have a mess of miscellaneous files in one `code` folder).
+If it's likely going to be helpful to have separate folders, make sub-dir's for e.g. `R` and `py`, or by task, etc. (just don't have a mess of miscellaneous files in one `code` folder).
 
 ## Data files
 
@@ -45,6 +47,6 @@ Example `data/` sub-folder recommendations:
   * abbreviate words to keep filenames short and informative (this condensing of info is useful)
   * only use capital letters when informative (e.g. in the title `gu15_h2az-marks-yeast-AS-promoters.pdf` to mean antisense)
 
-This allows programmatic distinction between literature notes and meeting notes. Importantly, literature notes can then be matched to metadata from a spreadsheet, and notes/PDFs/supplementary PDFs tied together.
+This allows programmatic distinction between literature notes and meeting notes. Importantly, literature notes can then be matched to metadata from a spreadsheet (_etc._), and notes/PDFs/supplementary PDFs tied together.
 
-* using editR as Rmd editor will create cache and figure folders (maybe worth putting in .gitignore if versioning notes directories)
+* using [editR](https://github.com/swarm-lab/editR/) as Rmd editor will create `cache` and `figure` folders (maybe worth putting in .gitignore if versioning notes directories)
