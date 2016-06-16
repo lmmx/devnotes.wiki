@@ -1,5 +1,7 @@
 RE: [`dotfiles/bashrc/bashrc_functions_pdf`](https://github.com/lmmx/dotfiles/blob/master/bashrc/bashrc_functions_pdf)
 
+_Inspired by the way Chrome extensions like OneTab sweep away tabs to restorable/minimal representations_
+
 Unix StackExchange: [Retrieve names of all open PDF files in evince](http://unix.stackexchange.com/questions/5601/retrieving-names-of-all-open-pdf-files-in-evince-or-otherwise)
 
 * When you initialise with `findnotes` etc., could keep
