@@ -2,6 +2,13 @@ RE: [`dotfiles/bashrc/bashrc_functions_pdf`](https://github.com/lmmx/dotfiles/bl
 
 _Inspired by the way Chrome extensions like OneTab sweep away tabs to restorable/minimal representations_
 
+**Background**:
+
+* Currently when my laptop crashes it's because textbooks and a bunch of papers are open and I'm trying to deal with large datasets or memory-intensive programs, which become the straw that freezes the GUI camel's back.
+* Rather than viewing them in browser, started viewing offline (brings beneficial features such as automatic update upon cropping in evince and non-duplication) and there able to automate their management.
+* Potential to organise workspaces by task, to facilitate 'task switching' (with less in-memory storage it arguably also makes each task more efficient
+  * i.e. multitasking is not problematic in itself, but only with compartmentalisation to avoid snowballing complexity and associated performance forfeits
+ 
 Unix StackExchange: [Retrieve names of all open PDF files in evince](http://unix.stackexchange.com/questions/5601/retrieving-names-of-all-open-pdf-files-in-evince-or-otherwise)
 
 * When you initialise with `findnotes` etc., could keep
