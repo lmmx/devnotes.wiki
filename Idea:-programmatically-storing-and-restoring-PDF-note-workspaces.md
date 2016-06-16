@@ -9,7 +9,7 @@ _Inspired by the way Chrome extensions like OneTab sweep away tabs to restorable
 * Potential to organise workspaces by task, to facilitate 'task switching' (with less in-memory storage it arguably also makes each task more efficient
   * i.e. multitasking is not problematic in itself, but only with compartmentalisation to avoid snowballing complexity and associated performance forfeits
  
-Unix StackExchange: [Retrieve names of all open PDF files in evince](http://unix.stackexchange.com/questions/5601/retrieving-names-of-all-open-pdf-files-in-evince-or-otherwise)
+> Unix StackExchange: [Retrieve names of all open PDF files in evince](http://unix.stackexchange.com/questions/5601/retrieving-names-of-all-open-pdf-files-in-evince-or-otherwise)
 
 * When you initialise with `findnotes` etc., could keep
   * list of evince process ID (`pid`) numbers associated with file ID (`surname16`) which connects both PDF and .md
