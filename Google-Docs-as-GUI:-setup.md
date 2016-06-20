@@ -10,3 +10,7 @@ The setup for using Google Docs as a GUI would require server-side activity.
 
 - Unsustainable scaling of processing time with document length, lags something awful
 - perhaps some sort of awareness of prior progress through document would be appropriate. A miniature version control, with server-captured session variables defining which lines were last edited perhaps...?
+
+## Misc:
+
+- Zapier could play a role in wiring these together: see [S3/Drive zaps](https://zapier.com/zapbook/amazon-s3/google-drive/)
