@@ -14,3 +14,6 @@ The setup for using Google Docs as a GUI would require server-side activity.
 ## Misc:
 
 - Zapier could play a role in wiring these together: see [S3/Drive zaps](https://zapier.com/zapbook/amazon-s3/google-drive/)
+- Weavr is along the right lines, except for LaTeX, and closed source, and pretty sure it doesn't parse the text (so might just auto-convert to plaintext, which is cheating)
+
+![](https://raw.githubusercontent.com/lmmx/shots/master/2016/Jun/weavr.png)
