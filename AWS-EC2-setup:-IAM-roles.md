@@ -17,7 +17,8 @@ AWS IAM roles are for the management of access to other AWS resources by an EC2 
 
 Docs:
 
-* [IAM Roles for Amazon EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html)
+* [IAM Roles](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) (IAM user guide)
+* [IAM Roles for Amazon EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) (EC2 user guide)
 * [Examples of Policies for Delegating Access](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_policy-examples.html)
 * [Creating IAM roles](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create.html)
   * [Creating a Role to Delegate Permissions to an AWS Service](docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html)
@@ -40,4 +41,13 @@ You may have:
 
 * For best security, an IAM user would be created for each task to be done, and only assigned permissions for that task (in event of compromise, the intrusion/error/malicious user would be safely contained)
 
-* Policy: "Multiply service principals" means multiple services per role.
+* EC2 creates "instance profiles" as containers for IAM roles, with the same name as the role.
+
+* Policy: "Multiple service principals" means multiple services per role.
+
+
+- - -
+
+Open tabs:
+- Screen 1 http://www.one-tab.com/page/8EeQSHv9SJWxA6NQXyPMwQ
+- Screen 2 http://www.one-tab.com/page/cTmMUCvjQa-K7d2qwbAL2g
