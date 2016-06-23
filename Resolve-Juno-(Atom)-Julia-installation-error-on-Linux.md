@@ -4,4 +4,8 @@
 
 ![](https://raw.githubusercontent.com/lmmx/shots/master/2016/Jun/set-atom-julia-path.png)
 
+Still doesn't work
+
+![](https://github.com/JunoLab/atom-julia-client/issues/88)
+
 * equivalent for Windows [shown here](https://github.com/JunoLab/atom-julia-client/issues/88)
