@@ -3,3 +3,5 @@
 `which julia` will probably give `/usr/bin/julia`, add it in the settings for the `julia-client` package that `uber-juno` installs as dependency.
 
 ![](https://raw.githubusercontent.com/lmmx/shots/master/2016/Jun/set-atom-julia-path.png)
+
+* equivalent for Windows [shown here](https://github.com/JunoLab/atom-julia-client/issues/88)
