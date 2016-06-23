@@ -18,4 +18,4 @@ _Inspired by the way Chrome extensions like OneTab sweep away tabs to restorable
 
 - - -
 
-See: [wmctrl dual monitor specification](https://github.com/lmmx/devnotes/wiki/wmctrl-dual-monitor-specification)
+### See: [wmctrl dual monitor specification](https://github.com/lmmx/devnotes/wiki/wmctrl-dual-monitor-specification)
