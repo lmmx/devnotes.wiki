@@ -13,3 +13,5 @@ You can interface with the X window manager with a few programs
 - [specific answer re: dimensions](http://superuser.com/questions/297819/move-window-to-another-monitor-in-ubuntu-using-keyboard)
 
 There's also [apparently](http://askubuntu.com/questions/739155/why-cant-i-move-a-window-to-the-top-left-corner-with-wmctrl-in-unity?atw=1) problems when using `wmctrl` with a Unity desktop.
+
+* [StackOverflow answer I left regarding this issue](http://stackoverflow.com/a/37999749/2668831) 23 June '16
