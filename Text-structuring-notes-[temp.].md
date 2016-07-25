@@ -16,7 +16,9 @@
 - [NYT analysis using new Google Cloud NLP APIs](https://cloud.google.com/blog/big-data/2016/07/using-the-cloud-natural-language-api-to-analyze-harry-potter-and-the-new-york-times)
 - [Pelican docs](http://docs.getpelican.com/en/3.6.3/content.html) I fundamentally dislike the temporal organisation but find the use of 'aside' notes and embedded marginalia / scholia spot on, need to find and implement
 - [Joseph P Cohen on LinkedIn](https://www.linkedin.com/in/josephpcohen) - need to email [draft in Gmail ready a week ago]
+  - [JPC set](http://www.one-tab.com/page/TiD7D6AjRZer42hrGc9BmQ)
 - [ShortScience extension](https://github.com/ProofByConstruction/better-explanations/tree/master/tools/arxiv-shortscience)
+- [Bayesian DL](http://twiecki.github.io/blog/2016/06/01/bayesian-deep-learning/)
 
 Markdown from working draft: [saved](https://github.com/lmmx/draftposts/blob/master/monsanto_nobel_letter.md) in `draftposts` repo [private]. Draft now usable
 
