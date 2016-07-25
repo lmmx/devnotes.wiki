@@ -19,6 +19,7 @@
   - [JPC set](http://www.one-tab.com/page/TiD7D6AjRZer42hrGc9BmQ)
 - [ShortScience extension](https://github.com/ProofByConstruction/better-explanations/tree/master/tools/arxiv-shortscience)
 - [Bayesian DL](http://twiecki.github.io/blog/2016/06/01/bayesian-deep-learning/)
+- [Recc'd by ON dev set](http://www.one-tab.com/page/H77TE6LzSoGncjm728B-og)
 
 Markdown from working draft: [saved](https://github.com/lmmx/draftposts/blob/master/monsanto_nobel_letter.md) in `draftposts` repo [private]. Draft now usable
 
