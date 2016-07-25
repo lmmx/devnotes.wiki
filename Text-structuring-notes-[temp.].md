@@ -1,1 +1,15 @@
 - [Modelessness](https://twitter.com/permutans/status/757420188857995264)
+- [Cancellous bone](https://en.wikipedia.org/wiki/Cancellous_bone)
+- [Languages of Permutation Classes and Permutation Subsets](https://ruthh.host.cs.st-andrews.ac.uk/Archive/SICSA14Poster.pdf)
+- [Less ML more OR](http://blog.ethanrosenthal.com/2016/07/20/lets-talk-or/)
+- [GH Webhooks - gollum](https://developer.github.com/v3/activity/events/types/#gollumevent)
+- [Outline of physical NB org](https://github.com/lmmx/devnotes/wiki/Outline-of-physical-notebook-organisation) [open]
+- [Mirror duplicate wiki to repo](http://stackoverflow.com/questions/37362684/mirror-duplicate-github-wiki-to-the-repo)
+- Public calendar event to task [redacted] - why do this? Why publish any calendar entries?
+  - Quicker access potentially via web embedding... but...
+- Unsure if finished: [Disconnected, fragmented, or united? a trans-disciplinary review of network science](http://appliednetsci.springeropen.com/articles/10.1007/s41109-016-0010-3)
+  - Found it annoying, author appears more sociology-inclined, thin appreciation of depth of applications in 'natural sciences'
+  - Untweeted: `Curious paper. "Most natural sci's…consider differences in why nodes connect to hubs irrelevant" is surely a stretch https://twitter.com/cesifoti/status/756134317768773632`
+- [Protein nanocage design](https://www.sciencedaily.com/releases/2016/07/160721151239.htm)
+- [Extracell. vesicles and viruses](http://www.pnas.org/content/early/2016/07/14/1605146113.full)
+- [Synthetic transitions](http://rstb.royalsocietypublishing.org/content/371/1701/20150438)
