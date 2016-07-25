@@ -13,3 +13,8 @@
 - [Protein nanocage design](https://www.sciencedaily.com/releases/2016/07/160721151239.htm)
 - [Extracell. vesicles and viruses](http://www.pnas.org/content/early/2016/07/14/1605146113.full)
 - [Synthetic transitions](http://rstb.royalsocietypublishing.org/content/371/1701/20150438)
+- [NYT analysis using new Google Cloud NLP APIs](https://cloud.google.com/blog/big-data/2016/07/using-the-cloud-natural-language-api-to-analyze-harry-potter-and-the-new-york-times)
+- [Pelican docs](http://docs.getpelican.com/en/3.6.3/content.html) I fundamentally dislike the temporal organisation but find the use of 'aside' notes and embedded marginalia / scholia spot on, need to find and implement
+- [Joseph P Cohen on LinkedIn](https://www.linkedin.com/in/josephpcohen) - need to email [draft in Gmail ready a week ago]
+
+Markdown from working draft: [saved](https://github.com/lmmx/draftposts/blob/master/monsanto_nobel_letter.md) in `draftposts` repo [private]. Draft now usable
