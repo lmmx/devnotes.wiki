@@ -1,8 +1,17 @@
-- [Modelessness](https://twitter.com/permutans/status/757420188857995264)
+- [{Closed country,Commutative property,Automorphism}](http://www.one-tab.com/page/QySnSPRJRziux1ScIN8ozg)
+- [Modelessness](https://twitter.com/permutans/status/757420188857995264), _The Humane Interface: New Directions for Designing Interactive Systems_
+  - [Notational Velocity](http://notational.net/)
+  - ...[Wiki](https://en.wikipedia.org/wiki/Notational_Velocity)
+  - ...[GH](https://github.com/scrod/nv/)
+  - [Lifehacker](http://lifehacker.com/5815743/the-best-syncing-note-taker-for-mac)
+  - [Wired 2010](http://www.wired.com/2010/04/simplenote-and-notational-velocity-bring-document-syncing-to-ipad/)
+  - `~/Downloads/JR_HI.pdf`
+  - [Via interview with Notational Velocity dev](http://suratlozowick.com/blog/2011/12/notational-velocity-developer-zachary-schneirov-interview/)
 - [Cancellous bone](https://en.wikipedia.org/wiki/Cancellous_bone)
 - [Languages of Permutation Classes and Permutation Subsets](https://ruthh.host.cs.st-andrews.ac.uk/Archive/SICSA14Poster.pdf)
 - [Less ML more OR](http://blog.ethanrosenthal.com/2016/07/20/lets-talk-or/)
 - [GH Webhooks - gollum](https://developer.github.com/v3/activity/events/types/#gollumevent)
+  - [Zapier explore Webhook options](https://zapier.com/app/explore)
 - [Outline of physical NB org](https://github.com/lmmx/devnotes/wiki/Outline-of-physical-notebook-organisation) [open]
 - [Mirror duplicate wiki to repo](http://stackoverflow.com/questions/37362684/mirror-duplicate-github-wiki-to-the-repo)
 - Public calendar event to task [redacted] - why do this? Why publish any calendar entries?
