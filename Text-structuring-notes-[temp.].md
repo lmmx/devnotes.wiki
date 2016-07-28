@@ -48,3 +48,4 @@ Markdown from working draft: [saved](https://github.com/lmmx/draftposts/blob/mas
 ### [Copermut](https://github.com/lmmx/copermut/wiki/permutation-graphs-and-copermutations):
 
 - [In/ab/de-duction](http://www.blackwellreference.com/subscriber/uid=63/tocnode?id=g9781405131995_yr2013_chunk_g97814051319959_ss8-1)
+  - [Deduction, Induction and Abduction in Academic Writing](https://seansturm.wordpress.com/2011/05/23/deduction-induction-and-abduction/)
