@@ -35,3 +35,10 @@ Markdown from working draft: [saved](https://github.com/lmmx/draftposts/blob/mas
 ## Other findings
 
 - 900 page PDF left open for days... how...
+
+## Permutations
+
+- https://brainder.org/2013/04/12/biased-as-it-should-be/
+- http://www.ncbi.nlm.nih.gov/m/pubmed/21044043/
+- dhimmel neo4j https://gist.github.com/dhimmel/f69730d8bdfb880c15ed#gistcomment-1655807
+- jeremykun https://medium.com/@jeremyjkun/habits-of-highly-mathematical-people-b719df12d15e#.8wwvmx7xy
