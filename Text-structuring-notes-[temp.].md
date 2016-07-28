@@ -8,7 +8,6 @@
   - `~/Downloads/JR_HI.pdf`
   - [Via interview with Notational Velocity dev](http://suratlozowick.com/blog/2011/12/notational-velocity-developer-zachary-schneirov-interview/)
 - [Cancellous bone](https://en.wikipedia.org/wiki/Cancellous_bone)
-- [Languages of Permutation Classes and Permutation Subsets](https://ruthh.host.cs.st-andrews.ac.uk/Archive/SICSA14Poster.pdf)
 - [Less ML more OR](http://blog.ethanrosenthal.com/2016/07/20/lets-talk-or/)
 - [GH Webhooks - gollum](https://developer.github.com/v3/activity/events/types/#gollumevent)
   - [Zapier explore Webhook options](https://zapier.com/app/explore)
