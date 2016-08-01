@@ -1,1 +1,2 @@
 - Publish separate calendar from public email on blog (...?)
+- [Get free SSL](https://education.github.com/pack) from NameCheap for permut.co
