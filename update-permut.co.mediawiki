@@ -5,10 +5,10 @@ cd /gits/copermut.github.io; rm _posts/*.md`
 
 cd _wiki/
 for filename in *.md; do
-  echo "---" > ../_posts/"2000-01-01-$filename"
-  echo "layout: post" >> ../_posts/"2000-01-01-$filename"
-  echo "---" >> ../_posts/"2000-01-01-$filename"
-  cat $filename >> ../_posts/"2000-01-01-$filename"
+echo "---
+layout: post
+---" >> ../_posts/"2000-01-01-$filename"
+cat $filename >> ../_posts/"2000-01-01-$filename"
 done;
 cd ..
 ```
