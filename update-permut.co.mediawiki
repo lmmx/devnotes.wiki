@@ -1,7 +1,7 @@
 ```bash
-cd /gits/copermut.wiki; git pull`
+cd /gits/copermut.wiki; git pull
 
-cd /gits/copermut.github.io; rm _posts/*.md`
+cd /gits/copermut.github.io; rm _posts/*.md
 
 cd _wiki/
 for filename in *.md; do
