@@ -1,4 +1,4 @@
-```
+```bash
 cd /gits/copermut.wiki; git pull`
 
 cd /gits/copermut.github.io; rm _posts/*.md`
