@@ -52,3 +52,7 @@ See also: [`gnews`](https://github.com/lmmx/devnotes/wiki/Automated-git-status-s
         - Go has nice and simple flag library
           - or rather _libraries_? options for options? arg!
   - + shots versioning to quickly version a screenshot [optionally file rename via a single provided arg, enforced if format is Screenshot-0000-0000-etc-etc.png]
+
+### Learning: machine vision
+
+- shoot will version, but a call to a learning process could provide a sense and reasoning system about images based on their use within thought libraries at [permut.co](), [@nalogical](https://github.com/lmmx/NAlogical/), __[carets](https://github.com/lmmx/carets)__
