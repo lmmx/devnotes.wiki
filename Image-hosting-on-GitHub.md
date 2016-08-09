@@ -57,5 +57,5 @@ See also: [`gnews`](https://github.com/lmmx/devnotes/wiki/Automated-git-status-s
 
 ### Learning: machine vision
 
-- shoot will version, but a call to a learning process could provide a sense and reasoning system about images
+- `shoot` will version, but a call to a learning process could provide a sense and reasoning system about images
   - based on their use within thought libraries at [permut.co](http://permut.co), [@nalogical](https://github.com/lmmx/NAlogical/), __[carets](https://github.com/lmmx/carets)__
