@@ -47,7 +47,8 @@ See also: [`gnews`](https://github.com/lmmx/devnotes/wiki/Automated-git-status-s
 
 - `shootlastpic` : combining:
   - xbel recency check (Py3: [last-xbel-to-gimp](https://github.com/lmmx/dot-scripts/blob/master/exports/last-xbel-to-gimp)⇢[../xbel_parse/xbel-pic-parse.py](https://github.com/lmmx/dot-scripts/blob/master/xbel_parse/xbel-pic-parse.py))
-    - **but** modify subprocess called with an argument [requiring keyword i.e. flag to confirm - NB potentially destructive action]
+    - **but** modify subprocess called with an argument
+      - [requiring keyword i.e. flag to confirm - NB potentially destructive action]
       - use `shoot:` to save, then immediately name
         - Go has nice and simple flag library
           - or rather _libraries_? options for options? arg!
