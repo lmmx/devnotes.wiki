@@ -50,7 +50,7 @@ See also: [`gnews`](https://github.com/lmmx/devnotes/wiki/Automated-git-status-s
     - **but** modify subprocess called with an argument
       - [requiring keyword i.e. flag to confirm]
         - __NB__ potentially destructive action
-      - use `shoot:` to save, then immediately name
+      - use `shoot:` to save, with name provided [enforced]
         - Go has nice and simple flag library
           - or rather _libraries_? options for options? arg!
   - + shots versioning to quickly version a screenshot [optionally file rename via a single provided arg, enforced if format is Screenshot-0000-0000-etc-etc.png]
