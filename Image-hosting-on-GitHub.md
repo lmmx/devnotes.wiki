@@ -42,3 +42,12 @@ function shoot      (){
 `make-shots` just copies the file(s) into the directory (make a commit when you're ready).
 
 See also: [`gnews`](https://github.com/lmmx/devnotes/wiki/Automated-git-status-summary), which parses the `git status --porcelain` output to produce an automated summary message for a git commit. Useful here for adding multiple shots separately (`make-shots`) then moving everything to `origin master` in a single command
+
+## Further
+
+- `shootlastpic` : combining:
+  - xbel recency check (Py3: [lmmx/dot-scripts/exports/last-xbel-to-gimp](https://github.com/lmmx/dot-scripts/blob/master/exports/last-xbel-to-gimp)⇢[../xbel_parse/xbel-pic-parse.py](https://github.com/lmmx/dot-scripts/blob/master/xbel_parse/xbel-pic-parse.py))
+    - **but** modify subprocess called with an argument [requiring keyword i.e. flag to confirm - NB potentially destructive action]
+      - use `shoot:` to save, then immediately name
+        - Go has nice and simple flag library (or rather librar_ies_? options for options? arg!)
+  - + shots versioning to quickly version a screenshot [optionally file rename via a single provided arg, enforced if format is Screenshot-0000-0000-etc-etc.png]
