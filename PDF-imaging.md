@@ -1,5 +1,7 @@
 Background: see {{spin-systems/flow : : [Literature-imaging](https://github.com/spin-systems/flow/wiki/Literature-imaging)}}
 
+:hatching_chick: [eidetic 1](https://github.com/lmmx/queck/wiki/egg:-eidetic-1)
+
 - Rendering PDF to image is easy (scraping can wait: imaging first and foremost!)
 
 ## Solutions
