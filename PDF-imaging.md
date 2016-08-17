@@ -6,8 +6,15 @@ Background: see {{spin-systems/flow : : [Literature-imaging](https://github.com/
 
 ### Solutions
 
-- from first thread I read, considering 'sejda console', has `pdftojpeg` function (but needs Java)
-  - imagemagick can do this too
+- from first thread I read, considering '[sejda](http://www.sejda.org/) console', has `pdftojpeg` function (but needs Java)
+  - [imagemagick](http://www.imagemagick.org/script/index.php) can do this too
+
+#### imagemagick readings
+
+- [__1__](http://bertanguven.com/faster-conversions-from-pdf-to-pngjpeg-imagemagick-vs-ghostscript) `gs` handles the processing of PDFs for `imagemagick`
+  > ImageMagick loads the entire pdf into the memory before process it. On the other hand ghostscript has the capability of processing 1 page at time which reduces the load on hardware by a lot. Here is a great article about that i used as a reference in this testing.
+
+  - NB code has source to try it out, `gs` benchmarks [on 8GB RAM] ~3-4x faster than `convert`
 
 #### "Best current tools for working with PDF files in Python?"
 
