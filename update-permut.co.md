@@ -1,3 +1,4 @@
+<!--
 ### version 1
 
 ```bash
@@ -14,6 +15,8 @@ cat $filename >> ../_posts/"2000-01-01-$filename"
 done;
 cd ..
 ```
+--> 
+<sup>_[Version 1 commented out]_</sup>
 
 ### version 2
 
