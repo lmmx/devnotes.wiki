@@ -24,6 +24,7 @@ echo "just 'getgot' or write a commit message and push to the site"
 - liquid templating code in `index.html` strips out the meaningless date filename prefix, it's just required to use posts for now (switch to collections when convenient)
 
 - Plan on chaining a few together for [spin.systems](http://spin.systems)
+  - see [spin.systems site wiki : : Meta: Design: Planning](https://github.com/spin-systems/spin-systems.github.io/wiki/Meta:-Design:-Planning)
 
 <!--
 ### version 1
