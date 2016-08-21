@@ -2,3 +2,5 @@ Vision: take screenshots and rather than piecing together (thus time to complete
 
 - e.g. to get a 'scan' of a book on Google Books as you would with a screenshot, 
   - e.g. this classic paper on bacterial DNA replication that's locked away [at source](http://symposium.cshlp.org/content/28/329.full) and hard to read [on Google Books](https://books.google.co.uk/books?id=0bTvkp5QvwsC&pg=PA537&lpg=PA537&dq=%22On+the+Regulation+of+DNA+Replication+in+Bacteria%22&source=bl&ots=wiWHdM-XXZ&sig=fwJN7wNztHTOMnc_aT2aeJl-PLI&hl=en&sa=X&ved=0ahUKEwiFkt_y9tHOAhVqI8AKHd4WDosQ6AEISDAG#v=onepage&q&f=false) (awaiting reply to [tweet request](https://twitter.com/biochemistries/status/767255031175405568))
+
+  - very nice scanner app for camera: [Tiny Scanner](https://twitter.com/AndroidGoss/status/767254178137673728), must be possible to reimplement for screenshot or something similar
