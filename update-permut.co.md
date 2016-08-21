@@ -35,4 +35,6 @@ done
 echo "just 'getgot' or write a commit message and push to the site"
 ```
 
+- versioned in dot-scripts repo: [sync_to_site.sh](https://github.com/lmmx/dot-scripts/blob/master/copermut_wiki_to_site/sync_to_site.sh), softlinked in [exports](https://github.com/lmmx/dot-scripts/tree/master/exports/) » `syncopermut` available on the command line
+
 - liquid templating code in `index.html` strips out the meaningless date filename prefix, it's just required to use posts for now (switch to collections when convenient)
