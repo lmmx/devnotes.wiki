@@ -16,5 +16,5 @@ pip install rainbowstream
 rainbowstream
 ```
 
-
+- multiuser workaround described [here](https://github.com/DTVD/rainbowstream/issues/54)
 _TBC_
