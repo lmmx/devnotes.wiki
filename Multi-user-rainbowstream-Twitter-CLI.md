@@ -9,10 +9,12 @@
 - Go into one, run: `virtualenv -p /usr/bin/python3 venv`
   - creates subdirectory "venv" using Py3
   - leave one of these associated with each account (initialises at 14 MB)
-- ```
+
+```
 source venv/bin/activate
 pip install rainbowstream
 rainbowstream
 ```
+
 
 _TBC_
