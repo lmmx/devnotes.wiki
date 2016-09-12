@@ -24,3 +24,4 @@ _TBC_
 [spinneret](https://github.com/spin-systems/spinneret/)
 
 - note to self tell these folk https://github.com/DTVD/rainbowstream/issues/54
+  - fix the glitch to automate markdown behaviour though first
