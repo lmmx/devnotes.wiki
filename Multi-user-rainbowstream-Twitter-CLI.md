@@ -18,3 +18,9 @@ rainbowstream
 
 - multiuser workaround described [here](https://github.com/DTVD/rainbowstream/issues/54)
 _TBC_
+
+---
+
+[spinneret](https://github.com/spin-systems/spinneret/)
+
+- note to self tell these folk https://github.com/DTVD/rainbowstream/issues/54
