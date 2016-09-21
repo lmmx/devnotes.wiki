@@ -18,7 +18,7 @@ Current project organisation (may be useful for others to see/compare to) is:
 ## Why not?
 
 - Doesn't work nicely with `tmux`: split into a new pane, will show `/gits` hidden path... workaround available
-- If not careful [i.e. without systematic avoidance] splintering of versioned services [e.g. devnotes], falling behind master branch
+- If not careful [i.e. without systematic avoidance] splintering of versioned services [e.g. devnotes], falling behind current
 
 ---
 
