@@ -13,7 +13,7 @@ Current project organisation (may be useful for others to see/compare to) is:
 
 ## Further resources
 
-- Talk by Mozilla Open Science team member (`TODO:find`)
+- Talk by Mozilla Open Science team member (`TODO:annotate`)
   - [blog.abigailcabunoc.com/how-to-bring-open-source-to-a-closed-community](http://blog.abigailcabunoc.com/how-to-bring-open-source-to-a-closed-community)
 
 ---
