@@ -9,6 +9,11 @@ Current project organisation (may be useful for others to see/compare to) is:
     - `devnotes` - useful for just jotting down pure plaintext notes rather than worrying about going carefully into a notes repo such as this straight away - allowing maturation and ensuring proper confidentiality _etc._ in sharing technical details on the fly (guarding against accidental disclosures that would otherwise make open source style programming untenable or undesirable)
     - `spin` - see [spinneret](https://github.com/spin-systems/spinneret), [spin.systems](https://github.com/spin-systems/) in general [_ongoing_] and ideas around literature feed services as enrichment (_e.g._ [scholaRbots](http://biochemistri.es/scholaRbots) - at time of writing on hiatus due to technical breakdown)
 
+### Why?
+
+- nicer to look at ~/ than full `git` path down to project
+- separation of structure and functional linkage - e.g. overly chaotic gitmodule avoidance
+
 ---
 
 ## Further resources
