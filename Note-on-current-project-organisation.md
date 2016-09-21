@@ -20,6 +20,7 @@ Current project organisation (may be useful for others to see/compare to) is:
 ## Space for improvement
 
 - The movement aliases that go to things would be better done with the tool Samuel Lampa shared a while ago and I never got round to using (Go tool?)
+  - see: [dotfiles ∷ `bashrc_movement`](https://github.com/lmmx/dotfiles/blob/master/bashrc/bashrc_movement)
 
 ---
 
