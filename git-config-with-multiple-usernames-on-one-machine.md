@@ -1,0 +1,2 @@
+- `git config` without the `--global` flag is just in `.git/config` [cf. `~/.gitconfig`]
+  - Note that `GIT_CONFIG` env var can also be used so as to manipulate a process through shell scripting ([e.g.](https://github.com/CtrlC-Root/dotfiles/blob/master/.config/fish/config.fish#L14), [via](http://stackoverflow.com/questions/8801729/is-it-possible-to-have-different-git-config-for-different-projects)))
