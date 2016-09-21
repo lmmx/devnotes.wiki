@@ -13,7 +13,7 @@ Current project organisation (may be useful for others to see/compare to) is:
 
 - nicer to look at ~/ than full `git` path down to project
 - separation of structure and functional linkage - e.g. overly chaotic gitmodule / git submodule avoidance
-  - [as seen previously with Jekyll 3 pre-launch testing](https://github.com/lmmx/devnotes/wiki/Use-Jekyll-3-with-GitHub-Pages)
+  - [[as seen previously with Jekyll 3 pre-launch testing|Use-Jekyll-3-with-GitHub-Pages]]
 
 ---
 
