@@ -11,4 +11,16 @@ Current project organisation (may be useful for others to see/compare to) is:
 
 ---
 
+## Further resources
+
+- Talk by Mozilla Open Science team member (`TODO:find`)
+
+---
+
+## Space for improvement
+
+- The movement aliases that go to things would be better done with the tool Samuel Lampa shared a while ago and I never got round to using (Go tool?)
+
+---
+
 - Note lowercase ensuring deterministic behaviours without `-i` for example with tools like `grep`
