@@ -15,6 +15,10 @@ Current project organisation (may be useful for others to see/compare to) is:
 - separation of structure and functional linkage - e.g. overly chaotic gitmodule / git submodule avoidance
   - [[as seen previously with Jekyll 3 pre-launch testing|Use-Jekyll-3-with-GitHub-Pages]]
 
+## Why not?
+
+- Doesn't work nicely with `tmux`: split into a new pane, will show `/gits` hidden path... workaround available
+
 ---
 
 ## Further resources
