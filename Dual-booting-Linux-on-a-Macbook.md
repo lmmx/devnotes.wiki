@@ -1,3 +1,4 @@
 - Boot Camp is to boot Windows only
-- [This page](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) is outdated or wrong region(??) as the model number for a Macbook isn't listed with commas (French _virgule_ notation??) the terminal command works but there is no 'more info' button and the 'system report' does not show a 'model number' (clearly?)
+- [This page](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) lists the model numbers for Macbooks [etc] with commas. There is no 'more info' button and the 'system report' does not show this 'model number' (as far as I can see) so run:
+  - `sysctl hw.model`
 - Follow [MacTel](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) docs
