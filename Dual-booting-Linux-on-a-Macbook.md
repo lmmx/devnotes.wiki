@@ -1,4 +1,3 @@
 - Boot Camp is to boot Windows only
-- [This page](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) lists the model numbers for Macbooks [etc] with commas. There is no 'more info' button and the 'system report' does not show this 'model number' (as far as I can see) so run:
-  - `sysctl hw.model`
+- [This page](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) lists the model numbers for Macbooks [etc] with commas. There is no 'more info' button and the 'system report' does not show this 'model number' (as far as I can see) so run `sysctl hw.model`
 - Follow [MacTel](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) docs
