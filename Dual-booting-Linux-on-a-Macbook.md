@@ -1,3 +1,8 @@
 - Boot Camp is to boot Windows only
-- [This page](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) lists the model numbers for Macbooks [etc] with commas. There is no 'more info' button and the 'system report' does not show this 'model number' (as far as I can see) so run `sysctl hw.model`
-- Follow [MacTel](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) docs
+- [This page](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) lists the model numbers for Macbooks [etc] with commas.
+- ~~Follow [MacTel](https://wiki.ubuntu.com/MactelSupportTeam/CommunityHelpPages) docs~~
+  - These docs are... very ~bad~...unhelpful. Almost _don't ask_ level annoying but for the record [after wasting far too much time on this needless confusion]:
+    - Links do not match their titles in the RHS e.g. 'trusty' will not point to that distro version
+    - _Allegedly_ kept updated but the version numbers don't match
+    - There is no 'more info' button and the 'system report' does not show this 'model number' (as far as I can see) so run `sysctl hw.model`
+    - ...
