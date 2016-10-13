@@ -1,3 +1,7 @@
+__Update__: current script in use is kept on GitHub [here](https://github.com/lmmx/dotfiles/blob/master/bashrc/bashrc_functions_gif)
+
+---
+
 > Old way to cut out every other frame (requires you manually find frame count):
 
 > ```
