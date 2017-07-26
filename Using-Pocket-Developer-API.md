@@ -1,4 +1,4 @@
-To get my reading history from Pocket, I'm going to use [`pocketr`](https://github.com/filipstachura/pocketr) (not on CRAN)
+To get my reading history from Pocket, I'm going to use [`pocketr`](https://github.com/filipstachura/pocketr) (not on CRAN, doesn't seem to be the full workflow necessary, presumably for privacy reasons)
 
 Documenting the Pocket developer API:
 
