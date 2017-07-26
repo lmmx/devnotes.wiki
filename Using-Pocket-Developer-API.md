@@ -11,3 +11,5 @@ Documenting the Pocket developer API:
   which is [in brief] to use .Renviron, as was the consensus [ish] in the replies 
   to her thread [here](https://mobile.twitter.com/JennyBryan/status/668908727852896256)
   (2015, and apparently still in 2017)
+  - Jenny's piece was recommended in [this tutorial](http://thingsinflow.dk/en/2015/06/03/handling-oauth-secrets-securely-with-rstudio-on-your-mac/),
+    _"Handling OAuth secrets securely with RStudio on your Mac"_
