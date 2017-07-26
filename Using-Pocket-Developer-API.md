@@ -3,8 +3,8 @@ To get my reading history from Pocket, I'm going to use [`pocketr`](https://gith
 Documenting the Pocket developer API:
 
 - Make a new app [here](https://getpocket.com/developer/apps/new)
-  - Give it a name (mine is `qupo` for "queck-pock" :duck:), to [eventually] correspond to the 
-    repo at [`queck/pock`](https://github.com/queck/pock)
+  - Give it a name (mine is `qupo` for "queck-pock" :duck:),
+     - to [eventually] correspond to the repo at [`queck/pock`](https://github.com/queck/pock)
 
 - To handle 'secrets' (confidential credentials for the API authorisation process) 
   I will follow the guidance of Jenny Bryan [here](http://happygitwithr.com/api-tokens.html)
