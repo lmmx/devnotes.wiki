@@ -24,9 +24,15 @@ After I get this, I'm going to analyse what I've read to hunt down something I r
     - I'm just going to use it to get at my own data, but you do you
 
 - To handle 'secrets' (confidential credentials for the API authorisation process) 
-  I will follow the guidance of Jenny Bryan [here](http://happygitwithr.com/api-tokens.html)
-  which is [in brief] to use .Renviron, as was the consensus [ish] in the replies 
+  <strike>I will</strike>you may want to follow the guidance of Jenny Bryan
+  [here](http://happygitwithr.com/api-tokens.html) which is [in brief] to use
+  `.Renviron`, loading credentials from outside your code repo, for maximum reassurance
+  of not accidentally committing code to the cloud or GitHub etc., as was the consensus [ish] in the replies 
   to her thread [here](https://mobile.twitter.com/JennyBryan/status/668908727852896256)
   (2015, and apparently still in 2017)
-  - Jenny's piece was recommended in [this tutorial](http://thingsinflow.dk/en/2015/06/03/handling-oauth-secrets-securely-with-rstudio-on-your-mac/),
-    _"Handling OAuth secrets securely with RStudio on your Mac"_
+  - Jenny's piece was recommended in
+    [this tutorial](http://thingsinflow.dk/en/2015/06/03/handling-oauth-secrets-securely-with-rstudio-on-your-mac/),
+    _"Handling OAuth secrets securely with RStudio on your Mac"_, however I don't want to follow the guidance there
+    either (using 1Password)
+  - Jenny's advice will apply across _all_ R sessions, and I don't need that.
+  - instead I will store it in the code repo, but ensuring it is specified as private in the `.gitignore`
