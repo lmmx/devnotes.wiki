@@ -15,6 +15,13 @@ After I get this, I'm going to analyse what I've read to hunt down something I r
 - Make a new app [here](https://getpocket.com/developer/apps/new)
   - Give it a name (mine is `qupo` for "queck-pock" :duck:),
      - to [eventually] correspond to the repo at [`queck/pock`](https://github.com/queck/pock)
+  - Give it a description (mine is `Pick a peck of Pocket` :hot_pepper:)
+  - Give it permissions (mine is just having `Retrieve` - I don't want to accidentally lose my Pocket info!)
+  - Pick its platform/s (mine is just using `Desktop (other)` - I'll use R from RStudio)
+  - <strike>Thoughtlessly</strike> After much deliberation, accept the [ToS](https://getpocket.com/developer/docs/tos)
+    - they say don't _modify, translate, reverse engineer, decompile, disassemble, or create any derivative works based on the Pocket API or the Pocket API Specifications_, be nice and legal and don't spy on anyone etc.
+    - also you can't use the names "Pocket" or "Read It Later"(!)
+    - I'm just going to use it to get at my own data, but you do you
 
 - To handle 'secrets' (confidential credentials for the API authorisation process) 
   I will follow the guidance of Jenny Bryan [here](http://happygitwithr.com/api-tokens.html)
