@@ -73,4 +73,26 @@ So in short I need to update my JRE to **8**.0 to match the jar compiled in JDK 
 
 - [Java [Runtime Environment] download page](https://www.java.com/en/download/linux_manual.jsp)
 - [info on JRE 8 installation for Linux](https://docs.oracle.com/javase/8/docs/technotes/guides/install/linux_jre.html#CFHBJIIG)
-  - [installation guide for Linux Mint](https://community.linuxmint.com/tutorial/view/1091)
+
+Below are the commands adapted from [this installation guide for Linux Mint](https://community.linuxmint.com/tutorial/view/1091) (which missed out a `sudo` here and there and only removed OpenJDK v6)
+
+- NB JRE filename here is `jre-8u144-linux-x64.tar.gz`, current at time of writing, adapt as suitable
+
+```sh
+sudo apt-get update && sudo apt-get remove openjdk-6-jre && sudo apt-get remove openjdk-7-jre
+sudo apt-get autoremove && sudo apt-get clean
+cd ~/Downloads
+tar -zxvf jre-8u144-linux-x64.tar.gz
+sudo mv -v jre1.8.0_* /opt/java/64
+sudo update-alternatives --install "/usr/bin/java" "java" "/opt/java/64/jre1.8.0_144/bin/java" 1
+sudo update-alternatives --set java /opt/java/64/jre1.8.0_144/bin/java
+```
+
+`java -version` will now show the updated version
+
+There's also an extra bit to run if you're a Firefox user:
+
+```
+mkdir -v ~/.mozilla/plugins
+ln -s /opt/java/64/jre1.8.0_144/lib/amd64/libnpjp2.so ~/.mozilla/plugins/
+```
