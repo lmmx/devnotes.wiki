@@ -71,4 +71,4 @@ lrwxrwxrwx 1 root root 46 Apr  6  2014 /etc/alternatives/java -> /usr/lib/jvm/ja
 
 So in short I need to update my JRE to **8**.0 to match the jar compiled in JDK 1.**8**
 
-- info on JRE installation for Linux: [here here here](https://docs.oracle.com/javase/8/docs/technotes/guides/install/linux_jre.html#CFHBJIIG)
+- info on JRE 8 installation for Linux: [here here here](https://docs.oracle.com/javase/8/docs/technotes/guides/install/linux_jre.html#CFHBJIIG)
