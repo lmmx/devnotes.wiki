@@ -73,3 +73,4 @@ So in short I need to update my JRE to **8**.0 to match the jar compiled in JDK 
 
 - [Java [Runtime Environment] download page](https://www.java.com/en/download/linux_manual.jsp)
 - [info on JRE 8 installation for Linux](https://docs.oracle.com/javase/8/docs/technotes/guides/install/linux_jre.html#CFHBJIIG)
+  - [installation guide for Linux Mint](https://community.linuxmint.com/tutorial/view/1091)
