@@ -35,4 +35,4 @@ Capitalised_Snake_Case_Ref_1 (a=0x123f4567890a1b23, b=0x7fffabfcdf00 <sipVoidPtr
     - you can search for the function in [github.com/python/cpython/](https://github.com/python/cpython/)
       e.g. `PyType_IsSubtype` at [Objects/typeobject.c ⠶ line 1386](https://github.com/python/cpython/blob/8c663fd60ecba9c82aa4c404dbfb1aae69fe8553/Objects/typeobject.c#L1386)
       though note that line numbers on the repo may differ since your installation was released [releases are [tagged](https://github.com/python/cpython/releases)]
-     - N.B. the "sip" refers to "", see [riverbankcomputing.com ⠶ intro](https://www.riverbankcomputing.com/software/sip/intro) and [wiki.python.org ⠶ SIP](https://wiki.python.org/moin/SIP)
+     - N.B. the "sip" refers to "Sessions Initiation Protocol" (SIP), see [riverbankcomputing.com ⠶ intro](https://www.riverbankcomputing.com/software/sip/intro) and [wiki.python.org ⠶ SIP](https://wiki.python.org/moin/SIP)
