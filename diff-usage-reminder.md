@@ -1,3 +1,4 @@
+- by convention ([Wiki](https://en.wikipedia.org/wiki/Diff_utility)), the first file argument should be the original, and the second should be the new version
 - first file argument is the one listed above the `---` fold, the second below it
 - in this context, an addition/insertion is represented with a `<` and a removal/deletion with `>`
   - `<` above the fold = "has come in" (has replaced what's below the fold)
