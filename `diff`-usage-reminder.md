@@ -5,3 +5,5 @@
   - `>` below the fold = "has gone out" (has been replaced by what's below the fold)
 
 A diff call will not necessarily give the same numbers of lines above and below the fold with the file arguments passed in a different order!
+
+The output of `diff` is plaintext
