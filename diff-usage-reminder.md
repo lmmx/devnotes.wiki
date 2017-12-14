@@ -1,4 +1,4 @@
-Hint: to make life easy, just use `diff -u` to give [unified format](https://en.wikipedia.org/wiki/Diff_utility#Unified_format) with left margin `+`/`-` symbols
+Hint: to make life easy, just use `diff -u` to produce [unified format](https://en.wikipedia.org/wiki/Diff_utility#Unified_format) with left margin `+`/`-` symbols
 - may not be a good move for large files/many changes, in which case the terser standard format is explained below for reference
 
 - by convention ([Wiki](https://en.wikipedia.org/wiki/Diff_utility)), the first file argument should be the original, and the second should be the new version
