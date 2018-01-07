@@ -14,6 +14,8 @@ Here's a guide to reset your Python [anaconda3] installation, reinstalling this 
 - the obvious: don't delete directories containing work you're doing on package development, etc.
 - you may want to make a list of all packages you've installed
   - to do this, list your environments and then export their package list [as YAML]
+- you should note the installation directory for reinstallation (though you can change it)
+  - the default is `~/anaconda3`
 
 ```bash
 conda env list
@@ -60,4 +62,8 @@ prefix: /home/louis/anaconda3
   - but it may have done so in `~/.bashrc`,
   - or like me you may have decided to split up this file into categorised files which are then sources
 
-`TODO:finish`
+- the [docs](https://conda.io/docs/user-guide/install/linux.html?highlight=uninstall#uninstalling-anaconda-or-miniconda) recommend to remove the line from `bash_profile` adding conda3 to the PATH variable, and delete its dot files (`~/.condarc`, `~/.conda`, and `~/.continuum`)
+
+After this, just go through the initial installation process (also, Python will now be back to the 'system Python': for me that's `/usr/bin/python`)
+
+Then just [download](https://www.anaconda.com/download/) the latest version of Anaconda for your system and run the bash installer, simple.
