@@ -109,3 +109,7 @@ alias recent='ls -ht | head'
 
 * related: [`ffcast`/`xrectsel` GIF screencast function](https://github.com/lmmx/devnotes/wiki/Bash-script:-screencast-GIF-(via-temp-.avi))
 * video to frames: `ffmpeg -i Video.mpg frame_%d.png`
+
+## See also
+
+- "[An Algorithm to Extract Looping GIFs From Videos](https://zulko.github.io/blog/2015/02/01/extracting-perfectly-looping-gifs-from-videos-with-python-and-moviepy/)", from the developer of [_MoviePy_](https://zulko.github.io/moviepy/)
