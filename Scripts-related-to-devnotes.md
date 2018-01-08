@@ -10,6 +10,8 @@ i = len([x for x in wl if stat(x).st_mtime == stat(wl[0]).st_mtime])
 print('\n'.join([x.name+"\t"+x.stat() for x in wl[0:i]]))
 ```
 
+- note you can pass in these filenames in a `$()` enclosed subshell to `grep` (no flag needed, just after the search term) to search within them [rather than piping from `ls` etc.]
+
 - N.B. to get to normal datetime format:
   ```python
   from datetime import datetime as dt
