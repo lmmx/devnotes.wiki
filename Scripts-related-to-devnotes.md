@@ -15,3 +15,8 @@ print('\n'.join([x.name+"\t"+x.stat() for x in wl[0:i]]))
   from datetime import datetime as dt
   str(dt.fromtimestamp(teststat.st_mtime)).split(' ')[0]
   ```
+
+- e.g. search the entries for "python"
+  ```python
+  [x for x in wl if ([re.search(r'\bpython\b', y) for y in wikidict[x]].count(None) != len(wikidict[x]))]
+  ```
