@@ -1,0 +1,6 @@
+- Docs: http://pyqt.sourceforge.net/Docs/PyQt5/
+- StackOverflow q on QTextEdit: https://stackoverflow.com/questions/18444697/pyqt-qtextedit-move-cursor
+- Components: http://pyqt.sourceforge.net/Docs/PyQt5/introduction.html#pyqt5-components
+- Modules: http://pyqt.sourceforge.net/Docs/PyQt5/modules.html#ref-module-index
+- Docs: http://pyqt.sourceforge.net/Docs/PyQt5/Qt.html#PyQt5-Qt
+- Jupyter in PyQt5: http://apps.fishandwhistle.net/archives/980
