@@ -29,6 +29,6 @@
           timeout = timeout - UPDATE_INTERVAL
           sleep(UPDATE_INTERVAL)
       return [(x.url, x.response) for x in threads]
-```
+  ```
 
 - simply execute this function and it will return an array of `(url, payload)` tuples corresponding to the input `sites` array order once the last request is returned
