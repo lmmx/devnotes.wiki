@@ -1,5 +1,5 @@
 - I've come across this in Go and thought it looked hairy, but the solution in Python seems simple (and old news even!)
-- Will Larson's 2008 blog post shares the following (Py3-ified and `urllib` replaced with `requests`):
+- Will Larson's 2008 blog post shares the following (which I've Py3-ified and replaced `urllib` with `requests`):
 
   ```python
   from threading import Thread, enumerate
