@@ -6,3 +6,5 @@
   - mention the nature of the return value
   - _Multi-line docstrings consist of a summary line just like a one-line docstring, followed by a blank line, followed by a more elaborate description_
   - the docstring of a script should be usable as its help message
+
+[scikit-learn code](https://github.com/scikit-learn/scikit-learn/blob/master/sklearn/linear_model/logistic.py) is a good example of using multi-line docstrings to describe inputs and outputs of functions
