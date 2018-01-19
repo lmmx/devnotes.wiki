@@ -23,4 +23,4 @@ once you've found a new `.desktop` file:
 
 - There's no need to run `chmod +x` on the file, but note that `~/` format in either `Exec` or `Icon` fields of the `.desktop` file will not be followed - i.e. use absolute paths.
 
-- These files are opened by `xdg-open` according to the shebang lines I've seen
+- These files are opened by `xdg-open` according to the shebang lines I've seen (I see no need to use them here)
