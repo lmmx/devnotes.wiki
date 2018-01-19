@@ -21,4 +21,6 @@ once you've found a new `.desktop` file:
 > directory. GNOME monitors these directories for changes, so simply copying
 > the file to the right location is enough to register it with the desktop.
 
-There's no need to run `chmod +x` on the file, but note that `~/` format in either `Exec` or `Icon` fields of the `.desktop` file will not be followed - i.e. use absolute paths.
+- There's no need to run `chmod +x` on the file, but note that `~/` format in either `Exec` or `Icon` fields of the `.desktop` file will not be followed - i.e. use absolute paths.
+
+- These files are opened by `xdg-open` according to the shebang lines I've seen
