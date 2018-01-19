@@ -21,4 +21,5 @@ once you've found a new `.desktop` file:
 > directory. GNOME monitors these directories for changes, so simply copying
 > the file to the right location is enough to register it with the desktop.
 
-I'm not sure if it's necessary, but I also ran `chmod +x` to match the others in that directory.
+I'm not sure why, but the `~/.local` directory didn't work when I tried it most
+recently, so I'd recommend `/usr/share/applications/`
