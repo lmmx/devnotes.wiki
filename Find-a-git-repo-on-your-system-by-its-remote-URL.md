@@ -41,3 +41,8 @@ If you cloned a repo but can't find it on your system, surely you can figure out
 - since you can't (?) do that, it's fine to just run the call twice (kinda defeats the purpose of calling `xargs` but whatever - for the purpose I'm writing this for, I just want to grep to see if a certain repo URL exists, i.e. if I have it on my computer, so it'll do)
 
 Fin!
+
+## Extension: keeping a list to query
+
+- making an index saves running this command which is kind of slow
+- see https://github.com/spin-arb/in
