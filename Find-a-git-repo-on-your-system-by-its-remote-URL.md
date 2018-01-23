@@ -38,6 +38,6 @@ If you cloned a repo but can't find it on your system, surely you can figure out
   ```
 - an improvement would be to print out say, tab-separated columns of the directory and the remote URL, but I can't quite see how to do this
   - if you rename the `{}` argument by placing a variable name to use after it and replacing the `--git-dir` flag parameter with said word, the word isn't parsed (e.g. declaring 'gitdir' as the variable reports "xargs: gitdir: No such file or directory")
-- since you can't (?) do that, it's fine to just run the call twice (kinda defeats the purpose of calling `xargs` but whatever)
+- since you can't (?) do that, it's fine to just run the call twice (kinda defeats the purpose of calling `xargs` but whatever - for the purpose I'm writing this for, I just want to grep to see if a certain repo URL exists, i.e. if I have it on my computer, so it'll do)
 
 Fin!
