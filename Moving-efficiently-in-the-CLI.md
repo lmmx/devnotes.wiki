@@ -17,7 +17,7 @@ Totally mindblown by this!
 
 N.B. - for those using `tmux` like me, the default (I think?) keybinding for actions (e.g. changing panes) is `Ctrl` `B`, forcing you to double tap `B` to move back one character
 
-update - this works in vim!!! life changing...
+**update** - this works in vim!!! life changing...
 
 - via Clément Chastagnol's [blog post](https://clementc.github.io/blog/2018/01/25/moving_cli/)
 - in turn via [How Linux Works](https://nostarch.com/howlinuxworks2)
