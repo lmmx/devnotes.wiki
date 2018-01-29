@@ -1,0 +1,5 @@
+- Qt Designer (I only have Qt 4)
+- https://pythonspot.com/qml-and-pyqt-creating-a-gui-tutorial/comment-page-1/
+- https://opensource.com/resources/python/gui-frameworks
+- https://lawsie.github.io/guizero/
+- https://wiki.python.org/moin/GuiProgramming (a lot of these don't seem to have been updated in a while...??)
