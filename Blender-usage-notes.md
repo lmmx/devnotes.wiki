@@ -4,6 +4,8 @@ I came back to use Blender after a while and had forgotten some basic things
 
 N.B. both 'mouse' (i.e. trackpad) buttons on my laptop = middle mouse button on a mouse
 
+- see [this](https://en.wikibooks.org/wiki/Blender_3D:_HotKeys/3D_View/Object_Mode) big list of hotkeys
+
 ### Toolbars and Menus
 
 - Note that the `View`, `Select` and `Object` menus are below the view pane
@@ -11,11 +13,19 @@ N.B. both 'mouse' (i.e. trackpad) buttons on my laptop = middle mouse button on 
 
 ### View
 
-- To rotate the view, hold both mouse buttons and drag the view
-- To zoom the view, scroll (pad/wheel) 
-- To pan the view left/right, `Ctrl` + scroll (pad/wheel) 
-- To pan the view up/down, `Ctrl` + scroll (pad/wheel)
-- To pan the view nearer/farther, rotate the view then pan the view left/right [then rotate it back]
+> - [tips on views](https://blender.stackexchange.com/a/61596)
+
+- to rotate the view, hold both mouse buttons and drag the view
+- to zoom the view, scroll (pad/wheel) 
+- to pan the view left/right, `Ctrl` + scroll (pad/wheel) 
+- to pan the view up/down, `Ctrl` + scroll (pad/wheel)
+- to pan the view nearer/farther, rotate the view then pan the view left/right [then rotate it back]
+- `numpad5` toggles between perspective and ortho
+- `numpad7` enters top view (bird's eye view)
+- front ortho = `numpad1`
+- `Ctrl` + `numpad4/6,2/8` pans scene left/right, up/down
+- `numpad+` (`numpad-`) zooms in (out)
+- `Home`/`numpad.` centres the scene/selection
 
 ### Camera
 
