@@ -1,0 +1,43 @@
+- screenshots [here](https://twitter.com/permutans/status/978954487149858816)
+
+To export a list of all URLs open on Chrome for Android, firstly:
+
+- open the `Remote devices` on Chrome devtools
+- set up USB debugging on your phone (under developer options, root not required)
+  - note that you must enable developer options, it's hidden by default to protect users
+  - on my phone this required tapping multiple times on the build number under 'About Device' in Settings
+- once this is done, plug your USB in and allow MTP connection (probably not necessary)
+- when the Chrome devtools remote device panel is open, the phone will also request to allow USB debugging
+  - you can opt to always trust the computer
+
+Now the device is connected,
+
+- open a 2nd devtools view on the devtools view from which you selected `Remote devices` to be able to retrieve the list of tabs using JavaScript
+  - note that you must have devtools in pop-out mode (use the vertical ellipsis symbol in the top right of the panel) to be able to get this up, otherwise `Ctrl`+`J` will just close the first devtools panel.
+- to script against the list, use the following (`/deep/` is the CSS selector to enter `#shadow-root` DOM elements)
+
+```js
+tabs = Array.from(document.querySelectorAll('div /deep/ div /deep/ div /deep/ div /deep/ div /deep/ .device-page-list .vbox'), s => ({name: s.querySelector('.device-page-title').textContent, url: s.querySelector('.device-page-url .devtools-link').textContent}))
+str = '';
+  for (i=0;i<tabs.length;i++){
+  str += '['+tabs[i]['name']+']('+tabs[i]['url']+')\n'
+}
+copy(str)
+```
+
+You will then have a list on your clipboard looking like this:
+
+```
+[Degraded Planet: UN report warns of irreversible, anthropogenic species die-off, with grave consequences for humanity - The Financial Express](http://www.financialexpress.com/opinion/degraded-planet-un-report-warns-of-…th-grave-consequences-for-humanity/1113158/lite/?__twitter_impression=true)
+[Pierre-Yves Oudeyer on Twitter: "The French #AI report by @MissionVillani in english (pdf) https://t.co/Ll3I7hkkyo @Miles_Brundage"](https://mobile.twitter.com/pyoudeyer/status/979078819498905601)
+[The Machine Learning Reproducibility Crisis – Pete Warden's blog](https://petewarden.com/2018/03/19/the-machine-learning-reproducibility-crisis/amp/?__twitter_impression=true)
+[Jennifer Doudna to advise CRISPR start-up Synthego - SynBioBeta](https://synbiobeta.com/jennifer-doudna-to-advise-crispr-start-up-synthego/)
+[Software Developer Jobs in London - March 2018 | Indeed Mobile](https://www.indeed.co.uk/m/jobs?q=Software+Developer&l=London&start=20&pp=A…QEBBwPsraC8zVVR403UeR-ahOEAHEy-dEwNwWreP23MR5WGs9xTfLNAP8j-jb_vWgY2R7KEmjc)
+[How can I export the list of open Chrome tabs? - Android Enthusiasts Stack Exchange](https://android.stackexchange.com/questions/56635/how-can-i-export-the-list-of-open-chrome-tabs)
+[Get Started with Remote Debugging Android Devices  |  Tools for Web Developers  |  Google Developers](https://developers.google.com/web/tools/chrome-devtools/remote-debugging/)
+[How To Enable USB Debugging On Your Android Phone](https://www.groovypost.com/howto/mobile/how-to-enable-usb-debugging-android-phone/)
+[Configure On-Device Developer Options | Android Studio](https://developer.android.com/studio/debug/dev-options.html
+...
+```
+
+:smiley: 
