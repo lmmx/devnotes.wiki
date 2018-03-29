@@ -1,4 +1,5 @@
 - screenshots [here](https://twitter.com/permutans/status/978954487149858816)
+- also provided as an answer on StackExchange [here](https://android.stackexchange.com/questions/56635/how-can-i-export-the-list-of-open-chrome-tabs)
 
 To export a list of all URLs open on Chrome for Android, firstly:
 
