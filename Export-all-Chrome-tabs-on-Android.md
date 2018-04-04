@@ -44,3 +44,20 @@ You will then have a list on your clipboard looking like this:
 ```
 
 :smiley: 
+
+### Update
+
+For some reason I'm getting an error _some of the time_, saying it failed to get the `href` attribute of a `null` item (when I inspect it it's an invisible node, who knows). To step around this, use this version instead:
+
+```js
+tabs = document.querySelectorAll('div /deep/ div /deep/ div /deep/ div /deep/ div /deep/ .device-page-list .vbox')
+str = '';
+for (i=0;i<tabs.length;i++){
+  if (tabs[i].querySelector('.device-page-url .devtools-link') != null){
+    str += '- ['+tabs[i].querySelector('.device-page-title').textContent + '](' + tabs[i].querySelector('.device-page-url .devtools-link').href +')\n'
+  } else {
+    console.log(tabs[i])
+  }
+}
+copy(str)
+```
