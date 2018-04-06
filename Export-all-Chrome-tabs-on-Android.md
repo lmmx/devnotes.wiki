@@ -1,6 +1,7 @@
 - screenshots [here](https://twitter.com/permutans/status/978954487149858816)
 - also provided as an answer on StackExchange [here](https://android.stackexchange.com/questions/56635/how-can-i-export-the-list-of-open-chrome-tabs)
 - N.B.: there's a browser extension to do this on desktop ([via](https://superuser.com/questions/96739/is-there-a-method-to-export-the-urls-of-the-open-tabs-of-a-firefox-window)), the Firefox version is [here](https://addons.mozilla.org/en-US/firefox/addon/copy-as-markdown/)
+  - (works on a per-window basis only)
 
 To export a list of all URLs open on Chrome for Android, firstly:
 
