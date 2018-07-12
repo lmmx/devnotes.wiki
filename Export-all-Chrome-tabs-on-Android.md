@@ -22,7 +22,7 @@ Now the device is connected,
   - N.B. `/deep/` is the CSS selector to enter `#shadow-root` DOM elements
 
 ```js
-tabs = Array.from(document.querySelectorAll('div /deep/ div /deep/ div /deep/ div /deep/ div /deep/ .device-page-list .vbox'), s => ({name: s.querySelector('.device-page-title').textContent, url: s.querySelector('.device-page-url .devtools-link').href}))
+tabs = Array.from(document.querySelectorAll('div /deep/ div /deep/ div /deep/ div /deep/ div /deep/ .device-page-list .vbox'), s => ({name: s.querySelector('.device-page-title').textContent, url: s.querySelector('.device-page-url .devtools-link').attributes.href.value}))
 str = '';
   for (i=0;i<tabs.length;i++){
   str += '- ['+tabs[i]['name']+']('+tabs[i]['url']+')\n'
@@ -56,7 +56,7 @@ tabs = document.querySelectorAll('div /deep/ div /deep/ div /deep/ div /deep/ di
 str = '';
 for (i=0;i<tabs.length;i++){
   if (tabs[i].querySelector('.device-page-url .devtools-link') != null){
-    str += '- ['+tabs[i].querySelector('.device-page-title').textContent + '](' + tabs[i].querySelector('.device-page-url .devtools-link').href +')\n'
+    str += '- ['+tabs[i].querySelector('.device-page-title').textContent + '](' + tabs[i].querySelector('.device-page-url .devtools-link').attributes.href.value +')\n'
   } else {
     console.log(tabs[i])
   }
