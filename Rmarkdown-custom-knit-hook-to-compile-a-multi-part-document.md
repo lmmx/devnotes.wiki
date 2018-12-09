@@ -28,7 +28,7 @@ output:
 * The `knit:` field ([a currently undocumented hook](https://github.com/rstudio/rmarkdown/issues/277)) replaces `rmarkdown::render` with a custom function specifying parameters for the rendering.
 
   Yes, unfortunately it has to be a huge one-liner unless you have your own R package [with the function exported to the namespace] to source it from (as `package::function`). Here's the above more clearly laid out:
-  ```r
+```r
 (
 function(inputFile, encoding) {
   for (section in list.files(pattern="analysis-part-.*?.Rmd")) {
