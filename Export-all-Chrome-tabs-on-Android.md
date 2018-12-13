@@ -15,7 +15,7 @@ To export a list of all URLs open on Chrome for Android, firstly:
 
 Now the device is connected,
 
-- open a 2nd devtools view on the devtools view from which you selected `Remote devices` to be able to retrieve the list of tabs using JavaScript
+- open a 2nd devtools view (`Ctrl`+`Shift`+`J` on Windows, `Ctrl`+`Option`+`J` on Mac) on the devtools view from which you selected `Remote devices` to be able to retrieve the list of tabs using JavaScript
   - note that you must have devtools in pop-out mode (use the vertical ellipsis symbol in the top right of the panel) to be able to get this up, otherwise `Ctrl`+`J` will just close the first devtools panel.
 - expand the list to all tabs by clicking 'Show more'
 - to script against the list, use the following few lines of code [entered in the console of the 2nd devtools window]
