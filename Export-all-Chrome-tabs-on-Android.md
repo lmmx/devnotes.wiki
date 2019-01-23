@@ -1,5 +1,9 @@
 - screenshots [here](https://twitter.com/permutans/status/978954487149858816)
 - also provided as an answer on StackExchange [here](https://android.stackexchange.com/questions/56635/how-can-i-export-the-list-of-open-chrome-tabs)
+  - _[2019-01-23]_  - **Update**: Thanks to Immortalin (KloudTrader) for dropping me a message telling me that this has been built upon along with a 2nd StackOverflow forum thread:
+    - "This can only be done manually and imported through chrome's import bookmarks in HTML API due to rate limiting."<br />
+      — [@immortalin](https://github.com/lmmx/devnotes/issues/2)
+      - "Some URLS may have the chrome-distiller prefix. These have to be resolved manually as they are web pages that were in Reader's mode when imported as tabs. Please feel free to clean up the code, add this to the wiki or spin into a browser extension etc." [_source_](https://github.com/lmmx/devnotes/issues/2)
 - N.B.: there's a browser extension to do this on desktop ([via](https://superuser.com/questions/96739/is-there-a-method-to-export-the-urls-of-the-open-tabs-of-a-firefox-window)), the Firefox version is [here](https://addons.mozilla.org/en-US/firefox/addon/copy-as-markdown/)
   - (works on a per-window basis only)
 
