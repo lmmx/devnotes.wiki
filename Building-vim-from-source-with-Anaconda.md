@@ -88,3 +88,12 @@ See:
   ```
   --with-python3-config-dir=/usr/lib/python3.5/config
   ```
+
+The first guide also mentions being able to use these values on the config flags:
+
+```
+--with-python-config-dir=$(shell python-config --configdir)
+--with-python3-config-dir=$(shell python3-config --configdir)  
+```
+
+(ignore the part about 'Debian-based systems', I think they just mean Linux compared to Windows)
