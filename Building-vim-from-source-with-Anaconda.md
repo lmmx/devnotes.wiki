@@ -84,7 +84,7 @@ See:
   ```
   ./configure --with-features=huge --enable-pythoninterp=dynamic --enable-python3interp=dynamic
   ```
-- ...and compare to: [Building Vim from source](https://github.com/ycm-core/YouCompleteMe/wiki/Building-Vim-from-source) (mentioned earlier), which notably also specifies this flag:
+- ...and compare to: [Building Vim from source](https://github.com/ycm-core/YouCompleteMe/wiki/Building-Vim-from-source) (the guide I mentioned in the previous section), which notably also specifies this flag:
   ```
   --with-python3-config-dir=/usr/lib/python3.5/config
   ```
