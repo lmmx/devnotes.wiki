@@ -114,9 +114,9 @@ python3-dev ruby-dev lua5.1 liblua5.1-dev libperl-dev git
 
 Get all the information about `vim` so you know where to put it when you reinstall:
 
-`which vim` --> `/usr/bin/vim`
-`ls -l $(which vim)` --> `/usr/bin/vim -> /etc/alternatives/vim`
-`ls -l /etc/alternatives/vim` --> `/etc/alternatives/vim -> /usr/bin/vim.nox`
+- `which vim` --> `/usr/bin/vim`
+- `ls -l $(which vim)` --> `/usr/bin/vim -> /etc/alternatives/vim`
+- `ls -l /etc/alternatives/vim` --> `/etc/alternatives/vim -> /usr/bin/vim.nox`
 
 Now remove vim:
 
