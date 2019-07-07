@@ -76,4 +76,15 @@ I'm not going to reinstall it to check\*, but now I think about it, there may ha
 
 ### Attempted to build vim with Anaconda
 
-Lastly, I am now trying to build from Anaconda, which is the source of `python` on my path.
+Lastly, I am now trying to build from Anaconda, which is the source of `python` on my system PATH.
+
+See:
+
+- [Vim installation and Anaconda](https://stackoverflow.com/questions/29219553/vim-installation-and-anaconda/41917764#41917764)
+  ```
+  ./configure --with-features=huge --enable-pythoninterp=dynamic --enable-python3interp=dynamic
+  ```
+- ...and compare to: [Building Vim from source](https://github.com/ycm-core/YouCompleteMe/wiki/Building-Vim-from-source) (mentioned earlier), which notably also specifies this flag:
+  ```
+  --with-python3-config-dir=/usr/lib/python3.5/config
+  ```
