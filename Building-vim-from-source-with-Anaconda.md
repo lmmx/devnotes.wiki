@@ -118,8 +118,17 @@ Get all the information about `vim` so you know where to put it when you reinsta
 - `ls -l $(which vim)` --> `/usr/bin/vim -> /etc/alternatives/vim`
 - `ls -l /etc/alternatives/vim` --> `/etc/alternatives/vim -> /usr/bin/vim.nox`
 
-Now remove vim:
+Now remove vim - I think it's better to use `purge` than `remove`:
 
 ```
-sudo apt remove vim vim-runtime gvim vim-tiny vim-common vim-gui-common vim-nox
+sudo apt purge vim vim-runtime gvim vim-tiny vim-common vim-gui-common vim-nox
+```
+
+but remember that you can add `--dry-run` at the end of the line to preview what happens.
+
+Also note that in order to prevent `apt update` from overwriting the compiled version,
+you have to 'put a hold' on vim (as described [here](https://superuser.com/questions/837649/prevent-apt-get-from-updating-a-package)):
+
+```
+sudo apt-mark hold vim
 ```
