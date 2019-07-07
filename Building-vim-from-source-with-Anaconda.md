@@ -74,7 +74,7 @@ I'm not going to reinstall it to check\*, but now I think about it, there may ha
 
 - \* simply because `apt-get purge` didn't remove these `/usr/lib/python3.*` directories when it 'uninstalled' the packages, so I was uncomfortable about reinstalling something that didn't uninstall cleanly.
 
-### Attempted to build vim with Anaconda
+### Building vim with Anaconda: rationale
 
 Lastly, I am now trying to build from Anaconda, which is the source of `python` on my system PATH.
 
@@ -97,3 +97,29 @@ The first guide also mentions being able to use these values on the config flags
 ```
 
 (ignore the part about 'Debian-based systems', I think they just mean 'Debian-like' Linux installations [like Ubuntu-based distros], as compared to Windows)
+
+### Building vim with Anaconda: guide
+
+Firstly, (going off the [YCM guidance](https://github.com/ycm-core/YouCompleteMe/wiki/Building-Vim-from-source)), 
+install all the prerequisite libraries:
+
+```
+sudo apt install libncurses5-dev libgnome2-dev libgnomeui-dev \
+libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
+libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
+python3-dev ruby-dev lua5.1 liblua5.1-dev libperl-dev git
+```
+
+- N.B. "On Ubuntu 16.04, `liblua5.1-dev` is the lua dev package name not `lua5.1-dev`."
+
+Get all the information about `vim` so you know where to put it when you reinstall:
+
+`which vim` --> `/usr/bin/vim`
+`ls -l $(which vim)` --> `/usr/bin/vim -> /etc/alternatives/vim`
+`ls -l /etc/alternatives/vim` --> `/etc/alternatives/vim -> /usr/bin/vim.nox`
+
+Now remove vim:
+
+```
+sudo apt remove vim vim-runtime gvim vim-tiny vim-common vim-gui-common vim-nox
+```
