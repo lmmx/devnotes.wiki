@@ -96,4 +96,4 @@ The first guide also mentions being able to use these values on the config flags
 --with-python3-config-dir=$(shell python3-config --configdir)  
 ```
 
-(ignore the part about 'Debian-based systems', I think they just mean Linux compared to Windows)
+(ignore the part about 'Debian-based systems', I think they just mean 'Debian-like' Linux installations [like Ubuntu-based distros], as compared to Windows)
