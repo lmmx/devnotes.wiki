@@ -16,4 +16,64 @@ and found that a requirement for it to work inside vim (which is a nice feature 
   SyntaxError: invalid syntax
   ```
 
-### TO BE CONTINUED
+### Attempted to install Python 3-built vim via APT package repository
+
+I was nervous about messing up my `vim` installation, so first of all I backed up my `~/.vim/` directory to my dotfiles repo in case an installation somehow managed to wipe them (for the record it didn't, but better to be safe than sorry).
+
+My first approach was to upgrade the standard vim, but at the time of writing this did not include Python 3 support.
+
+```
+sudo apt-get install --only-upgrade vim
+vim --version
+```
+
+Next, I [read that](https://askubuntu.com/questions/281886/what-are-the-differences-between-the-different-vim-packages-available-in-ubuntu) there was a version called `vim-nox`, which is described in the version info as _"Huge version without GUI."_, i.e. it's built with most of the possible features, most importantly of which are:
+
+```
++python/dyn
++python3/dyn
+```
+
+i.e. it's built with both Python 2 and Python 3 supported (but apparently you can't run both in the same vim session, if you for some reason wanted to).
+
+Importantly however (at the time of writing) this package does not seem to have been built with a version of Python later than 3.5, so it can't support Black. Oddly, the build info given doesn't give any idea of what version of Python it was built with:
+
+```
+Compilation: gcc -c -I. -Iproto -DHAVE_CONFIG_H     -Wall -Wextra -g -O2 -fPIE -Wformat -Werror=format-security -fstack-protector-all -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1       
+Linking: gcc   -L. -Wl,-Bsymbolic-functions -Wl,-z,relro -L/build/buildd/ruby1.9.1-1.9.3.484/debian/lib -rdynamic -Wl,-export-dynamic -Wl,-E  -Wl,-Bsymbolic-functions -fPIE -pie -Wl,-z,relro -Wl,-z,now -Wl,-z,nodlopen -Wl,-z,nodump -Wl,-z,noexecstack -Wl,-z,noexecheap -Wl,--as-needed -o vim        -lm -ltinfo -lnsl  -lselinux   -lacl -lattr -lgpm -ldl   -Wl,-E  -fstack-protector -L/usr/local/lib  -L/usr/lib/perl/5.18/CORE -lperl -ldl -lm -lpthread -lcrypt
+```
+
+Unlike the info given in [this issue on the Black bug tracker](https://github.com/python/black/issues/387),
+which [on the last line] shows it was built from `/usr/lib/python3.5/`:
+
+```
+Compilation: gcc -c -I. -Iproto -DHAVE_CONFIG_H -Wdate-time -g -O2 -fPIE -fstack-protector-strong -Wformat -Werror=format-security -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1
+Linking: gcc -Wl,-Bsymbolic-functions -fPIE -pie -Wl,-z,relro -Wl,-z,now -Wl,--as-needed -o vim -lm -ltinfo -lnsl -lselinux -lacl -lattr -lgpm -ldl -L/usr/lib/python3.5/config-3.5m-x86_64-linux-gnu -lpython3.5m -lpthread -ldl -lutil -lm
+```
+
+### Attempted to upgrade system Python to build vim via the Deadsnakes PPA
+
+Since it didn't seem possible to do this 'the easy way' (i.e. the safest way) through the standard APT package 
+listings, I tried to get versions of Python from the Deadsnakes PPA (as recommended on various Q&A pages,
+e.g. [here](https://stackoverflow.com/questions/51279791/how-to-upgrade-python-version-to-3-7/51280444#51280444)):
+
+```
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt-get update
+sudo apt-get install python3.6
+sudo apt-get install python3.7
+```
+
+However there was no `config` directory underneath `/usr/lib/python3.6` / `/usr/lib/python3.7`.
+
+For comparison, my system Python 2.7 installation has a config directory at `/usr/lib/python2.7/config-x86_64-linux-gnu/`
+
+I was following the guide [here](https://github.com/ycm-core/YouCompleteMe/wiki/Building-Vim-from-source) on building vim from source, and it does mention to _"pay attention here check directory correct"_ when passing a value to the `configure` script with the `--with-python-config-dir` flag, so I looked at all files in the `/usr/lib` directory but neither the 3.6/3.7 versions had a `config` directory as far as I could tell.
+
+I'm not going to reinstall it to check\*, but now I think about it, there may have been `python3.6-config` and `python3.7-config` programs installed into `/usr/lib` which I could have used to provide the location of the `config` directories, but I didn't see them (though having said that, I didn't attempt to install them from the Deadsnakes PPA either).
+
+- \* simply because `apt-get purge` didn't remove these `/usr/lib/python3.*` directories when it 'uninstalled' the packages, so I was uncomfortable about reinstalling something that didn't uninstall cleanly.
+
+### Attempted to build vim with Anaconda
+
+Lastly, I am now trying to build from Anaconda, which is the source of `python` on my path.
