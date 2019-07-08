@@ -1,5 +1,13 @@
 ## Background
 
+**Summary** - this page is an account of how I went about building vim from source with Anaconda rather than
+conventional 'system' Python (...very carefully!) There's no doubt too much information here, but given
+how important the text editor is to me, I wanted to be totally certain of everything I was doing,
+and not mess up the installation. Also if I come to do this again in the future, or for anyone else who
+wants to give it a go, the more detail given the more certain I/they will be about doing so.
+
+---
+
 I successfully installed [Black](https://github.com/python/black/), the Python code autoformatter, 
 and found that a requirement for it to work inside vim (which is a nice feature of 
 [vim-go](https://github.com/fatih/vim-go)) is that your installation of vim 
@@ -134,7 +142,7 @@ sudo apt-mark hold vim
 ```
 
 Then follow the [official instructions to install vim from its GitHub repo](https://www.vim.org/git.php),
-for my needs this amounts to:
+which for me would (without modifying for the configuration) be:
 
 ```
 cd ~/opt/
@@ -174,3 +182,77 @@ could lead to the installer picking up and using some of the old config files ra
   - `clean` won't delete the files that record the configuration
   - `distclean` will delete the files created by configuring the program (the name is due to it leaving
     "only the files that were in the **dist**ribution.
+
+In short, it looks like if you run `configure`, you should use `make clean` **not** `make distclean`
+
+- This is supported by [this Q&A](https://superuser.com/questions/637844/difference-between-make-clean-and-make-distclean)
+
+**Moving on...**
+
+One more note on the flags to `configure`, [via](https://github.com/flathub/org.vim.Vim/pull/20#issuecomment-439439234):
+
+> Fedora uses `--enable-python3interp=dynamic` rather than `--enable-python3interp`. This misleadingly-named 
+  option causes Vim to `dlopen()` Python at runtime, rather than (dynamically) linking to it
+
+`dlopen` is a [Unix tool](https://linux.die.net/man/3/dlopen) that handles dynamic loading.
+
+- Successful use of these flags [here](https://github.com/vim/vim/issues/3585) but specifying the config dir
+- Recalling [this earlier example](https://askubuntu.com/questions/585237/whats-the-easiest-way-to-get-vim-with-python-3-support),
+  
+  ```
+  --enable-pythoninterp=dynamic --with-python-config-dir=$(shell python-config --configdir)
+  --enable-python3interp=dynamic --with-python3-config-dir=$(shell python3-config --configdir)
+  ```
+
+Note that `shell` is not a terminal command, but rather 
+[a Makefile build command](https://stackoverflow.com/questions/10024279/how-to-use-shell-commands-in-makefile)! 
+It is interpreted to mean "do this before executing anything", so basically you can just figure out the results 
+of these commands first and pass them in instead.
+
+For me this becomes:
+
+```
+--enable-pythoninterp=dynamic --with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu
+--enable-python3interp=dynamic --with-python3-config-dir=/home/louis/anaconda3/lib/python3.7/config-3.7m-x86_64-linux-gnu
+```
+
+So to go back to the configuration, changing the `distclean` to `clean` (which I think is correct),
+and adding in the lines from [the guide to building Vim from source](https://github.com/ycm-core/YouCompleteMe/wiki/Building-Vim-from-source) mentioned earlier, with a couple of notes:
+- There's no need to `pull` straight after `clone`
+- Use `sudo` on the `make install` line if installing into system directories [rather than userland ones],
+  as you surely will be for `vim`.
+  - *"By default, `make install' will install all the files in `/usr/local/bin', `/usr/local/lib' etc.
+     You can specify an installation prefix other than `/usr/local' using `--prefix',
+     for instance `--prefix=$HOME'.* (from the `configure` help page)
+
+
+Run `./configure --help` to look through all the options:
+- [`--enable-fail-if-missing ` is explained here](https://stackoverflow.com/questions/7425668/when-building-vim-how-can-i-found-out-which-missing-dependencies-caused-which-f#25205057) (I took it out)
+
+Here's how mine eventually ended up:
+
+```
+cd ~/opt/
+git clone https://github.com/vim/vim.git
+cd vim
+./configure --with-features=huge \
+            --enable-multibyte \
+	    --enable-rubyinterp=yes \
+	    --enable-pythoninterp=dynamic \
+            --with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu
+	    --enable-python3interp=dynamic \
+            --with-python3-config-dir=/home/louis/anaconda3/lib/python3.7/config-3.7m-x86_64-linux-gnu \
+	    --enable-perlinterp=yes \
+	    --enable-luainterp=yes \
+            --enable-cscope \
+	    --prefix=/usr/local
+cd src
+make clean
+make VIMRUNTIMEDIR=/usr/local/share/vim/vim81
+sudo make install
+```
+
+- Note that `--prefix=/usr/local` is redundant, as mentioned above this is the default.
+- I chose to use the `VIMRUNTIMEDIR` as it's mentioned in 
+[this Q&A](https://superuser.com/questions/623040/uninstalling-vim-compiled-from-source)
+about uninstalling vim compiled from source.
