@@ -132,3 +132,26 @@ you have to 'put a hold' on vim (as described [here](https://superuser.com/quest
 ```
 sudo apt-mark hold vim
 ```
+
+Then follow the [official instructions to install vim from its GitHub repo](https://www.vim.org/git.php),
+for my needs this amounts to:
+
+```
+cd ~/opt/
+git clone https://github.com/vim/vim.git
+cd vim
+git pull
+cd src
+make distclean
+make
+sudo make install
+```
+
+- The `distclean` line is annotated on the official vim instructions as "if you build Vim before",
+which I assume means that multiple installations will leave old versions of the files lying around (which
+could lead to the installer picking up and using some of the old config files rather than generating new ones?)
+  - According to [the GNU `automake` docs](http://www.gnu.org/software/automake/manual/automake.html#Clean)
+    (in turn via [this Q&A](https://superuser.com/questions/637844/difference-between-make-clean-and-make-distclean#637866)
+     on the difference between `clean` and `distclean`):
+  >  if `make` built it, then `clean` should delete it.
+  >  if `configure` built it, then `distclean` should delete it. 
