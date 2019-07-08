@@ -159,7 +159,7 @@ could lead to the installer picking up and using some of the old config files ra
 
 - The `configure` script typically [creates the `Makefile` and `configure.h`](https://stackoverflow.com/questions/2529566/what-does-a-typical-configure-do-in-linux)
   - `config.h` is generated from `config.h.in` by `configure`, `config.h.in` is generated from `configure.ac` 
-    by `autoheader` (there's a [terrible] diagram over 
+    by `autoheader` (there's a diagram of it over 
     [in the GNU manual](https://www.gnu.org/software/autoconf/manual/autoconf-2.61/html_node/Making-configure-Scripts.html))
 
 ![](https://raw.githubusercontent.com/lmmx/shots/master/2019/Jul/Screenshot%20from%202019-07-08%2013%3A17%3A46.png)
@@ -167,3 +167,10 @@ could lead to the installer picking up and using some of the old config files ra
 - `make distclean` apparently runs something along the lines of `rm -f *.in`
   - [This page](https://mail.gnome.org/archives/gthumb-list/2012-May/msg00029.html) mentions it 
     running `rm -f Makefile.in.in`
+- [This page](https://www.gnu.org/savannah-checkouts/gnu/automake/manual/html_node/Clean.html#Clean)
+  is supposed to explain "what gets cleaned" by the various options, but even 
+  [the link to standard targets](https://www.gnu.org/prep/standards/html_node/Standard-Targets.html#Standard-Targets)
+  doesn't actually specify. It does say that:
+  - `clean` won't delete the files that record the configuration
+  - `distclean` will delete the files created by configuring the program (the name is due to it leaving
+    "only the files that were in the **dist**ribution.
