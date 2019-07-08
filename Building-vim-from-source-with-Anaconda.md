@@ -153,5 +153,6 @@ could lead to the installer picking up and using some of the old config files ra
   - According to [the GNU `automake` docs](http://www.gnu.org/software/automake/manual/automake.html#Clean)
     (in turn via [this Q&A](https://superuser.com/questions/637844/difference-between-make-clean-and-make-distclean#637866)
      on the difference between `clean` and `distclean`):
-  >  if `make` built it, then `clean` should delete it.
-  >  if `configure` built it, then `distclean` should delete it. 
+  
+    >  - if `make` built it, then `clean` should delete it.  
+    >  - if `configure` built it, then `distclean` should delete it.  
