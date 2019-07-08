@@ -348,6 +348,9 @@ sudo apt-mark hold vim
 
   so it seems that Python is now not loaded (rather than the situation before where the version was too early).
 
+  - The same error message has been posted to StackOverflow and received no answer so far:
+    https://stackoverflow.com/questions/53726779/vim-could-not-load-libpython3-7m-a-with-python3-from-anaconda
+
 - There also seem to be some problems in moving around in the text editor, so I'll have to reinstall the APT version.
 
 TBC... (probably going to try just compiling it with Python 3 now, as the YCM guide said might be necessary)
