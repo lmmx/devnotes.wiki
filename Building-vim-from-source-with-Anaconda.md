@@ -320,4 +320,6 @@ sudo update-alternatives --set vi /usr/local/bin/vim
 
 ### 4. Prevent APT removing the new `vim` installation by using `hold`
 
-TBC
+```
+sudo apt-mark hold vim
+```
