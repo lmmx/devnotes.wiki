@@ -323,3 +323,25 @@ sudo update-alternatives --set vi /usr/local/bin/vim
 ```
 sudo apt-mark hold vim
 ```
+
+---
+
+### Result so far: error message and no Python support in vim
+
+- `vim` installed correctly, as reported by `vim --version`, but when `vim` runs it gives error message:
+
+  > This script requires vim7.0+ with Python 3.6 support.
+
+  Searching for this brought up [this Reddit thread](https://www.reddit.com/r/vim/comments/bg1vcf/vim_with_python_python3_and_black/),
+  suggesting you put `:py3 import os` at the top of your `.vimrc` (or to just use neovim)
+
+- When I added a line at the top of my `.vimrc` to invoke Python "`:python3 pass`", another error message
+  appeared:
+
+  > line    1:
+  > E370: Could not load library libpython3.7m.a
+  > E263: Sorry, this command is disabled, the Python library could not be loaded.
+
+- There also seem to be some problems in moving around in the text editor, so I'll have to reinstall the APT version.
+
+TBC... (probably going to try just compiling it with Python 3 now, as the YCM guide said might be necessary)
