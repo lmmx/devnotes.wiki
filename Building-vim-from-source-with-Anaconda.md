@@ -241,7 +241,7 @@ cd vim
             --enable-multibyte \
 	    --enable-rubyinterp=yes \
 	    --enable-pythoninterp=dynamic \
-            --with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu
+            --with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu \
 	    --enable-python3interp=dynamic \
             --with-python3-config-dir=/home/louis/anaconda3/lib/python3.7/config-3.7m-x86_64-linux-gnu \
 	    --enable-perlinterp=yes \
@@ -295,7 +295,7 @@ cd vim
             --enable-multibyte \
 	    --enable-rubyinterp=yes \
 	    --enable-pythoninterp=dynamic \
-            --with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu
+            --with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu \
 	    --enable-python3interp=dynamic \
             --with-python3-config-dir=/home/louis/anaconda3/lib/python3.7/config-3.7m-x86_64-linux-gnu \
 	    --enable-perlinterp=yes \
