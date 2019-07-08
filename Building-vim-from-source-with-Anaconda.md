@@ -161,3 +161,9 @@ could lead to the installer picking up and using some of the old config files ra
   - `config.h` is generated from `config.h.in` by `configure`, `config.h.in` is generated from `configure.ac` 
     by `autoheader` (there's a [terrible] diagram over 
     [in the GNU manual](https://www.gnu.org/software/autoconf/manual/autoconf-2.61/html_node/Making-configure-Scripts.html))
+
+![](https://raw.githubusercontent.com/lmmx/shots/master/2019/Jul/Screenshot%20from%202019-07-08%2013%3A17%3A46.png)
+
+- `make distclean` apparently runs something along the lines of `rm -f *.in`
+  - [This page](https://mail.gnome.org/archives/gthumb-list/2012-May/msg00029.html) mentions it 
+    running `rm -f Makefile.in.in`
