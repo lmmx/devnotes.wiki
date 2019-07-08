@@ -9,7 +9,8 @@
   from the talks, videos forthcoming
 
 - Sofie Van Landeghem (ML & NLP freelancer at OxyKodit, [@OxyKodit](https://twitter.com/oxykodit) gave 
-  a talk on the work she's been doing on the NEL (Named Entity Linking) functionality being 
+  [a talk on the work she's been doing](https://drive.google.com/file/d/1EuGxcQLcXvjjkZ-KRUlwpr_doBVyEBEG/view)
+  on the NEL (Named Entity Linking) functionality being 
   [built into](https://github.com/explosion/spaCy/issues/3339) spaCy
   - This last link includes [preliminary notes](https://drive.google.com/file/d/1UYnPgx3XjhUx48uNNQ3kZZoDzxoinSBF/edit)
     of the talk later presented at _spaCyIRL_,
