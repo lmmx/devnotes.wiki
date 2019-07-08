@@ -6,6 +6,8 @@ how important the text editor is to me, I wanted to be totally certain of everyt
 and not mess up the installation. Also if I come to do this again in the future, or for anyone else who
 wants to give it a go, the more detail given the more certain I/they will be about doing so.
 
+**The step by step instructions are summarised at the bottom, in the section titled 'Reinstallation'**
+
 ---
 
 I successfully installed [Black](https://github.com/python/black/), the Python code autoformatter, 
@@ -254,5 +256,63 @@ sudo make install
 
 - Note that `--prefix=/usr/local` is redundant, as mentioned above this is the default.
 - I chose to use the `VIMRUNTIMEDIR` as it's mentioned in 
-[this Q&A](https://superuser.com/questions/623040/uninstalling-vim-compiled-from-source)
-about uninstalling vim compiled from source.
+  [this Q&A](https://superuser.com/questions/623040/uninstalling-vim-compiled-from-source)
+  about uninstalling vim compiled from source, and in the YCM guide it's apparently important
+  "if you're not using vim 8.0" (the last line of the README gives the version, 8.1 in my case).
+
+It's also mentioned in the YCM guide that "If you want to be able to easily uninstall vim use `checkinstall`"
+(but I prefer to stick to the standard tools, feel free to investigate that)
+
+---
+
+## Reinstallation
+
+Now that all the details have been figured out, the first thing to do is uninstall vim.
+
+### 1. Uninstall vim
+
+```
+sudo apt purge vim vim-runtime gvim vim-tiny vim-common vim-gui-common vim-nox
+```
+
+### 2. Reinstall vim
+
+Get the prerequisites (via [YCM guide](https://github.com/ycm-core/YouCompleteMe/wiki/Building-Vim-from-source)):
+
+```
+sudo apt install libncurses5-dev libgnome2-dev libgnomeui-dev \
+libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
+libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
+python3-dev ruby-dev lua5.1 liblua5.1-dev libperl-dev git
+```
+
+Now that vim is removed from the system, time to follow the steps figured out earlier:
+
+```
+cd ~/opt/
+git clone https://github.com/vim/vim.git
+cd vim
+./configure --with-features=huge \
+            --enable-multibyte \
+	    --enable-rubyinterp=yes \
+	    --enable-pythoninterp=dynamic \
+            --with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu
+	    --enable-python3interp=dynamic \
+            --with-python3-config-dir=/home/louis/anaconda3/lib/python3.7/config-3.7m-x86_64-linux-gnu \
+	    --enable-perlinterp=yes \
+	    --enable-luainterp=yes \
+            --enable-cscope \
+	    --prefix=/usr/local
+cd src
+make clean
+make VIMRUNTIMEDIR=/usr/local/share/vim/vim81
+sudo make install
+```
+
+### 3. Set vim as your default editor with `update-alternatives`
+
+TBC
+
+### 4. Prevent APT removing the new `vim` installation by using `hold`
+
+TBC
