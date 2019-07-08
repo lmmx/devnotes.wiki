@@ -8,6 +8,9 @@ wants to give it a go, the more detail given the more certain I/they will be abo
 
 **The step by step instructions are summarised at the bottom, in the section titled 'Reinstallation'**
 
+N.B. - outcome so far is unsuccessful, proceed with care etc. etc. Details shared here in case it's of
+use to others trying to use Black with Vim.
+
 ---
 
 I successfully installed [Black](https://github.com/python/black/), the Python code autoformatter, 
@@ -332,15 +335,18 @@ sudo apt-mark hold vim
 
   > This script requires vim7.0+ with Python 3.6 support.
 
-  Searching for this brought up [this Reddit thread](https://www.reddit.com/r/vim/comments/bg1vcf/vim_with_python_python3_and_black/),
-  suggesting you put `:py3 import os` at the top of your `.vimrc` (or to just use neovim)
+  Searching for this brought up [this Reddit thread](https://www.reddit.com/r/vim/comments/bg1vcf/vim_with_python_python3_and_black/) (mentioning the error is from Vundle trying to use the Black plugin),
+  suggesting you put `:py3 import os` at the top of your `.vimrc` to see if the Python integration
+  was working (or to just give up and use neovim)
 
 - When I added a line at the top of my `.vimrc` to invoke Python "`:python3 pass`", another error message
   appeared:
 
-  > line    1:
-  > E370: Could not load library libpython3.7m.a
+  > line    1:  
+  > E370: Could not load library libpython3.7m.a  
   > E263: Sorry, this command is disabled, the Python library could not be loaded.
+
+  so it seems that Python is now not loaded (rather than the situation before where the version was too early).
 
 - There also seem to be some problems in moving around in the text editor, so I'll have to reinstall the APT version.
 
