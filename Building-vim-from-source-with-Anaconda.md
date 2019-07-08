@@ -156,3 +156,8 @@ could lead to the installer picking up and using some of the old config files ra
   
     >  - if `make` built it, then `clean` should delete it.  
     >  - if `configure` built it, then `distclean` should delete it.  
+
+- The `configure` script typically [creates the `Makefile` and `configure.h`](https://stackoverflow.com/questions/2529566/what-does-a-typical-configure-do-in-linux)
+  - `config.h` is generated from `config.h.in` by `configure`, `config.h.in` is generated from `configure.ac` 
+    by `autoheader` (there's a [terrible] diagram over 
+    [in the GNU manual](https://www.gnu.org/software/autoconf/manual/autoconf-2.61/html_node/Making-configure-Scripts.html))
