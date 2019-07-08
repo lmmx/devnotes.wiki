@@ -245,7 +245,6 @@ cd vim
 	    --enable-python3interp=dynamic \
             --with-python3-config-dir=/home/louis/anaconda3/lib/python3.7/config-3.7m-x86_64-linux-gnu \
 	    --enable-perlinterp=yes \
-	    --enable-luainterp=yes \
             --enable-cscope \
 	    --prefix=/usr/local
 cd src
@@ -300,7 +299,6 @@ cd vim
 	    --enable-python3interp=dynamic \
             --with-python3-config-dir=/home/louis/anaconda3/lib/python3.7/config-3.7m-x86_64-linux-gnu \
 	    --enable-perlinterp=yes \
-	    --enable-luainterp=yes \
             --enable-cscope \
 	    --prefix=/usr/local
 cd src
@@ -309,9 +307,16 @@ make VIMRUNTIMEDIR=/usr/local/share/vim/vim81
 sudo make install
 ```
 
+Now would be a good time to run `vim --version` and see if all went according to plan.
+
 ### 3. Set vim as your default editor with `update-alternatives`
 
-TBC
+```
+sudo update-alternatives --install /usr/bin/editor editor /usr/local/bin/vim 1
+sudo update-alternatives --set editor /usr/local/bin/vim
+sudo update-alternatives --install /usr/bin/vi vi /usr/local/bin/vim 1
+sudo update-alternatives --set vi /usr/local/bin/vim
+```
 
 ### 4. Prevent APT removing the new `vim` installation by using `hold`
 
