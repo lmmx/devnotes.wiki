@@ -14,3 +14,5 @@
   [built into](https://github.com/explosion/spaCy/issues/3339) spaCy
   - This last link includes [preliminary notes](https://drive.google.com/file/d/1UYnPgx3XjhUx48uNNQ3kZZoDzxoinSBF/edit)
     of the talk later presented at _spaCyIRL_,
+
+- https://pmbaumgartner.github.io/blog/applied-nlp-lessons/
