@@ -11,6 +11,9 @@ wants to give it a go, the more detail given the more certain I/they will be abo
 N.B. - outcome so far is unsuccessful, proceed with care etc. etc. Details shared here in case it's of
 use to others trying to use Black with Vim.
 
+- The final situation is the same as that described [here](https://www.reddit.com/r/vim/comments/bg1vcf/vim_with_python_python3_and_black/)
+  - Long story short, it's convinced me that it's time to update my operating system to the latest release, where vim apparently comes with Python 3 support out of the box.
+
 ---
 
 I successfully installed [Black](https://github.com/python/black/), the Python code autoformatter, 
@@ -347,6 +350,13 @@ make VIMRUNTIMEDIR=/usr/local/share/vim/vim81
 sudo make install
 ```
 
+...made no difference.
+
+Installing neovim resulted in a weird terminal glyph being inserted at the start of every line, and inside the neovim editor on all lines of the file edited.
+
+**The following is what I would have done if this was successful, for future reference** 
+(however I gave up on building vim with Python 3/Black support here and reinstalled `vim.nox` via `apt-get`)
+
 ### 3. Set vim as your default editor with `update-alternatives`
 
 ```
@@ -388,4 +398,6 @@ sudo apt-mark hold vim
 
 - There also seem to be some problems in moving around in the text editor, so I'll have to reinstall the APT version.
 
-TBC... (probably going to try just compiling it with Python 3 now, as the YCM guide said might be necessary)
+### Compilin
+
+... (probably going to try just compiling it with Python 3 now, as the YCM guide said might be necessary)
