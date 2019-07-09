@@ -312,9 +312,11 @@ sudo make install
 
 Now would be a good time to run `vim --version` and see if all went according to plan.
 
-If the version info looks OK, try running `vim` to edit a file, and install a plugin (if you already installed plugins into your `~/.vim/` settings directory then opening a file with the new installation of `vim` will show whether the Python libraries are loaded successfully).
+If the version info looks OK, try running `vim` to edit a file, and install a plugin (if 
+you already installed plugins into your `~/.vim/` settings directory then opening a file 
+with the new installation of `vim` will show whether the Python libraries load successfully).
 
-If not, then to uninstall, while still in the `src` directory, run: 
+If not, then to uninstall the new `vim` and try again, while still in the `src` directory, run: 
 
 ```
 make VIMRUNTIMEDIR=/usr/local/share/vim/vim81
