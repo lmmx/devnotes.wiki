@@ -326,7 +326,26 @@ sudo make uninstall
 ...and try installing again without the Python 2 libraries (as suggested might be necessary 
 [here](https://github.com/ycm-core/YouCompleteMe/wiki/Building-Vim-from-source#3-once-everything-is-installed-getting-the-source-is-easy))
 by removing the flags for `--enable-pythoninterp=dynamic` and `--with-python-config-dir` in 
-the `./configure` line above.
+the `./configure` line above:
+
+
+```
+cd ~/opt/
+git clone https://github.com/vim/vim.git
+cd vim
+./configure --with-features=huge \
+            --enable-multibyte \
+	    --enable-rubyinterp=yes \
+	    --enable-python3interp=dynamic \
+            --with-python3-config-dir=/home/louis/anaconda3/lib/python3.7/config-3.7m-x86_64-linux-gnu \
+	    --enable-perlinterp=yes \
+            --enable-cscope \
+	    --prefix=/usr/local
+cd src
+make clean
+make VIMRUNTIMEDIR=/usr/local/share/vim/vim81
+sudo make install
+```
 
 ### 3. Set vim as your default editor with `update-alternatives`
 
