@@ -16,3 +16,5 @@
     of the talk later presented at _spaCyIRL_,
 
 - https://pmbaumgartner.github.io/blog/applied-nlp-lessons/
+
+- https://speakerdeck.com/inesmontani/spacy-and-explosion-past-present-and-future
