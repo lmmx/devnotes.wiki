@@ -1,3 +1,7 @@
+- Update (August 5th 2019): I reinstalled Linux to a newer distro version which comes with Python 3.6,
+  then installed `python3-pip` from `apt` which allowed me to add `black` to the system installation
+  of Python, which vim (`vim-nox`) could successfully use! So no need to build vim from source now.
+
 ## Background
 
 **Summary** - this page is an account of how I went about building vim from source with Anaconda rather than
