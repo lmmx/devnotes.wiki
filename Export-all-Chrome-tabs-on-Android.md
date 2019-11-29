@@ -4,6 +4,7 @@
     - "This can only be done manually and imported through chrome's import bookmarks in HTML API due to rate limiting."<br />
       — [@immortalin](https://github.com/lmmx/devnotes/issues/2)
       - "Some URLS may have the chrome-distiller prefix. These have to be resolved manually as they are web pages that were in Reader's mode when imported as tabs. Please feel free to clean up the code, add this to the wiki or spin into a browser extension etc." [_source_](https://github.com/lmmx/devnotes/issues/2)
+  - _[2019-11-29]_ - **Update**: thanks to Immortalin and others (planetastro and miracle2k) for addressing further changes to this script in a GitHub issue ([here](https://github.com/lmmx/devnotes/issues/3)), apparently Chrome withdrew support for `/deep/`, the updated script is [here](https://github.com/lmmx/devnotes/issues/2)
 - N.B.: there's a browser extension to do this on desktop ([via](https://superuser.com/questions/96739/is-there-a-method-to-export-the-urls-of-the-open-tabs-of-a-firefox-window)), the Firefox version is [here](https://addons.mozilla.org/en-US/firefox/addon/copy-as-markdown/)
   - (works on a per-window basis only)
 
