@@ -16,8 +16,10 @@ so I updated `flatpak` by running `sudo apt-get install --only-upgrade flatpak` 
 
 > Required runtime for org.gtk.Gtk3theme.Mint-Y/x86_64/3.22 (runtime/org.freedesktop.Platform/x86_64/18.08) found in remote flathub
 
-So I waited for it to do that (but I still need to install `x86_64/19.08`) so I ran
+So I waited for it to do that (thinking I would still need to install `x86_64/19.08`) but upon running
 
 ```sh
 flatpak install flathub org.freedesktop.Platform/x86_64/19.08
 ```
+
+it was already installed. Software Manager had not become aware of these changes, so I restarted it, after which only one file now needed to be installed (a 'locale' library), and the installation of Android Studio proceeded without a problem.
