@@ -23,3 +23,19 @@ flatpak install flathub org.freedesktop.Platform/x86_64/19.08
 ```
 
 it was already installed. Software Manager had not become aware of these changes, so I restarted it, after which only one file now needed to be installed (a 'locale' library), and the installation of Android Studio proceeded without a problem.
+
+## KVM installation
+
+Following [these instructions](https://developer.android.com/studio/run/emulator-acceleration#vm-linux):
+
+```sh
+sudo apt-get install cpu-checker
+egrep -c '(vmx|svm)' /proc/cpuinfo
+kvm-ok
+```
+
+and then if it says KVM can be used:
+
+```sh
+sudo apt-get install qemu-kvm libvirt-bin ubuntu-vm-builder bridge-utils ia32-libs-multiarch
+```
