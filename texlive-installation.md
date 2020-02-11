@@ -1,0 +1,1 @@
+I installed texlive with `sudo perl install-tl` as downloaded from the [official site](https://tug.org/texlive/quickinstall.html) then added its installed directory to the `PATH` and then used `sudo visudo` to add this same path (ending in `bin/x86_64/`) to the "secure_path" variable (at the start)
