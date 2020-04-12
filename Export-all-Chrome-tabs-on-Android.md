@@ -68,3 +68,19 @@ for (i=0;i<tabs.length;i++){
 }
 copy(str)
 ```
+
+### Update 2020
+
+```js
+tabs = document.querySelectorAll('.subrow-box .url')
+
+str = '';
+for (i=0;i<tabs.length;i++){
+    console.log(tabs[i].innerHTML)
+  if (tabs[i].innerHTML != null){
+    str += tabs[i].innerHTML+'\n'
+  } 
+}
+copy(str)
+
+```
