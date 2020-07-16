@@ -8,7 +8,7 @@ but you need both for `libpy-simdjson`
 ## clang
 
 Clang was easy enough to install, simply download it from their website and run `tar -xJf` to
-extract the (unusual) `.tar.xz` archive and then `cp -R /usr/local` to place each of the
+extract the (unusual) `.tar.xz` archive and then `cp -R /usr/local/` to place each of the
 subdirectories of the extracted archive into the subdirectories of `/usr/local/` with the same
 directory names: e.g. the `clang-*/lib/{files}` become `/usr/local/lib/{files}` etc.
 
