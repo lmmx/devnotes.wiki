@@ -1,14 +1,19 @@
+- [GitHub source for Tesseract](https://github.com/tesseract-ocr/tesseract)
+- [Tesseract docs: 'tessdoc'](https://github.com/tesseract-ocr/tessdoc)
 - Install new languages via `apt` as `tesseract-ocr-{lang}` where `{lang}` is the language code or `all`
   - Oddly, `grc` (Ancient Greek) doesn't exist here, but `ell` is Modern Greek. It doesn't seem to be in `all` either (see the dependency list with `apt show`)
   - run as `tesseract input.png out -l eng+ell` etc.
 - After installing, use `pip install pytesseract` and set `lang` to the `-l` string as a parameter
 
-There are multiple interfacing functions to pytesseract:
+There are multiple interfacing functions to [pytesseract](https://github.com/madmaze/pytesseract):
 
 - `pytesseract.image_to_boxes`
   - the bounding boxes are for entire words
 - `pytesseract.image_to_data`
   - these are per-letter bounding boxes
+  - it's more readable to [use `io.StringIO` to wrap](https://stackoverflow.com/a/43312861/2668831) this string in the argument to `pandas.read_csv` with `sep="\t"` to load into a DF (that can be paged with `pydoc`)
+  - [this](https://stackoverflow.com/questions/20831612/getting-the-bounding-box-of-the-recognized-words-using-python-tesseract) page suggests supplying `pytesseract.Output.DICT` as the output type (I didn't try this yet...)
+  - "conf is the model's confidence for the prediction for the word within that bounding box. If conf is -1, that means that the corresponding bounding box contains a block of text, rather than just a single word."
 - `pytesseract.image_to_osd`
   - OSD stands for 'orientation and script' detection
   - see [Combined Script and Page Orientation Estimation using the Tesseract OCR engine](https://tesseract-ocr.github.io/docs/Combined_Orientation_and_Script_Detection_using_the_Tesseract_OCR_Engine.pdf)
@@ -79,7 +84,7 @@ Specifying the branch to be a specific release gives the message:
 > changes and commit them, and you can discard any commits you make in this
 > state without impacting any branches by switching back to a branch.
 
-This is fine, ignore it.
+This is fine, ignore it. If you just clone master you currently get the v5 alpha.
 
 ```sh
 cd tesseract/
