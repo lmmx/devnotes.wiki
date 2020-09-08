@@ -11,7 +11,7 @@ There are multiple interfacing functions to [pytesseract](https://github.com/mad
   - the bounding boxes are for entire words
 - `pytesseract.image_to_data`
   - these are per-letter bounding boxes
-  - it's more readable to [use `io.StringIO` to wrap](https://stackoverflow.com/a/43312861/2668831) this string in the argument to `pandas.read_csv` with `sep="\t"` to load into a DF (that can be paged with `pydoc`)
+  - it's more readable to [use `io.StringIO` to wrap](https://stackoverflow.com/a/43312861/2668831) this string in the argument to `pandas.read_csv` with `sep="\t"` to load into a DF (that can be [paged with `pydoc`](https://github.com/lmmx/devnotes/wiki/Tabulated-pager-cheat-sheet-and-paging-lists-and-Pandas-DataFrames-with-pydoc's-pager))
   - [this](https://stackoverflow.com/questions/20831612/getting-the-bounding-box-of-the-recognized-words-using-python-tesseract) page suggests supplying `pytesseract.Output.DICT` as the output type (I didn't try this yet...)
   - "conf is the model's confidence for the prediction for the word within that bounding box. If conf is -1, that means that the corresponding bounding box contains a block of text, rather than just a single word."
 - `pytesseract.image_to_osd`
