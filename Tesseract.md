@@ -1,3 +1,5 @@
+## Installing dependencies and compiling Tesseract from source
+
 - [GitHub source for Tesseract](https://github.com/tesseract-ocr/tesseract)
 - [Tesseract docs: 'tessdoc'](https://github.com/tesseract-ocr/tessdoc)
 - Install new languages via `apt` as `tesseract-ocr-{lang}` where `{lang}` is the language code or `all`
@@ -96,3 +98,55 @@ sudo ldconfig
 ```
 
 The `make` step takes a while...
+
+## Getting the best LSTM trained data
+
+I am wanting to use multiple languages, and in the [issue #1579](https://github.com/tesseract-ocr/tesseract/issues/1579) thread, it's mentioned that there is a repo of 'best' trained data which should be used for OCR.
+
+The repo is [tesseract-ocr/tessdata_best](https://github.com/tesseract-ocr/tessdata_best/), and the README says:
+
+> These models only work with the LSTM OCR engine of Tesseract 4.
+
+which means that you don't need to pull the release, you can just pull the master branch (whereas the tesseract engine's master branch has the v5 alpha)
+
+To install the `.traineddata` files, you can follow the instructions [here](https://tesseract-ocr.github.io/tessdoc/Data-Files.html)
+which mention that these will be slower (but for my use case here, slower is acceptable). `tessdata` are what ship with Linux distros,
+`tessdata-best` sacrifice "a lot of speed" for "slightly better accuracy" and `tessdata-fast` is least accurate.
+
+The `tessdata-best` files are dated September 2017.
+
+There are no instructions for how to install these data files, but inside `~/opt/tesseract` there's a subdirectory `tessdata` which contains no `.traineddata` files (verify with: `find ./ -iname "*.traineddata" 2> /dev/null`)
+
+There probably should be: [this](https://stackoverflow.com/questions/63740198/how-to-use-tessdata-best-for-tesseract-pytesseract-what-are-the-arguments-and) unanswered StackOverflow question [whose author should probably have used the Google Groups forum specifically for Tesseract] mentions having his `eng.traineddata` file directly underneath the location of his `tessdata` directory
+
+My Linux distro version of tesseract [the one I'm not going to use but obtained via `apt`] is at `/usr/share/tesseract-ocr/4.00/tessdata/`,
+and this directory contains
+
+```
+configs/
+ell.traineddata
+eng.traineddata
+osd.traineddata
+pdf.ttf
+tessconfigs/
+```
+
+while `which tesseract` points to `/usr/local/bin/tesseract`
+
+It's not clear how this program knows where to find the `tessdata` directory, but the man page notes:
+
+> To use a non-standard language pack named `foo.traineddata`, set the
+> `TESSDATA_PREFIX` environment variable so the file can be found at
+> `TESSDATA_PREFIX/tessdata/foo.traineddata` and give Tesseract the argument `-l foo`.
+
+In other words, you'll probably want to switch out either `tessdata_best` or `tessdata_fast` by supplying their location
+with the environment variable `TESSDATA_PREFIX`. I'll keep things simple by just cloning them both [separately] into `opt` for now.
+Again I only want the most recent commit in the history to avoid `git`-induced bloat.
+
+```sh
+cd ~/opt/
+git clone --depth 1 git@github.com:tesseract-ocr/tessdata_fast.git
+git clone --depth 1 git@github.com:tesseract-ocr/tessdata_best.git
+```
+
+(Go take a break as this will take a while)
