@@ -150,3 +150,9 @@ git clone --depth 1 git@github.com:tesseract-ocr/tessdata_best.git
 ```
 
 (Go take a break as this will take a while)
+
+After looking at the language codes (and remembering that ancient Greek, `grc`, was not shown, and that `osd` is also there for "orientation and script detection"), I deleted a lot of them (but take a look for your own needs!)
+
+```sh
+ls {a*,b*,c*,da?,dz?,enm,ep?,es?,eu?,fa?,fi?,frk,frm,gl?,gu?,h*,i*,ja?,k*,lao,lav,li?,lt?,m*,n*,o?i,p*,q*,r*,s*,t*,u*,v*,y*}.traineddata
+```
