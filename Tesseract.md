@@ -192,3 +192,11 @@ the environment variable `TESSDATA_PREFIX` to be the path to the `tessdata/` dir
 (be it standard, fast, or best), when as the variable name suggests [but is ambiguous],
 you actually want to set this variable to be the path of the parent directory of the `tessdata` directory,
 i.e. the prefix to which `tessdata` can be appended to get the full path to it.
+
+Since I can't figure out how exactly I'm supposed to store these, I chose to make two new directories `best` and `fast`,
+both as subdirectories of `tessdatas` (plural!) and then I moved the `tessdata_best` and `tessdata_fast` into the corresponding
+subdirectories `best` and `fast` and renamed them to `tessdata` as this seems to be the expected directory name:
+
+- `~/opt/tessdatas/best/tessdata/` (formerly `tessdata_best`)
+- `~/opt/tessdatas/fast/tessdata/` (formerly `tessdata_fast`)
+
