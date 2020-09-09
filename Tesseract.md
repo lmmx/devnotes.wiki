@@ -55,13 +55,7 @@ I also installed the developer tools:
 sudo apt install libtesseract-dev
 ```
 
-There is **no link** to the compilation instructions but there is a [video]() in which the link can be read off the URL bar (lol).
-
-The video shows the maintainer following the guide in the tesseract wiki, this page now redirects to the 'Compiling' docs page
-
-The link to git compilation instructions initiates a download, but can be viewed as a web page on GitHub:
-
-- [Installing Tesseract from Git](https://github.com/tesseract-ocr/tessdoc/blob/master/Compiling-%E2%80%93-GitInstallation.md)
+- [Installing Tesseract from Git](https://tesseract-ocr.github.io/tessdoc/Compiling-%E2%80%93-GitInstallation.html)
 
 Linux.com gives [a very swift guide](https://www.linux.com/training-tutorials/using-tesseract-ubuntu/) to what is made to look quite complex, but it may be out of date (from 2016)
 
