@@ -186,3 +186,9 @@ grc.traineddata  jpn.traineddata  jpn_vert.traineddata  lat.traineddata  osd.tra
 i.e. German, Greek (both modern and ancient), English, French, Latin, Japanese, Orientation and Script Detection, and equations
 
 - Equations (equ) and vertical Japanese (jpn_vert) are only in tessdata_fast, for some reason
+
+From browsing Q&A forums, there's a common mistake people make when trying to supply this data: they set
+the environment variable `TESSDATA_PREFIX` to be the path to the `tessdata/` directory itself
+(be it standard, fast, or best), when as the variable name suggests [but is ambiguous],
+you actually want to set this variable to be the path of the parent directory of the `tessdata` directory,
+i.e. the prefix to which `tessdata` can be appended to get the full path to it.
