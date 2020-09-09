@@ -175,10 +175,12 @@ done
 ⇣
 ```STDOUT
 tessdata_best
-deu.traineddata  ell.traineddata  eng.traineddata  fra.traineddata  grc.traineddata  jpn.traineddata  jpn_vert.traineddata  lat.traineddata  osd.traineddata
+deu.traineddata  ell.traineddata  eng.traineddata  fra.traineddata  grc.traineddata 
+jpn.traineddata  jpn_vert.traineddata  lat.traineddata  osd.traineddata
 
 tessdata_fast
-deu.traineddata  ell.traineddata  eng.traineddata  equ.traineddata  fra.traineddata  grc.traineddata  jpn.traineddata  jpn_vert.traineddata  lat.traineddata  osd.traineddata
+deu.traineddata  ell.traineddata  eng.traineddata  equ.traineddata  fra.traineddata 
+grc.traineddata  jpn.traineddata  jpn_vert.traineddata  lat.traineddata  osd.traineddata
 ```
 
 i.e. German, Greek (both modern and ancient), English, French, Latin, Japanese, Orientation and Script Detection, and equations
