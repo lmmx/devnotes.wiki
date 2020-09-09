@@ -156,7 +156,31 @@ After looking at the language codes (and remembering that ancient Greek, `grc`, 
 ```sh
 for dirname in tessdata_{best,fast}; do
   cd $dirname
-  rm {a*,b*,c*,da?,di?,dz?,enm,ep?,es?,eu?,fa?,fi?,frk,frm,gl?,gu?,h*,i*,ja?,k*,lao,lav,li?,lt?,m*,n*,o?i,p*,q*,r*,s*,t*,u*,v*,y*}.traineddata
+  rm {a*,b*,c*,da?,di?,dz?,enm,ep?,es?,eu?,fa?,fi?,fr[^a],gl?,gu?,h*,i*,ja?,k*,lao,lav,li?,lt?,m*,n*,o?i,p*,q*,r*,s*,t*,u*,v*,y*}.traineddata
   cd ..
 done
 ```
+
+This leaves:
+
+```sh
+for dirname in tessdata_{best,fast}; do
+  cd $dirname
+  echo $dirname
+  ls *.traineddata
+  echo
+  cd ..
+done
+```
+⇣
+```STDOUT
+tessdata_best
+deu.traineddata  ell.traineddata  eng.traineddata  fra.traineddata  grc.traineddata  jpn.traineddata  jpn_vert.traineddata  lat.traineddata  osd.traineddata
+
+tessdata_fast
+deu.traineddata  ell.traineddata  eng.traineddata  equ.traineddata  fra.traineddata  grc.traineddata  jpn.traineddata  jpn_vert.traineddata  lat.traineddata  osd.traineddata
+```
+
+i.e. German, Greek (both modern and ancient), English, French, Latin, Japanese, Orientation and Script Detection, and equations
+
+- Equations (equ) and vertical Japanese (jpn_vert) are only in tessdata_fast, for some reason
