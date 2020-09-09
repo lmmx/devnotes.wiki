@@ -200,3 +200,8 @@ subdirectories `best` and `fast` and renamed them to `tessdata` as this seems to
 - `~/opt/tessdatas/best/tessdata/` (formerly `tessdata_best`)
 - `~/opt/tessdatas/fast/tessdata/` (formerly `tessdata_fast`)
 
+I am wanting to use the 'best' one, so I will export the environment variable `TESSDATA_PREFIX` in my `.bashrc` as:
+
+```sh
+export TESSDATA_PREFIX="$HOME/opt/tessdatas/best/
+```
