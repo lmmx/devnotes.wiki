@@ -233,7 +233,7 @@ While looking this up I came across the docs for `docker cp` which copies a file
 appropriately between container and host file system!
 
 I tried to run `docker cp` and discovered that it gives the files the same owner as executed `docker`, and even though I'm
-running `docker run` without `sudo`, I still need `sudo` elevated permissions for `docker cp`, which then means the files
+running `docker run` without `sudo`, [I still need `sudo` elevated permissions for `docker cp`](https://github.com/lmmx/devnotes/wiki/Running-a-Docker-container-root-less-without-sudo), which then means the files
 get the `root` owner, which would then need to be modified to go back to normal.
 
 There are 2 solutions available:
