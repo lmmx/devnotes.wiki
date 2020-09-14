@@ -244,7 +244,7 @@ There are 2 solutions available:
 There's an example of the `tar` method in [this Q&A](https://stackoverflow.com/questions/46613326/file-ownership-after-docker-cp)
 ("File ownership after `docker cp`"), but it's going the other way: sending files into a container and setting permissions there.
 
-> tar -cf - foo.bar --mode u=+r,g=-rwx,o=-rwx --owner root --group root | docker cp - nginx:/ docker exec nginx sh -c 'ls -ahl /foo.bar'
+> tar -cf - foo.bar --mode u=+r,g=-rwx,o=-rwx --owner root --group root | docker cp - nginx:/
 
 It does illustrate however how the permissions work: rather than the octal (numeric, 0-7) representation, the permissions
 are set as `--mode u=...,g=...,o=...` (u for [any other] user, g for [user who is a member of] group, o for owner)
@@ -351,8 +351,14 @@ sudo docker cp $(sudo docker ps -n 1 --format='{{.Names}}'):/jupyter/2020-09-14_
 specifically to pass via STDIN as `docker cp -` and then piping to `tar` and only then going into
 a directory beneath `jup`.
 
-Here's my first guess at how this'd work:
+To recap, here was the `tar` command with `docker cp` in the opposite direction:
 
 ```sh
+tar -cf - foo.bar --mode u=+r,g=-rwx,o=-rwx --owner root --group root | docker cp - nginx:/
+```
 
+With both of those in mind, here's my first guess at how this'd work:
+
+```sh
+sudo docker cp $(sudo docker ps -n 1 --format='{{.Names}}'):/jupyter/2020-09-14_monday - | tar Cxf jup - --mode u=+r,g=-rwx,o=-rwx --owner louis --group louis
 ```
