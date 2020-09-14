@@ -223,3 +223,20 @@ To step into the docker container running Jupyter:
 ```sh
 sudo docker exec -it $(sudo docker ps -n 1 --format='{{.Names}}') bash
 ```
+
+- Save a notebook from a killed kernel to overwrite the localhost (unmodified template)
+- The Docker container is now ready to be 'persisted' into the volume contained at `/jupyter/persist/`
+
+! ! !
+
+While looking this up I came across the docs for `docker cp` which copies a file and changes the file system permissions
+appropriately between container and host file system!
+
+I tried to run `docker cp` and discovered that it gives the files the same owner as executed `docker`, and even though I'm
+running `docker run` without `sudo`, I still need `sudo` elevated permissions for `docker cp`, which then means the files
+get the `root` owner, which would then need to be modified to go back to normal.
+
+There are 2 solutions available:
+
+- use `tar` instead of `docker cp` (more accurately going via `docker cp` but piping through `tar`)
+- use "overlayfs" (overlay filesystem), available with the driver `overlay2` on Linux 4.0 kernels and above
