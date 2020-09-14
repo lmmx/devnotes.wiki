@@ -60,6 +60,8 @@ To set permissions, it seems you have to set them _before_ using the directory, 
 
 ---
 
+> The following section is a demo of what doesn't work, feel free to skip to the next line break
+
 To step into the container running Jupyter, [as shown here](https://stackoverflow.com/a/26496854/2668831)
 
 ```sh
