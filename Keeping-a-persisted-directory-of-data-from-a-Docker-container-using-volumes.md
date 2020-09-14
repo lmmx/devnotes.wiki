@@ -240,3 +240,22 @@ There are 2 solutions available:
 
 - use `tar` instead of `docker cp` (more accurately going via `docker cp` but piping through `tar`)
 - use "overlayfs" (overlay filesystem), available with the driver `overlay2` on Linux 4.0 kernels and above
+
+There's an example of the `tar` method in [this Q&A](https://stackoverflow.com/questions/46613326/file-ownership-after-docker-cp)
+("File ownership after `docker cp`"), but it's going the other way: sending files into a container and setting permissions there.
+
+> tar -cf - foo.bar --mode u=+r,g=-rwx,o=-rwx --owner root --group root | docker cp - nginx:/ docker exec nginx sh -c 'ls -ahl /foo.bar'
+
+It does illustrate however how the permissions work: rather than the octal (numeric, 0-7) representation, the permissions
+are set as `--mode u=...,g=...,o=...` (u for [any other] user, g for [user who is a member of] group, o for owner)
+
+> `--mode` specifies the permissions for the target. Similar to `chown`, they can be given in symbolic notation or as an octal number.
+
+---
+
+Regarding the more complicated overlay setup:
+
+- Here's the [`overlay` and `overlay2` driver docs](https://docs.docker.com/storage/storagedriver/overlayfs-driver/)
+  - Here's the [docs for storage drivers](https://docs.docker.com/storage/storagedriver/select-storage-driver/)
+- Here's a page on [example overlayfs usage](https://askubuntu.com/questions/699565/example-overlayfs-usage)
+- Here's a [cartoon followed by a demo](https://jvns.ca/blog/2019/11/18/how-containers-work--overlayfs/) explaining overlayfs and docker's ysage
