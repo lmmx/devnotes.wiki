@@ -186,3 +186,40 @@ chmod 777 ~/co/testing/files/
 This time I get an error saying the directory is not a "block device"
 
 > docker: Error response from daemon: error while mounting volume '/var/lib/docker/volumes/persistent_files/_data': failed to mount local volume: mount /home/louis/co/testing/files/:/var/lib/docker/volumes/persistent_files/_data: block device required.
+
+So this seems like the `device` argument is wrong, which was required for the custom location, which now seems to still be getting put in `/var/lib/docker/volumes/` anyway, so I think this is all wrong.
+
+```sh
+docker volume rm persistent_files
+```
+
+To try again, I'll just use it with `docker run`
+
+```sh
+docker run --rm -it -v /home/louis/co/testing/files/:/jupyter/persist -p 9001:9001 coatwork/dockerimage:latest
+```
+
+and then run on the host filesystem (_not_ from within docker!)
+
+```sh
+sudo chown -R louis files
+sudo chmod -R 755 files
+```
+
+- [Docker volumes and file system permissions](https://medium.com/@nielssj/docker-volumes-and-file-system-permissions-772c1aee23ca)
+
+---
+
+So in summary, to run it again, clear the persistent directory (`rm -rf ~/co/testing/files`) and start again:
+
+```sh
+docker run --rm -it -v /home/louis/co/testing/files/:/jupyter/persist -p 9001:9001 coatwork/dockerimage:latest
+```
+
+Immediately there'll now be a `files/` directory inside `~/co/testing/` (empty)
+
+To step into the docker container running Jupyter:
+
+```sh
+sudo docker exec -it $(sudo docker ps -n 1 --format='{{.Names}}') bash
+```
