@@ -44,3 +44,6 @@ sudo docker exec silly_johnson ls -ld "/jupyter/persist"
 ```
 
 gives the permissions code for the directory ("silly_johnson" is the name of the active container found by `sudo docker ps`)
+
+- Note that if `jupyter/` is used as the volume location, not `jupyter/persist` (which was a location I invented for this purpose), then the container will mirror that empty directory and no notebooks appear there
+  - this might have happened due to file permission mismatch?
