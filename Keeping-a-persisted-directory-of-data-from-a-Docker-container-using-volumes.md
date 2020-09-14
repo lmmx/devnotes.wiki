@@ -114,3 +114,75 @@ just say that you can find "the complete list of options" in the man pages for `
 seems to be the way to specify a custom location in this way
 
 `docker volume list` will show any volumes created, so now I'll try to create a docker volume with custom permissions
+
+So the command would be something like
+
+```sh
+docker volume create --opt device=/home/louis/co/testing/files/ persistent_files
+```
+
+It says I need to specify a `type` (this isn't documented!)
+
+- ["There is is very limited information regarding create volume with options..."](https://stackoverflow.com/questions/52089499/create-docker-volume-with-limited-size)
+
+So if I try to go back to the start and create a test volume:
+
+```sh
+docker volume create test_vol
+docker volume inspect test_vol
+```
+⇣
+```STDOUT
+[
+    {
+        "CreatedAt": "2020-09-14T15:46:26+01:00",
+        "Driver": "local",
+        "Labels": {},
+        "Mountpoint": "/var/lib/docker/volumes/test_vol/_data",
+        "Name": "test_vol",
+        "Options": {},
+        "Scope": "local"
+    }
+]
+```
+
+So there's nothing to go off in the options for a standard/template volume. Not very useful.
+
+Since Linux uses `ext4` filesystems, I'd think `type=ext4` might work
+
+```sh
+docker volume create --opt type=ext4 --opt device=/home/louis/co/testing/files/ persistent_files
+```
+
+It worked!
+
+> Docker doesn't point this out exactly but the `mount` options for `ext4` filesystems are in the `ext4` man pages
+
+Importantly, no directory has yet been created at `/home/louis/co/testing/files/`
+
+So now we change the command which was previously:
+
+```sh
+docker run --rm -it -v /home/louis/co/testing/files/:/jupyter/persist -p 9001:9001 coatwork/dockerimage:latest
+```
+
+to:
+
+```sh
+docker run --rm -it -v persistent_files:/jupyter/persist -p 9001:9001 coatwork/dockerimage:latest
+```
+
+but this gives the error:
+
+> docker: Error response from daemon: error while mounting volume '/var/lib/docker/volumes/persistent_files/_data': failed to mount local volume: mount /home/louis/co/testing/files/:/var/lib/docker/volumes/persistent_files/_data: no such file or directory.
+
+I interpret this to mean I need to create the directory `~/co/testing/files/` beforehand, and I'll set the permissions to the most permissive possible:
+
+```sh
+mkdir ~/co/testing/files/
+chmod 777 ~/co/testing/files/
+```
+
+This time I get an error saying the directory is not a "block device"
+
+> docker: Error response from daemon: error while mounting volume '/var/lib/docker/volumes/persistent_files/_data': failed to mount local volume: mount /home/louis/co/testing/files/:/var/lib/docker/volumes/persistent_files/_data: block device required.
