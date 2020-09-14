@@ -362,3 +362,23 @@ With both of those in mind, here's my first guess at how this'd work:
 ```sh
 sudo docker cp $(sudo docker ps -n 1 --format='{{.Names}}'):/jupyter/2020-09-14_monday - | tar Cxf jup - --mode u=+r,g=-rwx,o=-rwx --owner louis --group louis
 ```
+
+and we have a winner !!!
+
+```sh
+ls -l jup/
+total 4
+drwxr-xr-x 3 louis louis 4096 Sep 14 21:21 2020-09-14_monday
+```
+
+The directory is read/writable and executable
+
+```sh
+ls -l jup/2020-09-14_monday/
+total 20
+-rw-r--r-- 1 louis louis 12096 Sep 14 21:21 exercise1.ipynb
+```
+
+The files are read/writable.
+
+So now I can run this after a day of modifying notebooks and keep the directory safe on my hard drive. Hooray!
