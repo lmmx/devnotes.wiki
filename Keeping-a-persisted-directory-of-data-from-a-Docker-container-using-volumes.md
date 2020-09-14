@@ -301,3 +301,58 @@ drwxr-xr-x 2 root root 4096 Sep  9 23:15 2020-09-15_tuesday
 ```
 
 It's visible that all group and user names are `root` (when they should be `louis`)
+
+I'm going to erase this directory again, `file_copies/` which was the `docker cp` mirror
+of the container's `/jupyter/` directory. Instead I'm going to create an empty directory
+`jup` which will have the notebook directories underneath, but I'll put them there one
+at a time (on the evening of each day of the summer school)
+
+```sh
+sudo rm -rf ~/co/testing/file_copies/
+mkdir ~/co/testing/jup/
+```
+
+So obviously this directory will have normal host system permissions
+
+```sh
+ls -ld jup/
+drwxr-xr-x 2 louis louis 4096 Sep 14 21:33 jup/
+```
+
+The first day I'm going to try and copy over is `2020-09-14_monday`,
+so here's the standard version which will again give it the wrong permissions:
+
+```sh
+sudo docker cp $(sudo docker ps -n 1 --format='{{.Names}}'):/jupyter/2020-09-14_monday jup
+```
+
+As expected, this gives
+
+```sh
+ls -l jup/
+total 4
+drwxr-xr-x 3 root root 4096 Sep 14 21:21 2020-09-14_monday
+```
+
+So now I'm again going to delete this directory to clean up before trying again
+
+```sh
+sudo rm -rf jup/*/
+```
+
+...and only **now** can I make an attempt at copying it over via `tar`
+
+To be very clear: I am modifying the following command:
+
+```sh
+sudo docker cp $(sudo docker ps -n 1 --format='{{.Names}}'):/jupyter/2020-09-14_monday jup
+```
+
+specifically to pass via STDIN as `docker cp -` and then piping to `tar` and only then going into
+a directory beneath `jup`.
+
+Here's my first guess at how this'd work:
+
+```sh
+
+```
