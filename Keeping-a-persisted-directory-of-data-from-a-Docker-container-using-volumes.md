@@ -258,4 +258,46 @@ Regarding the more complicated overlay setup:
 - Here's the [`overlay` and `overlay2` driver docs](https://docs.docker.com/storage/storagedriver/overlayfs-driver/)
   - Here's the [docs for storage drivers](https://docs.docker.com/storage/storagedriver/select-storage-driver/)
 - Here's a page on [example overlayfs usage](https://askubuntu.com/questions/699565/example-overlayfs-usage)
-- Here's a [cartoon followed by a demo](https://jvns.ca/blog/2019/11/18/how-containers-work--overlayfs/) explaining overlayfs and docker's ysage
+- Here's a [cartoon followed by a demo](https://jvns.ca/blog/2019/11/18/how-containers-work--overlayfs/) explaining overlayfs and docker's usage (a little bit)
+  - I started following this but then realised I wanted to try the `docker cp` + `tar` variant instead.
+
+---
+
+So let's start again. This time, no mounted volume (as `docker cp` won't work with those)
+
+Here's what I attempted (and adding the `-a` flag to `docker cp` did nothing so here I omit it)
+
+- This was run in `~/co/testing` on the host filesystem:
+
+```sh
+sudo docker cp $(sudo docker ps -n 1 --format='{{.Names}}'):/jupyter/ file_copies
+```
+
+I'm going to re-execute this and expect to get the directory `~/co/testing/file_copies/` filled with
+all of the notebooks, but each individual notebook will have the wrong permissions.
+
+I no longer need the mounted volume (because I'm copying through `docker cp` rather than using a volume to
+bridge the two filesystems), so I'll re-start the docker container with `docker run` without the `-v` flag
+
+The `sudo docker cp...` command in the block just above which wrote to `file_copies` can now be carried out
+and will create the directory `~/co/testing/file_copies/` however we don't need all of that!
+
+For now it'll do. Here's `ls` from the host file system into that directory:
+
+```sh
+ls file_copies/
+2020-09-14_monday  2020-09-15_tuesday  2020-09-16_wednesday  2020-09-17_thursday  2020-09-18_friday  2020-09-22_tuesday  2020-09-23_wednesday  2020-09-24_thursday  local  Test_me.ipynb
+```
+
+and if I get the file permissions:
+
+```sh
+ls -l
+total 48
+drwxr-xr-x 3 root root 4096 Sep 14 21:21 2020-09-14_monday
+drwxr-xr-x 2 root root 4096 Sep  9 23:15 2020-09-15_tuesday
+...
+-rw-r--r-- 1 root root  774 Sep  9 17:02 Test_me.ipynb
+```
+
+It's visible that all group and user names are `root` (when they should be `louis`)
