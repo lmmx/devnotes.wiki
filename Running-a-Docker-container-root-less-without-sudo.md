@@ -21,7 +21,7 @@ sudo chmod g+rwx "$HOME/.docker" -R
 
 I tried this and discovered I don't actually have a `~/.docker/` directory so not sure if this always applies...
 
-Some commands still require `sudo` (e.g. `docker info` and `docker ps`), but `docker run` no longer requires `sudo`.
+Some commands still require `sudo` (e.g. `docker info`, `docker ps`, `docker cp`), but `docker run` no longer requires `sudo`.
 
 However, the docs note that `docker` still has root access in this setup.
 
