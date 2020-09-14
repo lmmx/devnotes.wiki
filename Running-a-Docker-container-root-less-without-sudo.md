@@ -11,3 +11,12 @@ newgrp docker
 ```
 
 and then try `docker run` with your container of choice without `sudo`.
+
+If you already ran Docker with `sudo` you can fix it by either deleting the `~/.docker/` directory or just `chown`ing it
+
+```sh
+sudo chown "$USER":"$USER" /home/"$USER"/.docker -R
+sudo chmod g+rwx "$HOME/.docker" -R
+```
+
+I tried this and discovered I don't actually have a `~/.docker/` directory so not sure if this always applies...
