@@ -56,25 +56,9 @@ To make the directory writable by both host and container, you'd want to `chmod 
 - Note that if `jupyter/` is used as the volume location, not `jupyter/persist` (which was a location I invented for this purpose), then the container will mirror that empty directory and no notebooks appear there
   - this might have happened due to file permission mismatch?
 
-To set permissions, it seems you have to set them _before_ using the directory.
+To set permissions, it seems you have to set them _before_ using the directory, as I'll now demonstrate.
 
-To create a directory, you run `docker volume create`, however this defaults to storing the volume under
-`/var/lib/docker/volume/` whereas I want to store it at `/home/louis/co/testing/files/`.
-
-To specify a custom location, you need to pass the `-o` or `--opt` flag to `docker volume create`,
-and then set one of the settings to the unix `mount` tool (which is the "driver"
-managing volumes here).
-
-It's not made very clear how this is derived from `mount` exactly (docker's docs are not friendly, frustratingly, and
-just say that you can find "the complete list of options" in the man pages for `mount`) but:
-
-```sh
---opt device=/home/louis/co/testing/files/
-```
-
-seems to be the way to specify a custom location in this way
-
-`docker volume list` will show any volumes created, so now I'll try to create a docker volume with custom permissions
+---
 
 To step into the container running Jupyter, [as shown here](https://stackoverflow.com/a/26496854/2668831)
 
@@ -107,4 +91,24 @@ www-data@85dd6fb1b423:/jupyter$ chmod 777 persist/
 chmod: changing permissions of 'persist/': Operation not permitted
 ```
 
-It's still not possible
+It's still not possible: you need to change it before using it.
+
+---
+
+To create a directory, you run `docker volume create`, however this defaults to storing the volume under
+`/var/lib/docker/volume/` whereas I want to store it at `/home/louis/co/testing/files/`.
+
+To specify a custom location, you need to pass the `-o` or `--opt` flag to `docker volume create`,
+and then set one of the settings to the unix `mount` tool (which is the "driver"
+managing volumes here).
+
+It's not made very clear how this is derived from `mount` exactly (docker's docs are not friendly, frustratingly, and
+just say that you can find "the complete list of options" in the man pages for `mount`) but:
+
+```sh
+--opt device=/home/louis/co/testing/files/
+```
+
+seems to be the way to specify a custom location in this way
+
+`docker volume list` will show any volumes created, so now I'll try to create a docker volume with custom permissions
