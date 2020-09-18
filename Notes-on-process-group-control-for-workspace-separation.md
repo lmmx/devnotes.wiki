@@ -2,4 +2,4 @@ Alternative approach to full on containers(?) maybe just [send `SIGSTOP`](http:/
 
 `setsid <pgid>` for each workspace then `kill -STOP <pgid>` to pause it then `kill -CONT <pgid>` to unpause)
 
-- [Good dive into process exploration with `ps -j -A`](http://morningcoffee.io/killing-a-process-and-all-of-its-descendants.html)
+- [Good dive into process exploration with `ps j -A`](http://morningcoffee.io/killing-a-process-and-all-of-its-descendants.html)
