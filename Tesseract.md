@@ -93,6 +93,9 @@ sudo ldconfig
 
 The `make` step takes a while...
 
+...but once it's done you should be able to run `tesseract --version` and get 4.1.1 (or whichever
+version you installed).
+
 ## Getting the best LSTM trained data
 
 I am wanting to use multiple languages, and in the [issue #1579](https://github.com/tesseract-ocr/tesseract/issues/1579) thread, it's mentioned that there is a repo of 'best' trained data which should be used for OCR.
@@ -199,3 +202,19 @@ I am wanting to use the 'best' one, so I will export the environment variable `T
 ```sh
 export TESSDATA_PREFIX="$HOME/opt/tessdatas/best/"
 ```
+
+- Note that if you comment out this line, the standard quality, default (i.e. included in `/usr/share`)
+  language packs will be used instead
+  - Unless you changed the `configure` line above to `./configure --prefix=/usr`,
+    this will be at `/usr/local/share/tessdata`
+  - See the [post-install instructions](https://tesseract-ocr.github.io/tessdoc/Compiling-%E2%80%93-GitInstallation.html#post-install-instructions)
+
+You can provide the path to a tesseract executable as a raw string, as the README for tesseract mentions, like this:
+
+```py
+from pytesseract.pytesseract import tesseract_cmd
+tesseract_cmd = r"/usr/local/bin/tesseract"
+```
+
+which is where the `make install` line put it by default (so I don't think this needs to be done,
+but FYI in case you installed it somewhere else). Check where `tesseract` is with `which tesseract`.
