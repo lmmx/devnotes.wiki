@@ -87,6 +87,10 @@ Flags:
 Use "lxc [command] --help" for more information about a command.
 ```
 
+(Note that you really should restart though!)
+
+Upon first running, you are advised to run `lxd init`
+
 - To get started, watch Stephane Graber's [2015 talk](https://www.youtube.com/watch?v=yEr_EIZG0ZM)
   "An introduction to LXD, the container lighter-visor"
   - The name "lighter-visor" is a pun on hypervisor which is another word for VMM [Virtual Machine Manager],
