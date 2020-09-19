@@ -67,6 +67,6 @@ The command `lxc` is (confusingly!) actually
 [a command for the "LXD client"](https://linuxcontainers.org/lxd/getting-started-cli/#overview),
 not lxc.
 
-> The LXD-client lxc is a command tool to manage your LXD servers.
+> The LXD-client `lxc` is a command tool to manage your LXD servers.
 
 To get that, see [[Installing lxd]]
