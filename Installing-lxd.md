@@ -1,5 +1,7 @@
 (Previously: [[installing lxc]])
 
+- Don't want to install? [Try `lxd` online here](https://linuxcontainers.org/lxd/try-it/)!
+
 ---
 
 LXD 4.0 can be installed via Snap (not via apt, debian packages are only available up to LXD 3.0)
@@ -89,4 +91,9 @@ Use "lxc [command] --help" for more information about a command.
   "An introduction to LXD, the container lighter-visor"
   - The name "lighter-visor" is a pun on hypervisor which is another word for VMM [Virtual Machine Manager],
     the "lighter" part is about containers being lightweight.
-- Also read his blog category [LXC](https://stgraber.org/category/lxc/)
+- Also read his blog category [LXD](https://stgraber.org/category/lxd/)
+
+## Some blog readings
+
+- [Here](https://stgraber.org/2015/04/21/lxd-getting-started/) in 2015 he talks about how it relates to docker etc.
+- [Here](https://stgraber.org/2017/03/21/cuda-in-lxd/) in 2017 he talks about putting a GPU in a LXD container
