@@ -69,4 +69,4 @@ not lxc.
 
 > The LXD-client `lxc` is a command tool to manage your LXD servers.
 
-To get that, see [[Installing lxd]]
+To get that, see [[Installing lxd]] which also contains links to Stephane Graber's blog to read more
