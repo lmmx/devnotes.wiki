@@ -945,6 +945,396 @@ before I modify it with `apt` this time.
 ```sh
 lxc delete ub18gui
 lxc image delete spicy-firefox-ubuntu-vm
+printf 'config: {}\ndevices: {}' | lxc profile edit default
+lxc storage delete default
+lxd init
+```
+
+This time I changed a few settings:
+
+```STDOUT
+Would you like to use LXD clustering? (yes/no) [default=no]:
+Do you want to configure a new storage pool? (yes/no) [default=yes]:
+Name of the new storage pool [default=default]:
+Name of the storage backend to use (zfs, ceph, btrfs, dir, lvm) [default=zfs]: btrfs
+Create a new BTRFS pool? (yes/no) [default=yes]:
+Would you like to use an existing empty disk or partition? (yes/no) [default=no]:
+Size in GB of the new loop device (1GB minimum) [default=30GB]:
+Would you like to connect to a MAAS server? (yes/no) [default=no]:
+Would you like to create a new local network bridge? (yes/no) [default=yes]: no
+Would you like to configure LXD to use an existing bridge or host interface? (yes/no) [default=no]: yes
+Name of the existing bridge or host interface: lxdbr0
+Would you like LXD to be available over the network? (yes/no) [default=no]:
+Would you like stale cached images to be updated automatically? (yes/no) [default=yes] no
+Would you like a YAML "lxd init" preseed to be printed? (yes/no) [default=no]:
+```
+
+i.e. all default except again BTRFS storage pool set up (I was notified that the 30GB of the last
+one had been reached so wanted to clear it all away), again use the existing `lxdbr0` bridge, and
+this time also **don't** update stale cached images automatically. I suspect this was the cause
+of the 'phantom' rsync processes (but I didn't check their `/proc/PID/fd` to see what they were
+touching)
+
+So this time I checked `lxc image list images: | less` and chose Alpine Linux to try:
+
+```sh
+lxc launch images:alpine/3.12 alpvm --vm --console=vga
+```
+
+This booted to an error screen (saying please boot over IPv4)... Shame as this is a smaller image!
+The Alpine Linux VM would then not respond to `lxc stop` so I had to use `lxc stop -f` (force stop).
+
+Trying again with `lxc launch images:ubuntu/focal ubu20vm --vm --console=vga` I get a screen with
+the LXD logo and no password auth screen. If I try `lxc console ubu20vm` I get no response, but
+this seems to be because the prompt is hidden: I am actually sitting at the login page if I hit
+enter, it asks for a password.
+
+If I run `lxc exec ubu20vm bash` I can then get a command line with root access, indicating
+I can now set the password:
+
+```sh
+lxc exec ubu20vm passwd ubuntu
+```
+⇣
+```STDOUT
+New password: 
+Retype new password: 
+passwd: password updated successfully
+```
+
+and now we're in!
+
+```sh
+lxc console ubu20vm
+```
+⇣
+```STDOUT
+To detach from the console, press: <ctrl>+a q
+ubuntu
+Password: 
+
+Login incorrect
+ubu20vm login: ubuntu
+Password: 
+Welcome to Ubuntu 20.04.1 LTS (GNU/Linux 5.4.0-47-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+ubuntu@ubu20vm:~$ 
+```
+
+Trying this a few times, the first login always seems to fail, so don't
+try to enter username and password, let it fail, then when asked again
+with the proper prompt, use the username `ubuntu` and password you set up.
+
+Interestingly,
+
+> To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+but no password is requested to do so (root is unpassworded but the ubuntu user is!)
+
+```sh
+ubuntu@ubu20vm:~$ ls -l /var/log/syslog 
+-rw-r----- 1 syslog adm 103377 Sep 20 20:51 /var/log/syslog
+ubuntu@ubu20vm:~$ ls
+ubuntu@ubu20vm:~$ cp /var/log/syslog .
+cp: cannot open '/var/log/syslog' for reading: Permission denied
+ubuntu@ubu20vm:~$ sudo cp /var/log/syslog .
+ubuntu@ubu20vm:~$ ls
+syslog
+ubuntu@ubu20vm:~$ ls -l syslog 
+-rw-r----- 1 root root 103377 Sep 20 20:53 syslog
+```
+
+When I exit the console with `Ctrl` + `a` + `q`, I can still see this syslog
+file in the user directory
+
+```sh
+lxc exec ubu20vm ls /home/ubuntu
+```
+⇣
+```STDOUT
+syslog
+```
+
+...and let's try starting with VGA again
+
+```sh
+lxc stop ubu20vm
+lxc start ubu20vm --console=vga
+lxc console ubu20vm --type=vga
+```
+
+Again I just get the logo on screen, and not the login interface provided over `console`.
+
+Once again deleting the `ubu20vm` and the image it was generated from, I'm going to
+try running an Ubuntu 18.04 image as VM again.
+
+```sh
+lxc launch images:ubuntu/18.04 ubu18vm --vm
+```
+
+This time I won't step into it with VGA straight away, as I know I need to set the password.
+I quickly checked I could get the root shell by entering `lxc exec ubu18vm bash`, then proceeded:
+
+```sh
+lxc exec ubu18vm passwd ubuntu
+```
+⇣
+```STDOUT
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+```
+
+That worked easily, so I next get the VGA console (the machine is still running):
+
+```sh
+lxc console ubu18vm --type=vga
+```
+
+and get an error that "no DISPLAY environment variable specified".
+
+Searching around, I find that this has been documented
+[here](https://blog.simos.info/running-x11-software-in-lxd-containers/)
+and that first of all I should be on v4.6 of LXD (as I suspected earlier,
+but avoided since I'm not familiar with the `snap` package manager).
+
+- In turn, that blog linked is associated with
+  [this forum thread](https://discuss.linuxcontainers.org/t/lxd-4-5-has-been-released/8824/11)
+
+Following these instructions (which note that it'll be necessary to change
+back to the stable from the candidate channel, tomorrow in fact)
+
+```sh
+snap refresh lxd --candidate
+```
+⇣
+```STDOUT
+lxd (candidate) 4.6 from Canonical✓ refreshed
+```
+
+```sh
+lxc --version
+```
+⇣
+```STDOUT
+4.6
+```
+
+Next, you check the `$DISPLAY` env variable on your system (mine is `:0`) and change the colon to
+`X` (so mine is `X0`). You then set that as the end part of the `connect` entry in the following
+file, `x11.profile`:
+
+```yaml
+config:
+  environment.DISPLAY: :0
+  environment.PULSE_SERVER: unix:/home/ubuntu/pulse-native
+  nvidia.driver.capabilities: all
+  nvidia.runtime: "true"
+  user.user-data: |
+    #cloud-config
+    runcmd:
+      - 'sed -i "s/; enable-shm = yes/enable-shm = no/g" /etc/pulse/client.conf'
+    packages:
+      - x11-apps
+      - mesa-utils
+      - pulseaudio
+description: GUI LXD profile
+devices:
+  PASocket1:
+    bind: container
+    connect: unix:/run/user/1000/pulse/native
+    listen: unix:/home/ubuntu/pulse-native
+    security.gid: "1000"
+    security.uid: "1000"
+    uid: "1000"
+    gid: "1000"
+    mode: "0777"
+    type: proxy
+  X0:
+    bind: container
+    connect: unix:@/tmp/.X11-unix/X0
+    listen: unix:@/tmp/.X11-unix/X0
+    security.gid: "1000"
+    security.uid: "1000"
+    type: proxy
+  mygpu:
+    type: gpu
+name: x11
+used_by: []
+```
+
+> Then, create the profile with the following commands. This creates a profile called `x11`.
+
+```sh
+lxc profile create x11
+```
+⇣
+```STDOUT
+Profile x11 created
+```
+
+```sh
+cat x11.profile | lxc profile edit x11
+```
+
+Next, to launch an Ubuntu VM, add `--profile x11` before the name of the container, like so:
+
+```sh
+lxc launch ubuntu:18.04 --profile default --profile x11 mycontainer
+```
+
+except I want to use the community images not the official one, so I'll go with
+
+```sh
+lxc stop ubu18vm
+lxc delete ubu18vm
+lxc launch images:ubuntu/18.04 --vm --profile default --profile x11 ubu18vm
+```
+
+> Error: Failed instance creation: Create instance: Create instance: Invalid devices: Device
+> validation failed for "PASocket1": Unsupported device type
+
+Well that makes sense, the `bind` value of "container" doesn't match the VM I just told it to
+make... OK, let's try a VM instead?
+
+```sh
+lxc launch images:ubuntu/18.04 ubu18 --profile default --profile x11
+```
+⇣
+```STDOUT
+Creating ubu18
+Starting ubu18
+```
+
+But then an error                                
+> Error: Failed to run: /snap/lxd/current/bin/lxd forkstart ubu18 /var/snap/lxd/common/lxd/containers
+> /var/snap/lxd/common/lxd/logs/ubu18/lxc.conf: 
+> Try `lxc info --show-log local:ubu18` for more info
+
+I run that command and get
+
+```STDOUT
+Name: ubu18
+Location: none
+Remote: unix://
+Architecture: x86_64
+Created: 2020/09/20 22:02 UTC
+Status: Stopped
+Type: container
+Profiles: default, x11
+```
+
+Followed by a log:
+
+```STDOUT
+lxc ubu18 20200920220256.128 WARN     cgfsng - cgroups/cgfsng.c:mkdir_eexist_on_last:1152 - File exists - Failed to create directory "/sys/fs/cgroup/cpuset//lxc.monitor.ubu18"
+lxc ubu18 20200920220256.129 WARN     cgfsng - cgroups/cgfsng.c:mkdir_eexist_on_last:1152 - File exists - Failed to create directory "/sys/fs/cgroup/cpuset//lxc.payload.ubu18"
+lxc ubu18 20200920220256.130 ERROR    utils - utils.c:lxc_can_use_pidfd:1834 - Kernel does not support pidfds
+lxc ubu18 20200920220256.545 ERROR    conf - conf.c:run_buffer:324 - Script exited with status 1
+lxc ubu18 20200920220256.545 ERROR    conf - conf.c:lxc_setup:3292 - Failed to run mount hooks
+lxc ubu18 20200920220256.545 ERROR    start - start.c:do_start:1224 - Failed to setup container "ubu18"
+lxc ubu18 20200920220256.545 ERROR    sync - sync.c:__sync_wait:41 - An error occurred in another process (expected sequence number 5)
+lxc ubu18 20200920220256.548 WARN     network - network.c:lxc_delete_network_priv:3185 - Failed to rename interface with index 0 from "eth0" to its initial name "veth7c3decdc"
+lxc ubu18 20200920220256.548 ERROR    lxccontainer - lxccontainer.c:wait_on_daemonized_start:850 - Received container state "ABORTING" instead of "RUNNING"
+lxc ubu18 20200920220256.548 ERROR    start - start.c:__lxc_start:1999 - Failed to spawn container "ubu18"
+lxc ubu18 20200920220256.548 WARN     start - start.c:lxc_abort:1024 - No such process - Failed to send SIGKILL to 12371
+lxc ubu18 20200920220256.709 WARN     cgfsng - cgroups/cgfsng.c:cgfsng_monitor_destroy:1109 - Success - Failed to initialize cpuset /sys/fs/cgroup/cpuset//lxc.pivot/lxc.pivot
+lxc 20200920220256.710 WARN     commands - commands.c:lxc_cmd_rsp_recv:124 - Connection reset by peer - Failed to receive response for command "get_state"
+```
+
+It does sound like the first error was due to a file overwrite: I never made any container called ubu18 before,
+so this shouldn't be the case.
+
+This appears to arise due to "stricter AppArmor policy", which was the whole point of upgrading to 4.6
+(see [discussion](https://discuss.linuxcontainers.org/t/file-exists-failed-to-create-directory-sys-fs-cgroup-systemd-lxc-payload-test001/5281/2))
+
+OK, I'll try it the author's way:
+
+```sh
+lxc launch ubuntu:18.04 --profile default --profile x11 mycontainer
+```
+
+Again it's the same error. At this point I suspect I may need to re-initialise everything.
+
+- Delete all the containers and images
+- `printf 'config: {}\ndevices: {}' | lxc profile edit default`
+- `lxc storage delete default`
+- `lxc profile delete x11`
+- `lxd init`
+
+```STDOUT
+Would you like to use LXD clustering? (yes/no) [default=no]: 
+Do you want to configure a new storage pool? (yes/no) [default=yes]: 
+Name of the new storage pool [default=default]: 
+Name of the storage backend to use (btrfs, dir, lvm, zfs, ceph) [default=zfs]: btrfs
+Create a new BTRFS pool? (yes/no) [default=yes]: 
+Would you like to use an existing empty disk or partition? (yes/no) [default=no]: 
+Size in GB of the new loop device (1GB minimum) [default=30GB]: 
+Would you like to connect to a MAAS server? (yes/no) [default=no]: 
+Would you like to create a new local network bridge? (yes/no) [default=yes]: no
+Would you like to configure LXD to use an existing bridge or host interface? (yes/no) [default=no]: yes
+Name of the existing bridge or host interface: lxdbr0
+Would you like LXD to be available over the network? (yes/no) [default=no]: 
+Would you like stale cached images to be updated automatically? (yes/no) [default=yes] no
+Would you like a YAML "lxd init" preseed to be printed? (yes/no) [default=no]: no
+```
+
+```sh
+lxc profile create x11
+cat x11.profile | lxc profile edit x11
+lxc launch ubuntu:18.04 --profile default --profile x11 x11ubu18
+```
+
+Once again I get the same error
+
+```STDOUT
+Creating x11ubu18
+Starting x11ubu18                           
+Error: Failed to run: /snap/lxd/current/bin/lxd forkstart x11ubu18 /var/snap/lxd/common/lxd/containers /var/snap/lxd/common/lxd/logs/x11ubu18/lxc.conf: 
+Try `lxc info --show-log local:x11ubu18` for more info
+```
+
+and when I run `lxc info --show-log local:x11ubu18` I get the same log
+
+```STDOUT
+Name: x11ubu18
+Location: none
+Remote: unix://
+Architecture: x86_64
+Created: 2020/09/20 22:38 UTC
+Status: Stopped
+Type: container
+Profiles: default, x11
+
+Log:
+
+lxc x11ubu18 20200920223830.243 WARN     cgfsng - cgroups/cgfsng.c:mkdir_eexist_on_last:1152 - File exists - Failed to create directory "/sys/fs/cgroup/cpuset//lxc.monitor.x11ubu18"
+lxc x11ubu18 20200920223830.244 WARN     cgfsng - cgroups/cgfsng.c:mkdir_eexist_on_last:1152 - File exists - Failed to create directory "/sys/fs/cgroup/cpuset//lxc.payload.x11ubu18"
+lxc x11ubu18 20200920223830.245 ERROR    utils - utils.c:lxc_can_use_pidfd:1834 - Kernel does not support pidfds
+lxc x11ubu18 20200920223830.487 ERROR    conf - conf.c:run_buffer:324 - Script exited with status 1
+lxc x11ubu18 20200920223830.487 ERROR    conf - conf.c:lxc_setup:3292 - Failed to run mount hooks
+lxc x11ubu18 20200920223830.487 ERROR    start - start.c:do_start:1224 - Failed to setup container "x11ubu18"
+lxc x11ubu18 20200920223830.487 ERROR    sync - sync.c:__sync_wait:41 - An error occurred in another process (expected sequence number 5)
+lxc x11ubu18 20200920223830.491 WARN     network - network.c:lxc_delete_network_priv:3185 - Failed to rename interface with index 0 from "eth0" to its initial name "veth23adf325"
+lxc x11ubu18 20200920223830.491 ERROR    lxccontainer - lxccontainer.c:wait_on_daemonized_start:850 - Received container state "ABORTING" instead of "RUNNING"
+lxc x11ubu18 20200920223830.492 ERROR    start - start.c:__lxc_start:1999 - Failed to spawn container "x11ubu18"
+lxc x11ubu18 20200920223830.492 WARN     start - start.c:lxc_abort:1024 - No such process - Failed to send SIGKILL to 14669
+lxc 20200920223830.658 WARN     commands - commands.c:lxc_cmd_rsp_recv:124 - Connection reset by peer - Failed to receive response for command "get_state"
 ```
 
 ---
