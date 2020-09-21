@@ -1594,7 +1594,17 @@ lxc snapshot x11ubu18 ffubu
 lxc publish x11ubu18/ffubu --alias firefox-ubuntu
 ```
 
-Now this image can be used to create new containerised Firefox sessions
+Now this image can be used to create new containerised Firefox sessions!
+
+Two things to note are the error about 'sandbox': this doesn't seem to be as bad as it sounds,
+firstly the AppArmor feature of LXD handles the security carefully, and secondly it seems to mean
+([from what I read in this bug issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1559368)) that
+it's failing to read the host's parent process running the container due to sandboxing,
+not that it's not doing sandboxing. This in turn leads to [this bug issue](https://phabricator.services.mozilla.com/D40915).
+
+- I again recommend [Simos's blog](https://blog.simos.info/discussion-on-running-x11-applications-from-within-lxd-system-containers/)
+  for discussion of the concepts here, as well as [this specific post](https://blog.simos.info/running-x11-software-in-lxd-containers/)
+  on this implementation in particular which I used (including the comments debugging)
 
 ---
 
