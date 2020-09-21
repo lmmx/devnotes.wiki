@@ -1337,6 +1337,265 @@ lxc x11ubu18 20200920223830.492 WARN     start - start.c:lxc_abort:1024 - No suc
 lxc 20200920223830.658 WARN     commands - commands.c:lxc_cmd_rsp_recv:124 - Connection reset by peer - Failed to receive response for command "get_state"
 ```
 
+The `WARN` messages can be ignored, the error arises because "Kernel does not support pidfds", but
+as [seen here](https://discuss.linuxcontainers.org/t/the-container-doesnt-start-because-there-is-an-error-in-the-logs-kernel-does-not-support-pidfds/8757)
+this too is a red herring: the real error is from the next line, about the config not working,
+and this is likely due to the Nvidia lines.
+
+```sh
+lxc delete x11ubu18
+lxc profile delete x11
+```
+
+Then edit the file `x11.profile` again, removing the lines for `nvidia.driver.capabilities` and
+`nvidia.runtime` (even if you have an NVIDIA driver, if it's causing a problem here).
+[Source](https://blog.simos.info/running-x11-software-in-lxd-containers/#comment-408546)
+
+Once again
+
+```sh
+lxc profile create x11
+cat x11.profile | lxc profile edit x11
+```
+
+and now re-running `lxc launch ubuntu:18.04 --profile default --profile x11 x11ubu18`...
+
+```STDOUT
+Creating x11ubu18
+Starting x11ubu18
+```
+
+It worked! `lxc exec x11ubu18 bash` brings up a root shell so I know I can now...
+
+```sh
+lxc exec x11ubu18 -- sudo --user ubuntu --login
+```
+
+Rather than resetting the password (but I'll do it anyway)
+
+```sh
+lxc exec x11ubu18 passwd ubuntu
+```
+
+After this, `lxc console x11ubu18` brings up the login screen, which brings you to
+the same place that the previous command (`sudo --user ubuntu --login`) took you to immediately.
+
+We can then run diagnostic commands
+
+- `glxinfo -B` all comes back OK
+- `pactl info` says "connection refused", which apparently indicates an error in `pulseaudio`
+  installation
+
+Reading more about the source and how to debug `pactl info` problems in LXD, I came across the
+[suggestion](https://discuss.linuxcontainers.org/t/proxy-device-not-connecting-to-pulseaudio-on-lxd-host/7472/3)
+to place the following lines after the `pulseaudio` line in `x11.profile`:
+
+```yaml
+    write_files:
+      - owner: root:root
+        permissions: '0644'
+        append: true
+        content: |
+          PULSE_SERVER=unix:/home/ubuntu/pulse-native
+        path: /etc/environment
+```
+
+(There's another recommendation in that thread if I need a plan B, involving splitting the profile
+up into two parts and making the pulseaudio proxy a device instead)
+
+```sh
+lxc stop x11ubu18
+lxc delete x11ubu18
+lxc profile delete x11
+lxc profile create x11
+cat x11.profile | lxc profile edit x11
+lxc launch ubuntu:18.04 --profile default --profile x11 x11ubu18
+lxc exec x11ubu18 passwd ubuntu
+lxc exec x11ubu18 -- sudo --user ubuntu --login
+glxinfo -B
+pactl info
+```
+⇣
+```STDOUT
+Connection failure: Connection terminated
+```
+
+Still no pulseaudio!
+
+The other option was two parts of the `x11.profile`:
+
+```yaml
+config:
+  environment.DISPLAY: :0
+  user.user-data: |
+    #cloud-config
+    packages:
+      - x11-apps
+      - mesa-utils
+description: GUI LXD profile
+devices:
+  X0:
+    bind: container
+    connect: unix:@/tmp/.X11-unix/X0
+    listen: unix:@/tmp/.X11-unix/X0
+    security.gid: "1000"
+    security.uid: "1000"
+    type: proxy
+  mygpu:
+    type: gpu
+name: x11
+used_by: []
+
+pa component:
+
+config:
+  raw.idmap: "both 1000 1000"
+  user.user-data: |
+    #cloud-config
+    runcmd:
+      - 'sed -i "s/; enable-shm = yes/enable-shm = no/g" /etc/pulse/client.conf'
+      - 'echo export PULSE_SERVER=unix:/tmp/.pulse-native | tee --append /home/ubuntu/.profile'
+    packages:
+      - pulseaudio
+description: pulseaudio LXD profile
+devices:
+  PASocket:
+    path: /tmp/.pulse-native
+    source: /run/user/1000/pulse/native
+    type: disk
+name: pa
+used_by:
+```
+
+I'll save this as `x11v2.profile` and run
+
+```sh
+lxc profile create x11v2
+cat x11v2.profile | lxc profile edit x11v2
+lxc launch ubuntu:18.04 --profile default --profile x11v2 x11ubu18v2
+lxc exec x11ubu18v2 passwd ubuntu
+lxc exec x11ubu18v2 -- sudo --user ubuntu --login
+glxinfo -B
+pactl info
+```
+
+...and now we have a working `pactl info` response but a broken `glxinfo -B` response!
+
+This indicates that the right answer is probably a combination of both of these profiles.
+
+Taking a more careful look, I noticed the answer actually said
+
+> Containers are launched by combining both profiles along with default. Both methods get the job
+> done, but I prefer quater’s as being more elegant.
+
+In other words, you supply all 3 of these profiles!
+
+This should work:
+
+```sh
+lxc stop --all
+lxc delete x11ubu18 x11ubu18v2
+lxc launch ubuntu:18.04 --profile default --profile x11 --profile x11v2 x11ubu18
+lxc exec x11ubu18 passwd ubuntu
+lxc exec x11ubu18 -- sudo --user ubuntu --login
+glxinfo -B
+pactl info
+```
+
+It still doesn't work... Again only the pulseaudio works. I now realise these are
+supposed to be 2 files, it's just hard to read the forum separations on my screen
+contrast... oops
+
+One more try
+
+```sh
+lxc profile delete x11
+lxc profile delete x11v2
+lxc profile create pa
+lxc profile create x11
+mv x11v2.profile x11_partial.profile
+cp x11_partial.profile pulseaudio_partial.profile
+vim *_partial.profile # split the files, save, advance/exit with `:n`/`:x`
+cat x11_partial.profile | lxc profile edit x11
+cat pulseaudio_partial.profile | lxc profile edit pa
+lxc launch ubuntu:18.04 --profile default --profile x11 --profile pa x11ubu18
+lxc exec x11ubu18 passwd ubuntu
+lxc exec x11ubu18 -- sudo --user ubuntu --login
+glxinfo -B
+pactl info
+```
+
+Again only the pulseaudio worked... I edited the last line of the pulseaudio profile
+since it looked like it needed a `[]` for the value of the `used_by` key, then remade:
+
+```sh
+lxc stop --all
+lxc delete x11ubu18
+lxc profile delete pa
+lxc profile delete x11
+lxc profile create pa
+lxc profile create x11
+cat x11_partial.profile | lxc profile edit x11
+cat pulseaudio_partial.profile | lxc profile edit pa
+lxc launch ubuntu:18.04 --profile default --profile x11 --profile pa x11ubu18
+#lxc exec x11ubu18 passwd ubuntu
+lxc exec x11ubu18 -- sudo --user ubuntu --login
+glxinfo -B
+pactl info
+```
+
+...now when I reset it to how it was before I edited the pulseaudio profile,
+`pactl info` errors (connection refused)... which shouldn't happen given the
+same input for which it worked last time! Something is amiss...
+
+- All 4 together give a working `glxinfo -B` and a "terminated" `pactl info`
+
+Now I'm going to try the `ubuntu/18.04/cloud` from the community `images:` instead...
+
+```sh
+lxc stop --all
+lxc delete x11ubu18
+lxc launch images:ubuntu/18.04/cloud --profile default --profile x11 --profile pa x11ubu18
+```
+
+which at least has the pulseaudio working!
+
+```STDOUT
+ubuntu@x11ubu18:~$ glxinfo -B
+-bash: glxinfo: command not found
+ubuntu@x11ubu18:~$ pactl info
+Server String: unix:/tmp/.pulse-native
+Library Protocol Version: 32
+Server Protocol Version: 32
+Is Local: yes
+Client Index: 18
+Tile Size: 65472
+User Name: louis
+Host Name: louis-Aspire-E1-571
+Server Name: pulseaudio
+Server Version: 11.1
+Default Sample Specification: s16le 2ch 44100Hz
+Default Channel Map: front-left,front-right
+Default Sink: alsa_output.pci-0000_00_1b.0.analog-stereo
+Default Source: alsa_input.pci-0000_00_1b.0.analog-stereo
+Cookie: 4a4f:942f
+```
+
+I then ran `sudo apt install x11-apps mesa-utils` and now the output matches
+that on the host! (But annoying I couldn't get it to work from the profile YAML)
+
+Now that it's been set up, I can run a GUI program (`xclock`) and view it as a window
+on the host machine!!! :—)
+
+Then I can install Firefox... and it works!
+
+```sh
+lxc snapshot x11ubu18 ffubu
+lxc publish x11ubu18/ffubu --alias firefox-ubuntu
+```
+
+Now this image can be used to create new containerised Firefox sessions
+
 ---
 
 - To get started, I watched Stephane Graber's [2015 talk](https://www.youtube.com/watch?v=yEr_EIZG0ZM)
