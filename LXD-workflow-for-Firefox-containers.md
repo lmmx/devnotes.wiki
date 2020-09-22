@@ -44,6 +44,8 @@ lxc snapshot ffx-mysesh paused2 # 10a: (4 rep)
 lxc publish ffx-mysesh/paused2 --alias my_stored_sesh2 # 10b: (5 rep) store snapshot as local image
 
 # else IF FINISHED: (repeat step 6) discard (stop and delete) the container instance
+lxc delete -f ffx-mysesh
+
 # but either way delete the outdated image (which was relaunched in step 7)
 lxc image delete my_stored_sesh # 11: delete the outdated image
 ```
