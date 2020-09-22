@@ -61,8 +61,10 @@ to the newly launched container (e.g. `ffx-mysesh`)
 
 ## Motivation
 
-While it requires more careful usage than simply opening a new window, this effort
-is motivated by a number of benefits obtained in this way:
+**In brief**: ‘containerised microtasking’ —- imagine you have a little thought and quickly spin up a container, “sprint” on it with full focus, spin down to an image on disk, then when you come back to it you get full focus back (no attempting to hold onto it)
+
+While it requires more careful usage than simply (lazily) opening a new window, this effort
+is motivated by a number of benefits obtained in this way, and avoiding risks/harms:
 
 - Tabs do not "cross talk", which enforces 'separation of concerns'.
   - If you need to find a tab based on its contents then you likely do not have
@@ -85,6 +87,17 @@ is motivated by a number of benefits obtained in this way:
 - Both `tmux` and X windows can be managed by `pyx-sys`.
   - If I'm careful I can integrate `pyx-sys` into this process and get steadily
     more accurate when restoring workspaces with all desired detail
+
+The main risk/harms avoided in this way are:
+
+- Single point of failure (one big beastly process)
+- Mental ‘clump’ of browser rather than distinct (individually named!) sessions
+
+The main disadvantages:
+
+- It not being ‘natural’ (it will become more so with time/practice)
+- Not having access to the host filesystem as simply from within the container
+  but this can be worked around
 
 ---
 
