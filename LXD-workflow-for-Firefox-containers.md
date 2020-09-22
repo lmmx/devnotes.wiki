@@ -85,8 +85,15 @@ is motivated by a number of benefits obtained in this way, and avoiding risks/ha
 - A `tmux` session can be run, and [TODO] restored similarly to the browser
   - `tmux-continuum` is explicitly suited to this use case
 - Both `tmux` and X windows can be managed by `pyx-sys`.
-  - If I'm careful I can integrate `pyx-sys` into this process and get steadily
-    more accurate when restoring workspaces with all desired detail
+  - Since each Firefox process is distinct to the task/workspace, it will
+    now be possible to manage these processes and the window(s) they control
+    under the `pyx-sys` X session window manager
+  - This is particularly nice as it suggests even uncontainerised applications
+    (e.g. terminals on the host) can be managed as a unit alongside browser windows
+  - Since it is possible to extract the LZ4-compressed JSON `sessionstore-backups`
+    `recovery.json` containing the session windows/tabs, it would even be possible to
+    maintain an index of the sites in a given session with a satisfying granularity
+    to a particular task
 
 The main risk/harms avoided in this way are:
 
