@@ -1596,6 +1596,12 @@ lxc publish x11ubu18/ffubu --alias firefox-ubuntu
 
 Now this image can be used to create new containerised Firefox sessions!
 
+```sh
+lxc launch firefox-ubuntu ff2 --profile default --profile pa --profile x11 ff2
+lxc exec ff2 -- sudo --user ubuntu --login
+firefox
+```
+
 Two things to note are the error about 'sandbox': this doesn't seem to be as bad as it sounds,
 firstly the AppArmor feature of LXD handles the security carefully, and secondly it seems to mean
 ([from what I read in this bug issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1559368)) that

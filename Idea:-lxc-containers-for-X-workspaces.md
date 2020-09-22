@@ -17,3 +17,6 @@ sudo apt install spice-client-gtk
 ```
 
 which installs `spicy`, the GTK+ based SPICE client tool, which allows capture of the virtual GPU.
+
+**Update** this is now implemented through `lxd` containers passing GUI through a socket to the host
+X11 server, see [[LXD GUIs]] instead.
