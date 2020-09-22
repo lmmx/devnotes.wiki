@@ -57,6 +57,37 @@ command cannot be simplified using an alias, because the container being launche
 (e.g. `my_stored_sesh`) is not adjacent in the command to the name being assigned
 to the newly launched container (e.g. `ffx-mysesh`)
 
+---
+
+## Motivation
+
+While it requires more careful usage than simply opening a new window, this effort
+is motivated by a number of benefits obtained in this way:
+
+- Tabs do not "cross talk", which enforces 'separation of concerns'.
+  - If you need to find a tab based on its contents then you likely do not have
+    a good spatial mental map of your workspaces, and they should be organised
+    by task (naming the Cinnamon desktops by task).
+- When restored, tabs will have **only** the history available to that session
+  and its predecessor(s), which gives a convenient accessibility of that small
+  domain of work. E.g. the address bar will more likely autofill to recently viewed
+  pages, and there will be less 'clutter'/irrelevant visual distraction
+- Browsers will not by default have all the logins, which can interrupt thoughtless
+  "wandering" onto social media when trying to mono-focus on a task (as will likely
+  be the case when a new task has been carried out specifically in a container).
+- Not the primary reason but not without importance either: privacy. No cookies
+  are shared between browsers and if any are stored in an image long term, then
+  they may expire by the time the image is relaunched.
+- A `README` can be placed in the container, which the browser will have access to
+  along with the `gnome-terminal`.
+- A `tmux` session can be run, and [TODO] restored similarly to the browser
+  - `tmux-continuum` is explicitly suited to this use case
+- Both `tmux` and X windows can be managed by `pyx-sys`.
+  - If I'm careful I can integrate `pyx-sys` into this process and get steadily
+    more accurate when restoring workspaces with all desired detail
+
+---
+
 The two `lxc` aliases which can be made to assist [and used in the code demo above] are:
 
 - `kindle`
