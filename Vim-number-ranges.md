@@ -1,7 +1,7 @@
 Number ranges can be inserted with `put` ([via](https://vim.fandom.com/wiki/Making_a_list_of_numbers))
 
 ```sh
-:put =rage(11,15)
+:put =range(11,15)
 ```
 
 A specific line can be specified by `call`ing the `append` function:
