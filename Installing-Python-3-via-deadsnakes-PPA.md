@@ -69,7 +69,7 @@ apt search python3.9
 This brings up 20 results (whereas running it on my host system brings up none!), the
 exact match for which is:
 
-> python3.9/bionic 3.9.0~rc2-1+bionic1 amd64
+> python3.9/bionic,now 3.9.0-1+bionic1 amd64 [installed]
 > Interactive high-level object-oriented language (version 3.9)
 
 - The other packages are development/debugging packages etc.
@@ -79,34 +79,6 @@ So now, within the container:
 ```sh
 sudo apt install python3.9
 ```
-⇣
-```STDOUT
-sudo apt install python3.9
-Reading package lists... Done
-Building dependency tree       
-Reading state information... Done
-The following additional packages will be installed:
-  libpython3.9-minimal libpython3.9-stdlib python3.9-minimal
-Suggested packages:
-  python3.9-venv python3.9-doc binutils binfmt-support
-The following NEW packages will be installed:
-  libpython3.9-minimal libpython3.9-stdlib python3.9 python3.9-minimal
-0 upgraded, 4 newly installed, 0 to remove and 1 not upgraded.
-Need to get 4688 kB of archives.
-After this operation, 19.2 MB of additional disk space will be used.
-Do you want to continue? [Y/n] Y
-Get:1 http://ppa.launchpad.net/deadsnakes/ppa/ubuntu bionic/main amd64 libpython3.9-minimal amd64
-3.9.0~rc2-1+bionic1 [783 kB]
-Get:2 http://ppa.launchpad.net/deadsnakes/ppa/ubuntu bionic/main amd64 python3.9-minimal amd64
-3.9.0~rc2-1+bionic1 [1796 kB]
-Get:3 http://ppa.launchpad.net/deadsnakes/ppa/ubuntu bionic/main amd64 libpython3.9-stdlib amd64
-3.9.0~rc2-1+bionic1 [1655 kB]
-Get:4 http://ppa.launchpad.net/deadsnakes/ppa/ubuntu bionic/main amd64 python3.9 amd64
-3.9.0~rc2-1+bionic1 [453 kB]
-Fetched 4688 kB in 2s (2398 kB/s) 
-```
-
-Note that we asked for `python3.9` and we got `python3.9-minimal` too!
 
 We can run `python3.9` now:
 
@@ -115,10 +87,9 @@ python3.9
 ```
 ⇣
 ```STDOUT
-Python 3.9.0rc2 (default, Oct  2 2020, 20:06:18) 
+Python 3.9.0 (default, Oct  5 2020, 19:47:55) 
 [GCC 7.5.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
->>> 
 ```
 
 and we're set.
