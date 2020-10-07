@@ -64,6 +64,9 @@ to use the 'enforce HTTPS' setting in GitHub Pages for the custom subdomain.
 I am currently waiting for these DNS settings to 'propagate', which I can
 observe using a DNS lookup utility.
 
+- There is an online equivalent at
+  [dnschecker.org](https://dnschecker.org/all-dns-records-of-domain.php?query=spin.systems&rtype=ANY)
+
 The advice given about wildcard domains appears to implicitly only refer to
 `A` records:
 
