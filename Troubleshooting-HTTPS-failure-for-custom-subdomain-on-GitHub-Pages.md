@@ -81,6 +81,25 @@ wildcard `A` records... (I'm pretty certain I have this correct!)
 - Aside: does this mean you could make a 'social network' of GitHub Pages sites using a
   wildcard `A` record? :—o Probably of some form...
 
+After waiting for a while and searching the web, I reconsidered what I was doing and
+why I might not be seeing any DNS propagation (when the other changes propagated quite quickly).
+I think that in fact, the reason that I don't see the `CAA` record is because I set it
+to apply to `*.spin.systems`, i.e. the wildcard subdomain, yet I checked the DNS records
+of the apex domain (which would not match the wildcard pattern).
+
+On this hunch (and not seeing it appear for `conf.spin.systems` either, I came across
+[this Q&A](https://serverfault.com/questions/972720/can-i-create-a-caa-record-for-all-sub-domains)
+which mentions something important I didn't know:
+
+> CAA records are inherited by subdomains - you do not need to publish them under subdomains
+
+Therefore if I place a CAA record on the `spin.systems` domain (i.e. change the `name` of the CAA
+record to just `spin.systems` without the `*.` before it) I should expect it to be inherited
+by all subdomains.
+
+GoDaddy's docs recommend waiting for up to 48 hours for changes to register. (Presumably other
+DNS records can be added in this time, as long as the `CAA` is not modified).
+
 ## Querying DNS records with a DNS lookup utility
 
 The 2 options for DNS lookup on Linux are `host` and `dig`. I recommend
