@@ -61,7 +61,8 @@ Custom subdomains are able to acquire HTTPS certification through CAA
 records as mentioned above, which I presume will then permit you
 to use the 'enforce HTTPS' setting in GitHub Pages for the custom subdomain.
 
-Apparently CAA was “a new mechanism” as of 2017 ([via](https://scotthelme.co.uk/certificate-authority-authorization/))
+Apparently CAA was “a new mechanism” as of 2017 ([via](https://scotthelme.co.uk/certificate-authority-authorization/)). Wikipedia [states](https://en.wikipedia.org/wiki/DNS_Certification_Authority_Authorization)
+it was introduced in September 2017.
 
 I am currently waiting for these DNS settings to 'propagate', which I can
 observe using a DNS lookup utility.
