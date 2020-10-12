@@ -43,14 +43,16 @@ CAA](https://twitter.com/hanno/status/770926990547451905),
 and by 2018 [they did](https://twitter.com/4n68r/status/1009272653910347781)
 (providing the domain registrar supports managing CAA records).
 
-- My host is _GoDaddy_, and for all my criticisms of them, DNS
-  is one thing they do allow you to customise through the web interface.
-  - Name: `*.spin.systems`
-  - Flags: `0`
-  - Tag: `issuewild`
-  - Value: `letsencrypt.org`
-  - TTL: `Custom`
-    - Seconds: `600` (this is the minimum permitted, i.e. to refresh this record ASAP)
+The `CAA` record should be entered as follows for my domain provider (GoDaddy):
+- Name: `@`
+- Flags: `128`
+- Tag: `issue`
+- Value: `letsencrypt.org`
+- TTL: `Custom`
+  - Seconds: `600` (this is the minimum permitted, i.e. to refresh this record ASAP)
+
+See [this guide](https://documentation.solarwindsmsp.com/remote-management/helpcontents/update_caa.htm)
+for more info (specific to _GoDaddy_).
 
 I probably last tried to set up DNS subdomain records properly in 2016, but didn't
 manage to get them HTTPS certificated, and probably around 2018
@@ -81,27 +83,10 @@ This statement only makes sense if interpreted as being about DNS `A` records. W
 But then they wouldn't be able to actually set up the redirect for the subdomain without
 wildcard `A` records... (I'm pretty certain I have this correct!)
 
-- Aside: does this mean you could make a 'social network' of GitHub Pages sites using a
-  wildcard `A` record? :—o Probably of some form...
-
-After waiting for a while and searching the web, I reconsidered what I was doing and
-why I might not be seeing any DNS propagation (when the other changes propagated quite quickly).
-I think that in fact, the reason that I don't see the `CAA` record is because I set it
-to apply to `*.spin.systems`, i.e. the wildcard subdomain, yet I checked the DNS records
-of the apex domain (which would not match the wildcard pattern).
-
-On this hunch (and not seeing it appear for `conf.spin.systems` either, I came across
 [this Q&A](https://serverfault.com/questions/972720/can-i-create-a-caa-record-for-all-sub-domains)
-which mentions something important I didn't know:
+mentions:
 
 > CAA records are inherited by subdomains - you do not need to publish them under subdomains
-
-Therefore if I place a CAA record on the `spin.systems` domain (i.e. change the `name` of the CAA
-record to just `spin.systems` without the `*.` before it) I should expect it to be inherited
-by all subdomains.
-
-GoDaddy's docs recommend waiting for up to 48 hours for changes to register. (Presumably other
-DNS records can be added in this time, as long as the `CAA` is not modified).
 
 ## Querying DNS records with a DNS lookup utility
 
@@ -127,10 +112,10 @@ Trying "spin.systems"
 Using domain server:
 Name: 8.8.8.8
 Address: 8.8.8.8#53
-Aliases: 
+Aliases:
 
-;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 45912
-;; flags: qr rd ra; QUERY: 1, ANSWER: 9, AUTHORITY: 0, ADDITIONAL: 0
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62860
+;; flags: qr rd ra; QUERY: 1, ANSWER: 11, AUTHORITY: 0, ADDITIONAL: 0
 
 ;; QUESTION SECTION:
 ;spin.systems.                  IN      ANY
@@ -142,17 +127,17 @@ spin.systems.           599     IN      A       185.199.110.153
 spin.systems.           599     IN      A       185.199.111.153
 spin.systems.           3599    IN      NS      ns05.domaincontrol.com.
 spin.systems.           3599    IN      NS      ns06.domaincontrol.com.
-spin.systems.           599     IN      SOA     ns05.domaincontrol.com. dns.jomax.net. 2020100732 28800 7200 604800 600
+spin.systems.           599     IN      SOA     ns05.domaincontrol.com. dns.jomax.net. 2020101213 28800 7200 604800 600
 spin.systems.           3599    IN      MX      10 mailstore1.secureserver.net.
 spin.systems.           3599    IN      MX      0 smtp.secureserver.net.
+spin.systems.           599     IN      CAA     128 issue "letsencrypt.org"
+spin.systems.           599     IN      CAA     128 issuewild "letsencrypt.org"
 
-Received 259 bytes from 8.8.8.8#53 in 60 ms
+Received 331 bytes from 8.8.8.8#53 in 53 ms
 ```
 
 - This `8.8.8.8` server address is for Google's nameserver, which is often used
   (but I don't suggest you pass all traffic through there).
-- Note that at the time of writing the `CAA` record isn't listed, i.e. it hasn't
-  "propagated" out of the domain host [GoDaddy] to the nameserver [in this case Google]
 
 The `dig` equivalent is more complicated:
 
@@ -167,3 +152,67 @@ dig @8.8.8.8 +nocmd spin.systems any +multiline +noall +answer
 ```
 
 You can see why I prefer `host`!
+
+---
+
+## Other links
+
+- [CAA Mandated by CA/Browser
+  Forum](https://blog.qualys.com/product-tech/2017/03/13/caa-mandated-by-cabrowser-forum)
+  (13/03/2017)
+
+A news item which mentions that the role of the 'flag bit' (which I had been setting
+as 0, which is the default value) is to indicate "the directive use is considered critical and must
+be followed" and gives the example as:
+
+```
+example.org. CAA 128 issue "letsencrypt.org"
+```
+
+This value of 128 being known as the 'critical bit'.
+
+- [The Easy Guide to Making Your GitHub Pages Site
+  HTTPS](https://winstonkotzan.com/blog/2019/04/09/the-easy-guide-to-making-your-github-pages-site-https.html)
+  by Winston Kotzan (04/09/2019)
+
+A guide which mentions setting up GitHub Pages site with a CAA record, but querying this site
+shows the flag bit is set to `0`.
+
+Examples [here](https://github.com/letsencrypt/boulder/issues/2245) are given of:
+
+```
+example.com. CAA 128 issue "letsencrypt.org"
+example.com. CAA 128 issuewild "letsencrypt.org"
+```
+
+
+## Setting up certificates manually
+
+`certbot` can be used to set up a manual certification for a domain you control,
+without access to the webserver hosting it.
+
+- [via](https://certbot.eff.org/docs/using.html#manual)
+
+```sh
+sudo snap install --classic certbot
+sudo certbot certonly --manual --preferred-challenges dns
+```
+
+This in itself does not seem to affect GitHub's checkbox for HTTPS enforcement however
+(GitHub could in theory check with the CA, LetsEncrypt, for any certificates which
+could be provided, but it doesn't), and GitHub does not offer you the option to supply
+a certificate manually (so even though it was generated, it is useless and may as well
+be deleted).
+
+## Not possible to get HTTPS certificates for both apex domain and subdomain for custom domain
+
+The long and short of
+[this](https://github.community/t/does-github-pages-support-https-for-www-and-subdomains/10360/43)
+thread on the GitHub Community support forum seems to be that it is not possible to
+generate multiple SSL certificates, and perhaps this affects subdomains which are
+separately served static sites too.
+
+It is
+[mentioned](https://github.community/t/does-github-pages-support-https-for-www-and-subdomains/10360/54?u=lmmx)
+on this forum thread that GitLab Pages can be used instead of GitHub Pages, and will
+even mirror a site directly from GitHub.
