@@ -4,34 +4,16 @@ GitHub Pages allows you to set a custom subdomain by
 either entering it into the web form or (equivalently)
 modifying the CNAME record.
 
-For instance, my site at `spin.systems` is the custom
-apex domain from `github.com/spin-systems/spin-systems.github.io`.
+- e.g. `spin.systems` is the custom apex domain
+  from `github.com/spin-systems/spin-systems.github.io`.
 
-The GitHub guide to setting this up formerly advised to
-use domain forwarding (302 with a mask) but this now
-appears to have been modified, and now the guidance is
-only to set up 4 different DNS `A` records:
+This can be set up simply by adding DNS `A` records: `185.199.108.153`,
+`185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+(see: step 4 of ["Configuring an apex domain"](https://docs.github.com/en/free-pro-team@latest/github/working-with-github-pages/managing-a-custom-domain-for-your-github-pages-site#configuring-an-apex-domain))
 
-```
-185.199.108.153
-185.199.109.153
-185.199.110.153
-185.199.111.153
-```
-
-- source: step 4 of section
-  ["Configuring an apex domain"](https://docs.github.com/en/free-pro-team@latest/github/working-with-github-pages/managing-a-custom-domain-for-your-github-pages-site#configuring-an-apex-domain)
-  on the page _"Managing a custom domain for your GitHub Pages site"_.
-
-Previously (as I recall) you were only asked to set up 1 `A` record.
-
-With this, my apex domain `spin.systems` was able to acquire HTTPS
-enforcement — GitHub provides this through LetsEncrypt, and it
-"worked out of the box" for the apex domain.
-
-- Step 8 of the docs simply says "It can take up to 24 hours before this
-  option is available." i.e. the `A` records will suffice to acquire the
-  HTTPS option.
+With this, my apex domain `spin.systems` was automatically set to HTTPS
+enforcement — GitHub provides SSL certificates through the Certificate
+Authority [CA] LetsEncrypt, working "out of the box" for the apex domain.
 
 ## HTTPS on GitHub Pages for a custom subdomain
 
