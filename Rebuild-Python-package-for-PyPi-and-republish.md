@@ -12,3 +12,8 @@ python3 -m twine upload dist/*
 ```
 
 Source: https://packaging.python.org/tutorials/packaging-projects/
+
+Also note:
+- an API token may be generated,
+- ...and that API token may be saved with `keyring` (another Python module),
+  preventing you from having to re-enter your credentials each time you reupload
