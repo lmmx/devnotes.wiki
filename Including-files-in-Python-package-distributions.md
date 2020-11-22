@@ -42,3 +42,20 @@ to the `pyproject.toml` file,
 ```
 
 (I don't think you even need to put anything inside it)
+
+Additionally, I followed the instructions to add the build requirements,
+as when run with just the above, there was still no inclusion of the desired files
+(in fact it turned out I didn't have `setuptools_scm` installed, so it was just
+silently skipping that when reading `pyproject.toml`)
+
+The full `pyproject.toml` then looks like:
+
+```toml
+[build-system]
+requires = ["setuptools>=42", "wheel", "setuptools_scm[toml]>=3.4"]
+
+[tool.setuptools_scm]
+```
+
+(Note that the "legacy" script includes `setup_requires` argument to `setuptools.setup` which
+is mentioned in the Twitter thread above as deprecated/bad practice)
