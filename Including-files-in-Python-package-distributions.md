@@ -30,3 +30,15 @@ access](https://twitter.com/codewithanthony/status/1321120085201752065) among ot
 details which I haven't fully followed)
 
 - Pretty wild example of a `setup.py` using `setuptools_scm`: https://github.com/yeatmanlab/pyAFQ/blob/master/setup.py#L62 (again via Twitter)
+
+As can be seen in the README of `setuptools_scm`, there was a recent feature added
+which allows you to set the important parameters in `pyproject.toml` (a config file
+you often see in Python packages). As of November 2019, setuptools version 42, you
+can trigger version inference (automated version numbering) by just adding a section
+to the `pyproject.toml` file,
+
+```toml
+[tool.setuptools_scm]
+```
+
+(I don't think you even need to put anything inside it)
