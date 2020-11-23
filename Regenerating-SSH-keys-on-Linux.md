@@ -17,4 +17,4 @@ ED25519 not RSA ("more secure and performant")
 
 - Docs: [GitLab and SSH keys](https://docs.gitlab.com/ee/ssh/)
 - Guide: [Create and add your SSH key pair](https://docs.gitlab.com/ee/gitlab-basics/create-your-ssh-keys.html)
-  - Docs: [Generating a new SSH key pair](Generating a new SSH key pair)
+  - Docs: [Generating a new SSH key pair](https://docs.gitlab.com/ee/ssh/#generating-a-new-ssh-key-pair)
