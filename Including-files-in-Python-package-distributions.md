@@ -109,12 +109,12 @@ to be is a callable returning a blank string, not just a blank string. This coul
 local_scheme = lambda version: ""
 ```
 
-...and yep, now this builds!
+...but the TOML format isn't actually Python, it's just meant to be used for strings, integers etc.
 
-Unfortunately, I'd already uploaded the package as version 0.0.7 (because I thought it was funny),
-so I now won't be able to upload it unless I figure out how to increment...
+To my understanding, this means you cannot use `pyproject.toml` to achieve the desired result here
+(besides which `version_scheme` also needs to be set with a less trivial function, as shown below).
 
-In conclusion, the relevant parts of `setup.py` should be:
+In conclusion (for now), the relevant parts of `setup.py` should be:
 
 ```py
 from setuptools import setup, find_packages
@@ -185,3 +185,54 @@ which (like `setuptools_scm`) "aims to include files from version control".
 
 And with that, `pip` now installs from PyPi with the data files I was wanting, without needing to specify
 them in a `MANIFEST.in`.
+
+---
+
+In conclusion, the `setup.py` call to `setuptools.setup` should include all of the following
+arguments (plus the standard ones):
+
+```sh
+setup(
+    ...
+    include_package_data=True,
+    use_scm_version={
+        "version_scheme": version_scheme,
+        "local_scheme": local_scheme,
+    },
+    setup_requires=["setuptools_scm"],
+    install_requires=reqs,
+    ...
+)
+```
+
+...and with that, `pip install` will give a working package, complete with all version-controlled
+data files, without needing to manually include them into a `MANIFEST.in`
+
+- A nice example of using `MANIFEST.in` can be found in Oxford Nanopore's `bonito`
+  [here](https://github.com/nanoporetech/bonito/blob/master/MANIFEST.in)
+  - I think one purpose is to avoid shipping the demo notebooks, which aren't included
+    in the manifest, but are in the repository.
+  - This library also has nice examples of a package that specifies commands to download
+    data (in this case the most recent version of a statistical model)
+    - See also spaCy's implementation which [gets quite complicated](https://github.com/explosion/spaCy/blob/master/setup.py)
+      as it includes extension modules, but finishes with a `setup` call. Here
+      there is also [a `MANIFEST.in`](https://github.com/explosion/spaCy/blob/master/MANIFEST.in)
+      (as well as [a `setup.cfg`](https://github.com/explosion/spaCy/blob/master/setup.cfg)
+      and [a `pyproject.toml`](https://github.com/explosion/spaCy/blob/master/pyproject.toml))
+
+Note that for projects which should be handled more strictly, it would be possible to
+remove the prerelease (`dev`) micro version part processing function and solely
+base the version on the tagged version number.
+
+- This would mean that a new tag would be required for version incrementation
+  - Since git commit hash would no longer be
+    incrementing the micro part, it would not advance with each git commit
+  - Instead you would need to explicitly run `git tag` to increment, which is more precise
+  - Also it would not leave gaps between version numbers like the commit hash based method
+  - Each tagged release would be more meaningful if it contained multiple commits
+    - In this case the project is entirely for dev purposes, and `pip install` requires
+      `--pre` to install pre-release versions hence stripping them out of the micro part
+- To be clear, this would mean that a new version could not be uploaded to PyPi
+  without performing `git tag`, which is not that much different to having to
+  manually write in the version number into the `setup.py` file each time,
+  which was pretty much why I decided to use auto-versioning in the first place...
