@@ -164,3 +164,5 @@ git push origin v1.0
 
 Note that this does not involve a commit, it only sends the tags to GitHub (which then shows up
 under "releases").
+
+(Note that you don't need to do anything further, the tag will serve as the release).
