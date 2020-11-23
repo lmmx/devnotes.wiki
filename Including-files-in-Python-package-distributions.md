@@ -178,3 +178,10 @@ under "releases").
 Unfortunately, as was noted at the start in the comment on StackOverflow, this solution will only
 work for sdist and not for bdist. This is not seen when running `setup.py` but is seen when
 running `pip install` (retrieving the binary wheel made as `bdist`)
+
+The solution here is mentioned in the same Q&A ([here](https://stackoverflow.com/a/13783919/2668831)),
+to also add `include_package_data=True` in the arguments to `setup.py`,
+which (like `setuptools_scm`) "aims to include files from version control".
+
+And with that, `pip` now installs from PyPi with the data files I was wanting, without needing to specify
+them in a `MANIFEST.in`.
