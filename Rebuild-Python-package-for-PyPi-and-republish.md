@@ -102,3 +102,34 @@ These `tag_new_release` functions must be seen as "bump release" functions, but 
 it is possible to [mistakenly] run them more than once, as the `push` would be rejected,
 as the tag would already exist. In fact, creating the `git tag` itself would probably fail
 due to the tag already existing.
+
+In the spirit of making it completely foolproof then, some all-in-one convenience functions:
+
+```sh
+function retag_republish_micro() {
+        tag_new_release_micro "$@"
+        pypi_republish
+}
+
+function retag_republish_minor() {
+        tag_new_release_minor "$@"
+        pypi_republish
+}
+
+function retag_republish_major() {
+        tag_new_release_major "$@"
+        pypi_republish
+}
+```
+
+Finito!
+
+So the next time I've committed **and pushed** my changes, and want to update GitHub and PyPi,
+I'll just run:
+
+```sh
+retag_republish_micro "Hello world I'm a new tag annotation"
+```
+
+...and I'll get a new tagged release with the micro part of the version bumped, both on GitHub
+and PyPi. Simples.
