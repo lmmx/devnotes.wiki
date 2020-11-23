@@ -3,7 +3,15 @@ Including files in a distributed Python source requires manually specifying them
 See: "including files in source distributions with `MANIFEST.in`
 https://packaging.python.org/guides/using-manifest-in/
 
-There's some discussion here: https://stackoverflow.com/questions/24727709/do-python-projects-need-a-manifest-in-and-what-should-be-in-it
+There's some discussion here:
+- ["Do Python projects need a `MANIFEST.in` and what should be in it?"](https://stackoverflow.com/questions/24727709/do-python-projects-need-a-manifest-in-and-what-should-be-in-it)
+- ["How to include package data with setuptools/distutils?"](https://stackoverflow.com/questions/7522250/how-to-include-package-data-with-setuptools-distutils/14159430)
+  - I found the first comment on the accepted answer helpful:
+
+  > I have been researching this issue for the past hour and have been trying many approaches. As you
+  > say, `package_data` works for `bdist` and not `sdist`. However, `MANIFEST.in` works for `sdist`, but not for
+  > `bdist`! Therefore, the best I have been able to come up with is to include both `package_data` and
+  > `MANIFEST.in` in order to accommodate both `bdist` and `sdist`.
 
 As demonstrated by Anthony Sottile in [this video](https://www.youtube.com/watch?v=bfyIrX4_yL8) you can also use the `package_data` argument to `setuptools.setup` (or `distutils.core.setup`, equivalently)
 
@@ -166,3 +174,7 @@ Note that this does not involve a commit, it only sends the tags to GitHub (whic
 under "releases").
 
 (Note that you don't need to do anything further, the tag will serve as the release).
+
+Unfortunately, as was noted at the start in the comment on StackOverflow, this solution will only
+work for sdist and not for bdist. This is not seen when running `setup.py` but is seen when
+running `pip install` (retrieving the binary wheel made as `bdist`)
