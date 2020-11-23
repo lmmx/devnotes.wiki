@@ -59,3 +59,108 @@ requires = ["setuptools>=42", "wheel", "setuptools_scm[toml]>=3.4"]
 
 (Note that the "legacy" script includes `setup_requires` argument to `setuptools.setup` which
 is mentioned in the Twitter thread above as deprecated/bad practice)
+
+...however when this is uploaded to PyPi it is rejected!
+
+```
+HTTPError: 400 Bad Request from https://upload.pypi.org/legacy/
+'0.1.dev47+gf1906f5.d20201122' is an invalid value for Version. Error: Can't use PEP 440 local
+versions. See https://packaging.python.org/specifications/core-metadata for more information.
+```
+
+(Note that this was visible from the name of the tar file in `dist/`, I just didn't think that
+there'd be a problem so ignored its weird filename)
+
+The advice in the top search result
+[here](https://mixstersite.wordpress.com/2019/12/31/setuptools-with-testpypi-error-invalid-version-pep-440/) is
+
+```sh
+def local_scheme(version):
+    return ""
+ 
+setup(
+    use_scm_version={"local_scheme": local_scheme},
+)
+```
+
+However as mentioned above, we're avoiding setting this parameter, and instead
+supplying it via `pyproject.toml`. That means that in the section `[tool.setuptools_scm]`
+we need to add something equivalent like:
+
+```toml
+[tool.setuptools_scm]
+local_scheme = ""
+```
+
+...but as could've been guessed from looking at this carefully, what `local_scheme` actually needs
+to be is a callable returning a blank string, not just a blank string. This could be achieved with a
+`lambda` function if the `toml` will allow that...
+
+```toml
+[tool.setuptools_scm]
+local_scheme = lambda version: ""
+```
+
+...and yep, now this builds!
+
+Unfortunately, I'd already uploaded the package as version 0.0.7 (because I thought it was funny),
+so I now won't be able to upload it unless I figure out how to increment...
+
+In conclusion, the relevant parts of `setup.py` should be:
+
+```py
+from setuptools import setup, find_packages
+
+def local_scheme(version):
+    return ""
+
+def version_scheme(version):
+    v = ".".join([version.tag.base_version, str(version.distance)])
+    return v
+
+setup(
+    ...
+    use_scm_version={
+        "version_scheme": version_scheme,
+        "local_scheme": local_scheme,
+    },
+    setup_requires=["setuptools_scm"],
+    ...
+)
+```
+
+This will mean that every git commit you do will become a hash: this means that unless you
+ensure that every commit happens alongside a `twine` upload, there will be gaps in the version
+numbering history.
+
+To release a version now requires tagging a git release, and because of the way this was set up
+you need to make sure to just tag a major and a minor (as the micro is appended by
+`setuptools_scm`), e.g.:
+
+```sh
+git tag -a v1.0 -m "Releasing version v1.0"
+```
+
+- `-a` stands for annotation, i.e. the label of the tagged release
+- `-m` stands for message, i.e. the description accompanying it (like a commit message)
+
+Now when we run `python3 setup.py --version` we get `1.0.0` (the major and minor from the tag,
+and the micro from the `version.distance` i.e. it is the 0'th commit since the release).
+
+As I understand it then, you must build the package before you commit it, as otherwise the
+hash will increment. So first build and upload, then git commit, then push the tags
+
+Warning: it is [not recommended](https://stackoverflow.com/a/5195913/2668831) to use 
+
+```sh
+git push origin --tags
+```
+
+instead you should provide the name of the tag, so in this case
+
+```sh
+git push origin v1.0
+```
+
+Note that this does not involve a commit, it only sends the tags to GitHub (which then shows up
+under "releases").

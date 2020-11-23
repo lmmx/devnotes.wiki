@@ -13,6 +13,12 @@ python3 -m twine upload dist/*
 
 Source: https://packaging.python.org/tutorials/packaging-projects/
 
+As a convenient one-liner, that first part is:
+
+```sh
+EGG_INFO=$(find ./ -iname "*.egg-info"); if [ -d "$EGG_INFO" ]; then rm -rf "$EGG_INFO"; fi; rm -rf build/ dist/;
+```
+
 Also note:
 - an API token may be generated ([see here](https://pypi.org/help/#apitoken))
 - ...and that API token may be saved with `keyring` (another Python module),
