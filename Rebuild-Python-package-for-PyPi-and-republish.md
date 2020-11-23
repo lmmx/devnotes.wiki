@@ -87,3 +87,18 @@ function pypi_republish {
         python3 -m twine upload dist/*
 }
 ```
+
+---
+
+It's important here to note that the call to `setup.py` is now within the `pypi_republish` step
+itself, and as such *may fall behind* which was not the case when the version was being obtained
+interactively from a call to `python setup.py --version`.
+
+Specifically, the version stored in `version.py` will fall behind immediately after `git tag` is
+run. I don't see this as likely to cause any misunderstanding, however it would be possible to
+avoid this by not writing the version to file and solely obtaining it interactively.
+
+These `tag_new_release` functions must be seen as "bump release" functions, but I don't think
+it is possible to [mistakenly] run them more than once, as the `push` would be rejected,
+as the tag would already exist. In fact, creating the `git tag` itself would probably fail
+due to the tag already existing.
