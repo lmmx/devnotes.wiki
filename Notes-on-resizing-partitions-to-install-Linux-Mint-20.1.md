@@ -28,3 +28,5 @@ Among everything else, the installer will run `update-grub`
 Eventually it will let you restart then show a splash screen and tell you to remove the installation medium (i.e. live USB)
 
 - It should then have added Linux Mint to the other OS’s in a dual boot grub config and then if you have a timeout it’ll select the default (probably Mint, at the top of the menu) which then boots!
+
+For graphics setup (if you see “Check your video drivers”), next see [[Linux Mint 20.1 graphics driver setup]]
