@@ -49,3 +49,13 @@ NB [the Arch installation wiki](https://wiki.archlinux.org/index.php/GRUB#Instal
   - (remove your live USB when running the `grub-install` step above)
   - the error was `grub-probe: error: cannot find a GRUB drive for /dev/sdc1. Check your device.map`
     - (N.B. grub2 doesn’t actually use a device.map any more, it doesn’t exist under `/boot/grub/`)
+
+## Further troubleshooting
+
+After doing this, if you still don’t see grub it may be due to the defaults: to inspect your settings, open the text file `/etc/default/grub` and compare the values configured there to the docs from `info -f grub -n 'Simple configuration'`
+
+- I’ve come across `GRUB_TIMEOUT_STYLE=hidden` which will change the timeout setting from “how long to wait before closing grub and booting the default” to “how long to wait for the `Esc` key to be pressed to show the grub boot menu”. When this is used in combination with `GRUB_TIMEOUT=0` it means that there is an immediate selection of the default (`GRUB_DEFAULT=0` will make this default the 0’th i.e. first item in the list)
+- If you’re trying to catch grub in a short time frame you may want to add `GRUB_INIT_TUNE="480 440 1"` to get a beep at grub start
+- As the header comment says in `/etc/default/grub`:
+
+> If you change this file, run `update-grub` afterwards to update `/boot/grub/grub.cfg`
