@@ -15,3 +15,10 @@ Upon re-entering the Linux Mint 20.1 installation wizard ISO from the live USB, 
   - Keep the default “Device for boot loader installation” which will be to the main disk (rather than selecting a partition on that disk), this will mean that the bootloader will have options for all OS partitions [rather than just the Mint one if you were to choose the new Mint partition]
 - When you click ‘install now’ it will declare it is about to format the swap partition it detected from your other OS
   - This is not destructive (if you’ve hibernated your other OS somehow er... go switch it off) and the new Mint installation will just share it: [this is fine to do](https://forums.linuxmint.com/viewtopic.php?t=282306)
+
+Clicking ‘install now’ will **not** begin the installation, it will just proceed:
+
+- Time zone/location selection
+- Entering your personal details (name, password) and deciding whether to encrypt your home folder (you should do this or encrypt your entire disk)
+  - Note that home folder encryption will create `700` permissions which you should be wary of if you serve `
+/www/` or things like that
