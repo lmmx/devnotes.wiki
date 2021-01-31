@@ -22,11 +22,11 @@ This will run the 'trial CD' of a Linux Mint operating system, with access to a 
 From the terminal:
 
 * `sudo mkdir /mnt/boot`
-* `sudo mount /dev/sda6 /mnt`
-* `sudo mount /dev/sda3 /mnt/boot`
+* `sudo mount /dev/nvme0n1p3 /mnt`
+* `sudo mount /dev/nvme0n1p1 /mnt/boot`
 * `for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /mnt$i; done`
 * `sudo chroot /mnt`
-* `grub-install --target=x86_64-efi --efi-directory=/boot/efi /dev/sda`
+* `grub-install --target=x86_64-efi --efi-directory=/boot/efi /dev/nvme0n1`
 
 > If you receive any errors (use man pages/Google to resolve them), next time ensure to run `grub-install` using the `--recheck` flag, which deletes a 'device map' (see full workflow explanation [here](http://ubuntuforums.org/showthread.php?t=1692144))
 
