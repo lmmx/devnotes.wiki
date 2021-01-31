@@ -30,3 +30,10 @@ Eventually it will let you restart then show a splash screen and tell you to rem
 - It should then have added Linux Mint to the other OS’s in a dual boot grub config and then if you have a timeout it’ll select the default (probably Mint, at the top of the menu) which then boots!
 
 For graphics setup (if you see “Check your video drivers”), next see [[Linux Mint 20.1 graphics driver setup]]
+
+—--
+
+More useful commands:
+
+- `sudo blkid`
+- `lspci -k | grep -EA3 'Net|Wi-fi' (or grep other things to check other drivers e.g. 'VGA|3D|Display' for video drivers)
