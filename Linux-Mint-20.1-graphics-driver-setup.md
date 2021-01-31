@@ -6,6 +6,8 @@ After installing Mint, if you have an unsupported graphics card (e.g. NVIDIA) yo
 >
 > You may experience poor performance and high CPU usage
 
+If you want to exit, you can access it again from the menu by searching “driver manager”
+
 There are two options:
 
 - [ ] `nvidia-driver-460` (recommended)
