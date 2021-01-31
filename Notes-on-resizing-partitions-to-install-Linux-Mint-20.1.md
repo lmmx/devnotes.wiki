@@ -21,4 +21,4 @@ Clicking ‘install now’ will **not** begin the installation, it will just pro
 - Time zone/location selection
 - Entering your personal details (name, password) and deciding whether to encrypt your home folder (you should do this or encrypt your entire disk)
   - Note that home folder encryption will create `700` permissions which you should be wary of if you serve `
-/www/` or things like that
+~/www/` or things like that
