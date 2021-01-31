@@ -44,3 +44,8 @@ All done. You may want to have a look at the results with `ls /boot/efi` before 
 3. Third attempt adding `mkdir /mnt/boot` ([via](http://ubuntuforums.org/showthread.php?t=1581099))
 
 NB [the Arch installation wiki](https://wiki.archlinux.org/index.php/GRUB#Installation_2) goes into the details of the flags (such as `grub-install`'s `--efi-directory`, without which I received an error "cannot find EFI directory"). However, the wiki implies this flag should be `/boot`, whereas it is specified explicitly in [this](https://bbs.archlinux.org/viewtopic.php?id=173187) Arch user thread as `/boot/efi`
+
+- Side note: I ran the _Startup Disk Creator_ tool in Ubuntu to make a Mint boot live USB, and while running `grub-install` the installer was erroring due to trying to include this live USB in the grub config!
+  - (remove your live USB when running the `grub-install` step above)
+  - the error was `grub-probe: error: cannot find a GRUB drive for /dev/sdc1. Check your device.map`
+    - (N.B. grub2 doesn’t actually use a device.map any more, it doesn’t exist under `/boot/grub/`)
