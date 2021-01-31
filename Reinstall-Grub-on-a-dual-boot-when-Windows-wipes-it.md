@@ -15,9 +15,9 @@ This will run the 'trial CD' of a Linux Mint operating system, with access to a 
 > In general only view this as a guide, see [the Ubuntu help page](https://help.ubuntu.com/community/Grub2/Installing)
 
 **Edit** 2021:
-* my OS disk is `/dev/nvme0n1`
-* Linux system partition is now `nvme0n1p3`
-* boot partition is `nvme0n1p1`
+* my OS disk is `/dev/nvme0n1` (replaces /dev/sda)
+* Linux system partition is now `nvme0n1p3` (replaced `sda6`)
+* boot partition is `nvme0n1p1` (replaces `sda3`)
 
 From the terminal:
 
