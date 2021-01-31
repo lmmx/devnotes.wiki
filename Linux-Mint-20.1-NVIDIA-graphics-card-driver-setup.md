@@ -32,7 +32,9 @@ lspci -k | grep -EA3 'NVIDIA'
 	Kernel modules: snd_hda_intel
 ```
 
-`nvidia-smi`
+```sh
+nvidia-smi
+```
 ⇣
 ```STDOUT
 Sun Jan 31 19:58:26 2021       
