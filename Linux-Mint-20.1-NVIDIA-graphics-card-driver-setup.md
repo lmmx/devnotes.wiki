@@ -10,7 +10,7 @@ If you want to exit, you can access it again from the menu by searching “drive
 
 There are two options:
 
-- [ ] `nvidia-driver-460` (recommended)
+- [x] `nvidia-driver-460` (recommended)
 - [ ] `xserver-xorg-video-nouveau` (open-source)
 
 The latter will be selected but you should select the first (“Nvidia driver metapackage”)
@@ -30,4 +30,14 @@ lspci -k | grep -EA3 'NVIDIA'
 	Subsystem: Gigabyte Technology Co., Ltd Device 403b
 	Kernel driver in use: snd_hda_intel
 	Kernel modules: snd_hda_intel
+```
+
+`nvidia-smi`
+⇣
+```STDOUT
+Sun Jan 31 19:58:26 2021       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 460.32.03    Driver Version: 460.32.03    CUDA Version: 11.2     |
+|-------------------------------+----------------------+----------------------+
+...
 ```
