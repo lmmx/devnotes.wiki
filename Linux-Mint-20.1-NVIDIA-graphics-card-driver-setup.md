@@ -14,3 +14,20 @@ There are two options:
 - [ ] `xserver-xorg-video-nouveau` (open-source)
 
 The latter will be selected but you should select the first (“Nvidia driver metapackage”)
+
+The end result should be the following:
+
+```sh
+lspci -k | grep -EA3 'NVIDIA'
+```
+⇣
+```STDOUT
+01:00.0 VGA compatible controller: NVIDIA Corporation Device 2204 (rev a1)
+	Subsystem: Gigabyte Technology Co., Ltd Device 403b
+	Kernel driver in use: nvidia
+	Kernel modules: nvidiafb, nouveau, nvidia_drm, nvidia
+01:00.1 Audio device: NVIDIA Corporation Device 1aef (rev a1)
+	Subsystem: Gigabyte Technology Co., Ltd Device 403b
+	Kernel driver in use: snd_hda_intel
+	Kernel modules: snd_hda_intel
+```
