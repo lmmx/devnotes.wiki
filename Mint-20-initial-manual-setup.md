@@ -106,7 +106,7 @@ git clone git@github.com:lmmx/devnotes.wiki.git
 If there is any error raised about the plugin system, just comment out the plugins you don't want to
 use initially and set these up at a later date, just keep your main config for now.
 
-## Terminal colour scheme
+## Terminal 
 
 To dump a terminal colour scheme to file run
 
