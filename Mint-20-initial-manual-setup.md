@@ -21,7 +21,7 @@ sudo apt install git-all xclip tmux parcellite
 
 - Firefox settings:
   - Change default search engine to DDG
-  - Untick home page junk (just show search bar)
+  - Untick home page junk (just show search bar) and unset home page from the Linux Mint site
   - Untick "Ctrl + Tab cycles through tabs in recently used order"
 
 - Git:
