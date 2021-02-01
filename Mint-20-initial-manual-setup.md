@@ -20,9 +20,15 @@ sudo apt install git-all xclip tmux parcellite
     - Synchronize clipboards
 
 - Firefox settings:
-  - Change default search engine to DDG
-  - Untick home page junk (just show search bar) and unset home page from the Linux Mint site
-  - Untick "Ctrl + Tab cycles through tabs in recently used order"
+  - Change default search engine to DDG (type "search engine" in the search bar)
+  - Untick home page junk (just show search bar)
+    - Type "home" in the search bar and under the "Firefox home content" untick:
+      - "Top sites"
+      - "Recommended by Pocket"
+      - "Highlights"
+  - Unset home page from the Linux Mint site
+    - Set both "Homepage and new windows" & "New tabs" to the option "Firefox Home"
+  - Untick "Ctrl + Tab cycles through tabs in recently used order" (type "Tab" in search bar)
 
 - Git:
   - [[Regenerate SSH keys|Regenerating SSH keys on Linux]]
