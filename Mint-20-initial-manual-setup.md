@@ -18,16 +18,17 @@ sudo apt install git-all xclip tmux parcellite
     - Use Copy (Ctrl-C)
     - Use Primary (Selection)
     - Synchronize clipboards
+  - (Now selected text will be copied to the clipboard: what else do you use select for anyway?)
 
 - Firefox settings:
   - Change default search engine to DDG (type "search engine" in the search bar)
-  - Untick home page junk (just show search bar)
-    - Type "home" in the search bar and under the "Firefox home content" untick:
+  - Type "home" in the search bar and 
+    - Untick home page junk (just show search bar), under "Firefox home content" untick:
       - "Top sites"
       - "Recommended by Pocket"
       - "Highlights"
-  - Unset home page from the Linux Mint site
-    - Set both "Homepage and new windows" & "New tabs" to the option "Firefox Home"
+    - Unset home page from the Linux Mint site
+      - Set both "Homepage and new windows" & "New tabs" to the option "Firefox Home"
   - Untick "Ctrl + Tab cycles through tabs in recently used order" (type "Tab" in search bar)
 
 - Git:
