@@ -34,16 +34,17 @@ sudo apt install git-all xclip tmux parcellite
 
 - Git:
   - [[Regenerate SSH keys|Regenerating SSH keys on Linux]]
-    - For GitHub in particular that'd be [this page](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent), the important commands are in the code block below this bullet point list
-  - Git clone your git-versioned [dotfiles repo](https://github.com/lmmx/dotfiles) (either backed up from previous OS or on another machine)
+    - For GitHub in particular that'd be [this page](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent), the important commands are
 
-```sh
-ssh-keygen -t ed25519 -C "youremail@here.com"
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
-xclip -selection clipboard < ~/.ssh/id_ed25519.pub
-# Paste into GitHub: https://github.com/settings/keys
-```
+  ```sh
+  ssh-keygen -t ed25519 -C "youremail@here.com"
+  eval "$(ssh-agent -s)"
+  ssh-add ~/.ssh/id_ed25519
+  xclip -selection clipboard < ~/.ssh/id_ed25519.pub
+  ```
+
+  - (Then paste into GitHub: https://github.com/settings/keys)
+  - Git clone your git-versioned [dotfiles repo](https://github.com/lmmx/dotfiles) (either backed up from previous OS or on another machine)
 
 - Conda:
   - Go [here](https://docs.conda.io/en/latest/miniconda.html) and `wget` the latest version of miniconda into your `~/Downloads` then run the shell script installer with `bash`
