@@ -1,9 +1,9 @@
 Here's everything I did after installing Linux Mint 20 to customise to my liking (in order)
 
-- Install git, xclip, [tmux](https://github.com/tmux/tmux/wiki/Installing), parcellite
+- Install git, xclip, [tmux](https://github.com/tmux/tmux/wiki/Installing), parcellite, vim
 
 ```sh
-sudo apt install git-all xclip tmux parcellite
+sudo apt install git-all xclip tmux parcellite hub
 ```
 
 ## Mint theme
@@ -43,9 +43,44 @@ sudo apt install git-all xclip tmux parcellite
     xclip -selection clipboard < ~/.ssh/id_ed25519.pub
     ```
 
-- (Then paste into GitHub: https://github.com/settings/keys)
-- Git clone your git-versioned [dotfiles repo](https://github.com/lmmx/dotfiles) (either backed up from previous OS or on another machine)
+- Then paste into GitHub: "New SSH key" named after your new OS (e.g. "Mint20") https://github.com/settings/keys
+
+## Dotfiles
+
+Git clone your git-versioned [dotfiles repo](https://github.com/lmmx/dotfiles) (either backed up from previous OS or on another machine)
+and unpack the particular files to its rightful place (I do not recommend versioning the live files, just use the git repo for backups)
+
+- Obviously first backup the config file in case there are any OS upgrade-specific lines in the .bashrc that you'll overwrite
+- You want to be careful to retain all proper file permissions, so I recommend duplicating your config files and catting over them rather than `mv`ing them away and `cp`ing in the git repo ones
+  - For the extension files it doesn't matter as these are just sourced indirectly
+  - `.tmux.conf` and `.vimrc` do not exist upon first installation
+
+```sh
+cd
+git clone git@github.com:lmmx/dotfiles.git dotfiles_git
+cd dotfiles_git
+cp ~/.bashrc ~/.bashrc_SYSTEM_DEFAULT
+cat .bashrc > ~/.bashrc
+mkdir -p ~/dotfiles/bashrc # Make a folder for the bashrc extension files
+cp bashrc/bashrc_* ~/dotfiles/bashrc/
+for f in .vimrc .tmux.conf; do cp $f ~/$f; done
+```
 
 ## Conda
 - Go [here](https://docs.conda.io/en/latest/miniconda.html) and `wget` the latest version of miniconda into your `~/Downloads` then run the shell script installer with `bash`
 - I suggest doing this after setting up your bashrc (so it writes to your bashrc file after you change it)
+- Let the installer initialise conda but then [don't autoactivate the base env](http://stackoverflow.com/questions/54429210/)
+  - `conda config --set auto_activate_base false`
+
+## vimcat
+
+```sh
+mkdir -p ~/opt/bin
+cd ~/opt
+git clone git@github.com:lmmx/vimcat.git
+ln -s ~/opt/vimcat/vimcat ~/opt/bin/vimcat
+
+## TODO
+
+- vim
+- vimcat
