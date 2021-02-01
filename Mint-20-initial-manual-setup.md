@@ -20,7 +20,7 @@ sudo apt install git-all xclip tmux
 
 - Git:
   - [[Regenerate SSH keys|Regenerating SSH keys on Linux]]
-  - 
+  - Git clone your git-versioned dotfiles repo (either backed up from previous OS or on another machine)
 
 - Conda:
   - Go [here](https://docs.conda.io/en/latest/miniconda.html) and `wget` the latest version of miniconda into your `~/Downloads` then run the shell script installer with `bash`
