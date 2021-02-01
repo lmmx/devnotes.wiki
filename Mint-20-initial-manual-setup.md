@@ -114,6 +114,8 @@ To dump a terminal colour scheme to file run
 dconf dump /org/gnome/terminal/legacy/profiles:/ > gnome-terminal-profiles.dconf
 ```
 
+**Update** - this file is now included in the `dotfiles` repo
+
 on the source system (your old OS/installation)
 
 e.g.
