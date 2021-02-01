@@ -79,6 +79,7 @@ mkdir -p ~/opt/bin
 cd ~/opt
 git clone git@github.com:lmmx/vimcat.git
 ln -s ~/opt/vimcat/vimcat ~/opt/bin/vimcat
+```
 
 ## TODO
 
