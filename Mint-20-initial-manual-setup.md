@@ -1,4 +1,4 @@
-Here's everything I did after installing Linux Mint 20 to customise to my liking
+Here's everything I did after installing Linux Mint 20 to customise to my liking (in order)
 
 - Install git, xclip, [tmux](https://github.com/tmux/tmux/wiki/Installing), parcellite
 
