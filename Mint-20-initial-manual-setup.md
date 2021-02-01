@@ -45,6 +45,13 @@ sudo apt install git-all xclip tmux parcellite hub
 
 - Then paste into GitHub: "New SSH key" named after your new OS (e.g. "Mint20") https://github.com/settings/keys
 
+Also set up your details
+
+```sh
+git config --global user.email "youremail@here.com"
+git config --global user.email "Your Name"
+```
+
 ## Dotfiles
 
 Git clone your git-versioned [dotfiles repo](https://github.com/lmmx/dotfiles) (either backed up from previous OS or on another machine)
@@ -74,6 +81,8 @@ for f in .vimrc .tmux.conf; do cp $f ~/$f; done
 
 ## vimcat
 
+Stick the binary in your path from the repo
+
 ```sh
 mkdir -p ~/opt/bin
 cd ~/opt
@@ -83,7 +92,7 @@ ln -s ~/opt/vimcat/vimcat ~/opt/bin/vimcat
 
 ## devnotes
 
-How could I forget devnotes!
+How could I forget devnotes:
 
 ```sh
 cd
@@ -92,7 +101,23 @@ cd dev
 git clone git@github.com:lmmx/devnotes.wiki.git
 ```
 
-## TODO
+## vim
 
-- vim
-- vimcat
+If there is any error raised about the plugin system, just comment out the plugins you don't want to
+use initially and set these up at a later date, just keep your main config for now.
+
+## Terminal colour scheme
+
+To dump a terminal colour scheme to file run
+
+```sh
+dconf dump /org/gnome/terminal/legacy/profiles:/ > gnome-terminal-profiles.dconf
+```
+
+on the source system (your old OS/installation) and on the new one run:
+
+```sh
+dconf load /org/gnome/terminal/legacy/profiles:/ < gnome-terminal-profiles.dconf
+```
+
+which will retrieve the settings for a custom colour palette in `gnome-terminal`
