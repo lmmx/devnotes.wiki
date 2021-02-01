@@ -81,6 +81,17 @@ git clone git@github.com:lmmx/vimcat.git
 ln -s ~/opt/vimcat/vimcat ~/opt/bin/vimcat
 ```
 
+## devnotes
+
+How could I forget devnotes!
+
+```sh
+cd
+mkdir ~/dev
+cd dev
+git clone git@github.com:lmmx/devnotes.wiki.git
+```
+
 ## TODO
 
 - vim
