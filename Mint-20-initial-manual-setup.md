@@ -1,9 +1,9 @@
 Here's everything I did after installing Linux Mint 20 to customise to my liking
 
-- Install git, xclip, [tmux](https://github.com/tmux/tmux/wiki/Installing)
+- Install git, xclip, [tmux](https://github.com/tmux/tmux/wiki/Installing), parcellite
 
 ```sh
-sudo apt install git-all xclip tmux
+sudo apt install git-all xclip tmux parcellite
 ```
 
 - Mint theme:
@@ -12,6 +12,12 @@ sudo apt install git-all xclip tmux
 - Terminal:
   - Change the background colour to black
   - Untick "show menubar by default in new terminals" in preferences
+
+- Parcellite:
+  - Run on the command line, right click the icon in the corner panel, in Preferences tick the top 3:
+    - Use Copy (Ctrl-C)
+    - Use Primary (Selection)
+    - Synchronize clipboards
 
 - Firefox settings:
   - Change default search engine to DDG
