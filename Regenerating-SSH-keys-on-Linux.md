@@ -8,6 +8,15 @@ ssh-add -k ~/.ssh/id_rsa
 
 (I think Mac may be capital `-K`?)
 
+The key commands involved are
+
+```sh
+ssh-keygen -t ed25519 -C "youremail@here.com"
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+xclip -selection clipboard < ~/.ssh/id_ed25519.pub
+```
+
 ---
 
 ## GitLab
