@@ -90,7 +90,7 @@ Use "lxc [command] --help" for more information about a command.
 
 (Note that you really should restart though!)
 
-Upon first running, you are advised to run `lxd init`, which will set up a config
+Upon first running, you are advised to run `sudo lxd init`, which will set up a config
 (options [explained here](https://linuxcontainers.org/lxd/getting-started-cli/#initial-configuration)):
 
 - clustering
@@ -149,6 +149,9 @@ lxc image list
 ```
 
 As can be seen, I don't have any images, which can be solved by retrieving a remote image list.
+
+- **Edit** - this file includes an exploration of the various storage types, but eventually I
+  settled on BTRFS (read on for details on `dir` and `zfs` storage types
 
 But first, I'll do the `lxd init`, and here is the print out
 
