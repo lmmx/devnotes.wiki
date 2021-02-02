@@ -21,6 +21,6 @@ sudo apt-get update
 sudo apt-get install docker-ce
 sudo docker run hello-world
 sudo docker run -it ubuntu bash
-docker pull nvcr.io/nvidia/pytorch:20.12-py3
+sudo docker run nvcr.io/nvidia/pytorch:20.07-py3
 sudo docker info
 ```

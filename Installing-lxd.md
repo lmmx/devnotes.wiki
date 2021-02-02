@@ -25,6 +25,7 @@ snap install lxd
 - Note that it appears to freeze at the moment it says `Set up snap "snapd" security profiles` but then it will continue,
   this message does not mean you have to do anything
 - It tells you to restart (so that `/snap/bin` will be in your PATH) but if you want to do this later, run
+  - (Actually you should restart though)
 
   ```sh
   export PATH="$PATH:/snap/bin"
