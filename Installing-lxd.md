@@ -108,31 +108,30 @@ If you try running `lxd init` without `sudo` you will get [an error](https://git
 
 > error: Get http://unix.socket/1.0: dial unix /var/lib/lxd/unix.socket: connection refused
 
-To create and put yourself in the `lxd` group so you'll have permission, you have 2 options
-
-- `newgrp lxd` logs into a new group session (all files/folders will be in the `lxd` group)
-- `sudo gpasswd -a $USER lxd` (this didn't work for me but I'll list it anyway)
-
-For now I'm either going with `sudo -i` then `lxc list` without `sudo` or running `newgrp lxd`,
-using this bashrc function
+To create and put yourself in the `lxd` group so you'll have permission, [add your account to the
+LXD group](https://discuss.linuxcontainers.org/t/newgrp-lxd-asking-for-password/9868/3)
 
 ```sh
-function enter_lxd_grp() { newgrp lxd; }
+sudo adduser louis lxd
 ```
 
-I'm not sure if this can be worked
-around as unfortunately
+then log out and log back in again
+
+`newgrp lxd` logs into a new group session (all files/folders will be in the `lxd` group),
+once you've added yourself to the lxd group (check with `getent group lxd`, which should now have
+your username at the end)
+
+I also came across `sudo gpasswd -a $USER lxd` (while looking for `adduser`), it didn't work.
+
+The alternative is to go with `sudo -i` then `lxc list` without `sudo` or running `newgrp lxd`,
+using this bashrc function
+
+I originally thought I'd have to run `newgrp lxd` on every login as I read that
 
 > On package installation, all members of the admin and sudoers group are automatically added to the
 > lxd group. However groups are only effective after a new session is open.
 
-In other words after `newgrp lxd` is run, logging in as a different group.
-
-> So you can either close your user session and open a new one or run "newgrp lxd" in your shell prior
-> to running any lxc command.
-
-It's not great but it's better than `sudo -i` I guess? and I don't think creating files and folders
-with group permissions set to `lxd` is going to be a problem? But we will see I guess...
+...but `adduser` is effective indefinitely after logging out and back in
 
 ---
 
@@ -151,7 +150,16 @@ lxc image list
 As can be seen, I don't have any images, which can be solved by retrieving a remote image list.
 
 - **Edit** - this file includes an exploration of the various storage types, but eventually I
-  settled on BTRFS (read on for details on `dir` and `zfs` storage types
+  settled on BTRFS (read on for details on `dir` and `zfs` storage types. If you're on Ubuntu 19 or
+  20 then you should be able to use ZFS (I encountered error messages and have read it's still
+  experimental on 20 but am going to try it)
+  - Additionally, if you're using SSH to access the machine you're installing LXD on then select
+    "yes" for "would you like the LXD server to be available over the network?". The default address
+    to bind to will be "all" and the default port will be 8443, and a password must be set (cannot
+    be empty).
+    - Great guide
+      [here](https://stackoverflow.com/questions/41826430/how-to-setup-lxd-containers-that-communicate-over-the-lan)
+      and basics covered [here](https://askubuntu.com/questions/749063/reach-lxd-container-from-local-network)
 
 But first, I'll do the `lxd init`, and here is the print out
 
