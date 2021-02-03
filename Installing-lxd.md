@@ -1,6 +1,8 @@
 (Previously: [[installing lxc]])
 
 - Don't want to install? [Try `lxd` online here](https://linuxcontainers.org/lxd/try-it/)!
+- Want a quick and less detailed guide? I recommend
+  [cyberciti.biz's](https://www.cyberciti.biz/faq/install-lxd-on-ubuntu-20-04-lts-using-apt/)
 
 ---
 
