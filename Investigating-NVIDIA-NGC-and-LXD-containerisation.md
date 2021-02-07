@@ -224,4 +224,150 @@ sudo docker info
 ```
 
 You could then re-snapshot this as `ubu_pytorch_1_6` to save the image (bearing in mind docker
-pull takes quite a while)
+pull takes quite a while) but note that it'll be quite large...
+
+At the end of the process, `ngc` prints out
+
+> Status: Downloaded newer image for nvcr.io/nvidia/pytorch:20.07-py3
+
+```sh
+root@dockerbox4:~# docker image list
+REPOSITORY               TAG                 IMAGE ID            CREATED             SIZE
+nvcr.io/nvidia/pytorch   20.07-py3           08c218778a87        6 months ago        11.9GB
+```
+
+<!-- Note that since we gave docker its own pool, we can access the downloaded images there in a new
+container(?)
+
+```sh
+lxc launch ubu16ngc dockerbox5 -c security.nesting=true
+lxc config device add dockerbox5 docker disk pool=docker source=dockerbox5 path=/var/lib/docker
+```
+
+No, doesn't work (perhaps if the other dockerbox4 is stopped the socket will be released?)-->
+
+However this image has some requirements: `nvidia-smi` and CUDA:
+
+```sh
+root@dockerbox4:~# docker inspect nvcr.io/nvidia/pytorch:20.07-py3                                                     
+```
+⇣
+```json
+[                                                                                                                      
+    {                                                                                                                  
+        "Id": "sha256:08c218778a87fbd61a76ac47943ed76a4fda2b4e63d34adf9b771ae518d988d8",                               
+        "RepoTags": [                                                                                                  
+            "nvcr.io/nvidia/pytorch:20.07-py3"                                                                         
+        ],                                                                                                             
+	...
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "6006/tcp": {},
+                "8888/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/opt/conda/bin:/opt/cmake-3.14.6-Linux-x86_64/bin/:/usr/local/mpi/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/ucx/bin:/opt/tensorrt/bin",
+                "CUDA_VERSION=11.0.194",
+                "CUDA_DRIVER_VERSION=450.51.05",
+                "CUDA_CACHE_DISABLE=1",
+                "_CUDA_COMPAT_PATH=/usr/local/cuda/compat", 
+		"ENV=/etc/shinit_v2",
+                "BASH_ENV=/etc/bash.bashrc",
+                "NVIDIA_REQUIRE_CUDA=cuda>=9.0",
+                "NCCL_VERSION=2.7.6",
+                "CUBLAS_VERSION=11.1.0.229",
+                "CUFFT_VERSION=10.2.0.218",
+                "CURAND_VERSION=10.2.1.218",
+                "CUSPARSE_VERSION=11.1.0.218",
+                "CUSOLVER_VERSION=10.5.0.218",
+                "NPP_VERSION=11.1.0.218",
+                "NVJPEG_VERSION=11.1.0.218",
+                "CUDNN_VERSION=8.0.1.13",
+                "TRT_VERSION=7.1.3.4",
+                "NSIGHT_SYSTEMS_VERSION=2020.3.2.6",
+                "NSIGHT_COMPUTE_VERSION=2020.1.1.8",
+                "DALI_VERSION=0.23.0",
+                "DALI_BUILD=1396141",
+                "LD_LIBRARY_PATH=/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+                "NVIDIA_VISIBLE_DEVICES=all",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility,video",
+                "MOFED_VERSION=4.6-1.0.1",
+                "IBV_DRIVERS=/usr/lib/libibverbs/libmlx5",
+                "OPENUCX_VERSION=1.6.1",
+                "OPENMPI_VERSION=3.1.6",
+                "LIBRARY_PATH=/usr/local/cuda/lib64/stubs:",
+                "PYTORCH_BUILD_VERSION=1.6.0a0+9907a3e",
+                "PYTORCH_VERSION=1.6.0a0+9907a3e",
+                "PYTORCH_BUILD_NUMBER=0",
+                "NVIDIA_PYTORCH_VERSION=20.07",
+                "NVM_DIR=/usr/local/nvm",
+                "JUPYTER_PORT=8888",
+                "TENSORBOARD_PORT=6006",
+                "TORCH_CUDA_ARCH_LIST=5.2 6.0 6.1 7.0 7.5 8.0+PTX",
+                "COCOAPI_VERSION=2.0+nv0.4.0",
+                "PYTHONIOENCODING=utf-8",
+                "LC_ALL=C.UTF-8",
+                "NVIDIA_BUILD_ID=14714849.1"
+            ],
+	    ...
+            "Entrypoint": [
+                "/usr/local/bin/nvidia_entrypoint.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "com.nvidia.build.id": "14714849.1",
+                "com.nvidia.build.ref": "73eb5774179a9587153717e6cda1a5136b4fd436",
+                "com.nvidia.cublas.version": "11.1.0.229",
+                "com.nvidia.cuda.version": "9.0",
+                "com.nvidia.cudnn.version": "8.0.1.13",
+                "com.nvidia.cufft.version": "10.2.0.218",
+                "com.nvidia.curand.version": "10.2.1.218",
+                "com.nvidia.cusolver.version": "10.5.0.218",
+                "com.nvidia.cusparse.version": "11.1.0.218",
+                "com.nvidia.nccl.version": "2.7.6",
+                "com.nvidia.npp.version": "11.1.0.218",
+                "com.nvidia.nsightcompute.version": "2020.1.1.8",
+                "com.nvidia.nsightsystems.version": "2020.3.2.6",
+                "com.nvidia.nvjpeg.version": "11.1.0.218",
+                "com.nvidia.pytorch.version": "1.6.0a0+9907a3e",
+                "com.nvidia.tensorrt.version": "7.1.3.4",
+                "com.nvidia.volumes.needed": "nvidia_driver"
+            }
+        },
+```
+
+Some things to note in this config are
+
+- of course, `"com.nvidia.pytorch.version": "1.6.0a0+9907a3e"` PyTorch is v1.6.0 (as I'd hoped)
+- `"com.nvidia.cuda.version": "9.0"` means it comes with CUDA version 9
+- `"com.nvidia.volumes.needed": "nvidia_driver"` means you need the NVIDIA driver to run this image
+
+The table [here](https://docs.nvidia.com/deploy/cuda-compatibility/index.html) shows which
+driver package to use for which CUDA version, but the older drivers won't support newer hardware,
+so you should still choose the most recent drivers.
+
+```
+NVIDIA-SMI 460.32.03    Driver Version: 460.32.03    CUDA Version: 11.2
+```
+
+The [Unix driver archive](https://www.nvidia.com/en-gb/drivers/unix/) page gives the most recent
+driver (currently [460.39](https://uk.download.nvidia.com/XFree86/Linux-x86_64/460.39/NVIDIA-Linux-x86_64-460.39.run))
+
+Again in the LXD container:
+
+```sh
+wget https://uk.download.nvidia.com/XFree86/Linux-x86_64/460.39/NVIDIA-Linux-x86_64-460.39.run
+chmod +x NVIDIA-Linux-x86_64-460.39.run
+./NVIDIA-Linux-x86_64-460.39.run
+```
+
+This failed and said there was a conflict with the other GPU using it
