@@ -130,25 +130,31 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
 Once you've done initial set up for your project locally, go to GitHub and create a repo,
 copy the description you put in your README to the description
 
-<details><summary>More details</summary>
-- If it's for a specific organisation (e.g. the engine to drive a website) put it there rather than your
-  personal account
-
-Immediately I run these steps (comments are my bashrc aliases)
-
-- There is a gotcha on newer accounts whose default git branch
-  [has been renamed](https://github.com/github/renaming) to `main`.
-  Either [change your default branch name](https://github.com/settings/repositories) back to 'master' or
-  modify to suit your default branch name.
-- GitHub added an extra line to their default suggested workflow, to explicitly declare the branch
-  name, but this is unnecessary (I think just to alert users to the enforced changed defaults) as
-  the line which pushes to the branch includes a branch name and implicitly sets it up for use
-  - [This change was introduced quietly in September 2020 back before the default branch name had changed](https://twitter.com/permutans/status/1305163223004516353)
-</details>
-
-```sh
-git add --all # gadd
-git commit -m "Initial commit" # gcmmtinit
-git remote add origin git@github.com:lmmx/pkgname.git # gorigadd pkgname
-git push -u origin master # gpushu
-```
+  <details><summary>More details</summary>
+  
+  - If it's for a specific organisation (e.g. the engine to drive a website) put it there rather than your
+    personal account
+  
+  Immediately I run these steps (comments are my bashrc aliases)
+  
+  - There is a gotcha on newer accounts whose default git branch
+    [has been renamed](https://github.com/github/renaming) to `main`.
+    Either [change your default branch name](https://github.com/settings/repositories) back to 'master' or
+    modify to suit your default branch name.
+  - GitHub added an extra line to their default suggested workflow, to explicitly declare the branch
+    name, but this is unnecessary (I think just to alert users to the enforced changed defaults) as
+    the line which pushes to the branch includes a branch name and implicitly sets it up for use
+    - [This change was introduced quietly in September 2020 back before the default branch name had changed](https://twitter.com/permutans/status/1305163223004516353)
+  
+  </details>
+  
+  <details><summary>Code snippet to set up the new package repo</summary>
+  
+  ```sh
+  git add --all # gadd
+  git commit -m "Initial commit" # gcmmtinit
+  git remote add origin git@github.com:lmmx/pkgname.git # gorigadd pkgname
+  git push -u origin master # gpushu
+  ```
+  
+  </details>
