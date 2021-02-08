@@ -41,10 +41,17 @@
 
   - Handles the requirements for building binaries/wheels to ship (not required for package users),
     namely `setuptools`, `wheel`, `setuptools_scm` for auto-versioning
+
   - Copy the one for [mvdef](https://github.com/lmmx/dx/blob/master/pyproject.toml)
+
   - Versioning is incremented by git tags (see [the tags for mvdef](https://github.com/lmmx/mvdef/tags)
     for examples). These allow you to do 'releases' (again see
     [mvdef](https://github.com/lmmx/mvdef/releases))
+
+    - The call to `git tag` has the format `git tag -a "v$INCREMENTED" -m "$TAG_MESSAGE"` where:
+      - `$INCREMENTED` is the next version number (e.g. `0.1.2` is the next after `0.1.1`)
+      - `$TAG_MESSAGE` is a description of the code state at the time it's tagged (similar to a
+        git commit message, an empty or missing git tag message is not allowed).
 
   </p>
 - [ ] `echo > requirements.txt` (if you haven't written any code yet, otherwise list requirements for pip)
