@@ -16,6 +16,9 @@
 </details>
 
 - [ ] `README.md`
+  <details><summary>More details:</summary>
+  <p>
+
   - title e.g. `# myproject` (add a brief description, copy this to the GitHub repo description)
   - `## Usage` (brief note on what usage will look like if you've not written it yet)
   - `## Requirements` list `- Python 3` and if there are many packages, put them on one line usually
@@ -23,11 +26,19 @@
     - If there are complex conda environment requirements or different options, write a little backticked block
       to reproduce it ([as here for `emoji-liif`](https://github.com/lmmx/emoji-liif/blob/master/README.md#requirements))
 
+  </p>
 - [ ] LICENSE
+  <details><summary>Details/example:</summary>
+  <p>
+
   - If you haven't pushed to GitHub yet, copy a LICENSE (the text will be detected)
     - E.g. from [dx](https://github.com/lmmx/dx/blob/master/LICENSE) (click 'Raw' to get plain text)
 
+  </p>
 - [ ] pyproject.toml
+  <details><summary>More details:</summary>
+  <p>
+
   - Handles the requirements for building binaries/wheels to ship (not required for package users),
     namely `setuptools`, `wheel`, `setuptools_scm` for auto-versioning
   - Copy the one for [mvdef](https://github.com/lmmx/dx/blob/master/pyproject.toml)
@@ -35,9 +46,13 @@
     for examples). These allow you to do 'releases' (again see
     [mvdef](https://github.com/lmmx/mvdef/releases))
 
+  </p>
 - [ ] `echo > requirements.txt` (if you haven't written any code yet, otherwise list requirements for pip)
 
 - [ ] setup.py
+  <details><summary>Details/examples:</summary>
+  <p>
+
   - Handles the metadata for pip installation
   - Copy an example like [dx](https://github.com/lmmx/dx/blob/master/setup.py)
     - Change the [classifiers](https://pypi.org/classifiers/) for 'intended audience', license, and so on,
@@ -52,6 +67,7 @@
         simultaneous git tag and PyPi republish steps, see
         [[Rebuild Python package for PyPi and republish]] for code/further details
 
+  </p>
 ## Package source code
 
 Paths in the following sections are under `src/pkgname` (replacing 'pkgname' with your package)
@@ -65,6 +81,9 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
   in `utils.py` (but do not crowd this directory with anything else!)
 
 ### Data management
+
+<details><summary>More details:</summary>
+<p>
 
 - Make a deliberate plan about where your data will go within the package, not just the first place
   that comes to mind.
@@ -98,6 +117,8 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
     ```py
     from ..data import dir_path as data_dir
     ```
+
+</p>
 
 ## GitHub
 
