@@ -170,6 +170,8 @@ git add --all # gadd
 git commit -m "Initial commit" # gcmmtinit
 git remote add origin git@github.com:lmmx/pkgname.git # gorigadd pkgname
 git push -u origin master # gpushu
+git tag -a "v0.0.1" -m "Initial tag"
+git push origin "v0.0.1"
 ```
 
 </details>
