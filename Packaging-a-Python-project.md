@@ -1,3 +1,5 @@
+## Initial setup for package metadata
+
 - `git init`
 
 - `.gitignore`, see examples:
@@ -8,8 +10,12 @@
   - [emoji-liif](https://github.com/lmmx/emoji-liif/blob/master/.gitignore) with Jupyter notebooks
 
 - `README.md`
-  - title e.g. "# myproject" (add a brief description, copy this to the GitHub repo description)
-  - sections "## Usage" and "## Requirements"
+  - title e.g. `# myproject` (add a brief description, copy this to the GitHub repo description)
+  - `## Usage` (brief note on what usage will look like if you've not written it yet)
+  - `## Requirements` list `- Python 3` and if there are many packages, put them on one line usually
+    - These should be the proper human-readable names (the pip names may differ, they go in requirements.txt)
+    - If there are complex conda environment requirements or different options, write a little backticked block
+      to reproduce it ([as here for `emoji-liif`](https://github.com/lmmx/emoji-liif/blob/master/README.md#requirements))
 
 - LICENSE
   - If you haven't pushed to GitHub yet, copy a LICENSE (the text will be detected)
@@ -30,5 +36,31 @@
   - Copy an example like [dx](https://github.com/lmmx/dx/blob/master/setup.py)
     - Change the [classifiers](https://pypi.org/classifiers/) for 'intended audience', license, and so on,
       to match your project
+    - `find_packages` will auto-detect the package inside `src`
+    - If you want command-line entrypoints these can be added (e.g.
+      [mvdef has 4 such `console_scripts`](https://github.com/lmmx/mvdef/blob/master/setup.py))
     - The `version_scheme` interprets the git tag to auto-version upon each new tag
-      (see [guide](https://git-scm.com/book/en/v2/Git-Basics-Tagging))
+      (see [guide](https://git-scm.com/book/en/v2/Git-Basics-Tagging) to `git tag`)
+
+## Package source code
+
+Paths in the following section are under `src/pkgname` (replacing 'pkgname' with your package)
+
+- Create modules for each section (e.g. `share`, `dataset`, `model`) as well as a top-level
+  `__init__.py` and any computation for things to be exported into the main namespace there
+  in `utils.py` (but do not crowd this directory with anything else!)
+
+- Keep data separate from computation on that data, and separate
+  fixed data used for computation (`share/data`) from artifacts outputs from your package (`store/`)
+  - Don't put data at the top-level, your code won't be able to interact with it properly (by
+    exposing directory paths from `__init__.py` files, [as done here]())
+    ```py
+    from . import __path__ as _dir_nspath
+    from pathlib import Path as _Path
+    
+    __all__ = ["dir_path"]
+    
+    dir_path = _Path(list(_dir_nspath)[0])
+    ```
+
+  - E.g. 
