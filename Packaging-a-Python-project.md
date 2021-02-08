@@ -27,6 +27,8 @@
 
 - setup.py
   - Handles the metadata for pip installation
-  - Copy an example like [dx]()
+  - Copy an example like [dx](https://github.com/lmmx/dx/blob/master/setup.py)
     - Change the [classifiers](https://pypi.org/classifiers/) for 'intended audience', license, and so on,
       to match your project
+    - The `version_scheme` interprets the git tag to auto-version upon each new tag
+      (see [guide](https://git-scm.com/book/en/v2/Git-Basics-Tagging))
