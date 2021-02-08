@@ -176,3 +176,7 @@ RuntimeError: Given groups=1, weight of size [64, 4, 9, 9], expected input[1, 5,
 ```
 
 TODO: patch, debug further or wait for patches (seems to be under active development)
+
+- Perhaps report [here](https://github.com/JasonBoy1/TextZoom/issues/28)
+
+- Reminder to self: conda environment is `textzoom`

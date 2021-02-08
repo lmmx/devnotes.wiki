@@ -60,6 +60,11 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
 
 ### Data management
 
+- Make a deliberate plan about where your data will go within the package, not just the first place
+  that comes to mind.
+  - Does it really need to be elsewhere on your system? (You can exclude it from
+    the distributed package easily)
+
 - Keep data separate from computation on that data
   - `src` contains both but not in the same subdirectories
 
