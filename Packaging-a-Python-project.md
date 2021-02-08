@@ -33,6 +33,8 @@
 
   - If you haven't pushed to GitHub yet, copy a LICENSE (the text will be detected)
     - E.g. from [dx](https://github.com/lmmx/dx/blob/master/LICENSE) (click 'Raw' to get plain text)
+  
+  - GitHub has a LICENSE picker tool at `https://github.com/USER/REPO/community/license/new?branch=master`
 
   </p>
 - [ ] `pyproject.toml`
