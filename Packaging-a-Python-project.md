@@ -39,8 +39,9 @@
     - `find_packages` will auto-detect the package inside `src`
     - If you want command-line entrypoints these can be added (e.g.
       [mvdef has 4 such `console_scripts`](https://github.com/lmmx/mvdef/blob/master/setup.py))
-    - The `version_scheme` interprets the git tag to auto-version upon each new
-      [`git tag`ging](https://git-scm.com/book/en/v2/Git-Basics-Tagging)
+    - The `version_scheme` interprets the
+      [`git tag`](https://git-scm.com/book/en/v2/Git-Basics-Tagging) to auto-version
+      upon each new tag
       - I use helper functions `retag_republish_major`/minor/micro to automate the
         simultaneous git tag and PyPi republish steps, see
         [[Rebuild Python package for PyPi and republish]] for code/further details
