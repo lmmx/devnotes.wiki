@@ -1,15 +1,15 @@
 ## Initial setup for package metadata
 
-- `git init`
+- [ ] `git init`
 
-- `.gitignore`, see examples:
+- [ ] `.gitignore`, see examples:
   - [pyx-sys](https://github.com/lmmx/pyx-sys/blob/master/.gitignore) and [mvdef](https://github.com/lmmx/mvdef/blob/master/.gitignore)
     - packaged projects with vim swap files and Python build/dist artifacts (`build`, `dist`, `.eggs` etc.)
   - [dx](https://github.com/lmmx/dx/blob/master/.gitignore)
     - a packaged project as above, also with `store/` and `tmp/` data directories
   - [emoji-liif](https://github.com/lmmx/emoji-liif/blob/master/.gitignore) with Jupyter notebooks
 
-- `README.md`
+- [ ] `README.md`
   - title e.g. `# myproject` (add a brief description, copy this to the GitHub repo description)
   - `## Usage` (brief note on what usage will look like if you've not written it yet)
   - `## Requirements` list `- Python 3` and if there are many packages, put them on one line usually
@@ -17,11 +17,11 @@
     - If there are complex conda environment requirements or different options, write a little backticked block
       to reproduce it ([as here for `emoji-liif`](https://github.com/lmmx/emoji-liif/blob/master/README.md#requirements))
 
-- LICENSE
+- [ ] LICENSE
   - If you haven't pushed to GitHub yet, copy a LICENSE (the text will be detected)
     - E.g. from [dx](https://github.com/lmmx/dx/blob/master/LICENSE) (click 'Raw' to get plain text)
 
-- pyproject.toml
+- [ ] pyproject.toml
   - Handles the requirements for building binaries/wheels to ship (not required for package users),
     namely `setuptools`, `wheel`, `setuptools_scm` for auto-versioning
   - Copy the one for [mvdef](https://github.com/lmmx/dx/blob/master/pyproject.toml)
@@ -29,9 +29,9 @@
     for examples). These allow you to do 'releases' (again see
     [mvdef](https://github.com/lmmx/mvdef/releases))
 
-- `echo > requirements.txt` (if you haven't written any code yet, otherwise list requirements for pip)
+- [ ] `echo > requirements.txt` (if you haven't written any code yet, otherwise list requirements for pip)
 
-- setup.py
+- [ ] setup.py
   - Handles the metadata for pip installation
   - Copy an example like [dx](https://github.com/lmmx/dx/blob/master/setup.py)
     - Change the [classifiers](https://pypi.org/classifiers/) for 'intended audience', license, and so on,
