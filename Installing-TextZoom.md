@@ -134,5 +134,45 @@ Run the pre-trained model by creating the directory `images/` in the repo's top 
 `src`, not inside it) then `cd src/`:
 
 ```sh
-python3 main.py --demo --demo_dir='./images/' --resume='models/textzoom.pth' --STN --mask
+python3 main.py --demo --demo_dir='../images/' --resume='../models/textzoom.pth' --STN --mask
 ```
+⇣
+```STDERR
+/home/louis/dev/sr/TextZoom/src/interfaces/base.py:155: SyntaxWarning: "is not" with a literal. Did you mean "!="?
+  if self.resume is not '':
+/home/louis/dev/sr/TextZoom/src/interfaces/base.py:206: SyntaxWarning: "is not" with a literal. Did you mean "!="?
+  if index is not 0:
+/home/louis/dev/sr/TextZoom/src/model/recognizer/stn_head.py:79: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if self.activation is 'none':
+loading pre-trained model from ../models/textzoom.pth 
+load pred_trained aster model from ../../aster.pytorch/models/demo.pth.tar
+  0%|                                                                                                                                                                                                                   | 0/1 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "main.py", line 44, in <module>
+    main(config, args)
+  File "main.py", line 16, in main
+    Mission.demo()
+  File "/home/louis/dev/sr/TextZoom/src/interfaces/super_resolution.py", line 299, in demo
+    images_sr = model(images_lr)
+  File "/home/louis/miniconda3/envs/textzoom/lib/python3.8/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    result = self.forward(*input, **kwargs)
+  File "/home/louis/miniconda3/envs/textzoom/lib/python3.8/site-packages/torch/nn/parallel/data_parallel.py", line 159, in forward
+    return self.module(*inputs[0], **kwargs[0])
+  File "/home/louis/miniconda3/envs/textzoom/lib/python3.8/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    result = self.forward(*input, **kwargs)
+  File "/home/louis/dev/sr/TextZoom/src/model/tsrn.py", line 66, in forward
+    block = {'1': self.block1(x)}
+  File "/home/louis/miniconda3/envs/textzoom/lib/python3.8/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    result = self.forward(*input, **kwargs)
+  File "/home/louis/miniconda3/envs/textzoom/lib/python3.8/site-packages/torch/nn/modules/container.py", line 117, in forward
+    input = module(input)
+  File "/home/louis/miniconda3/envs/textzoom/lib/python3.8/site-packages/torch/nn/modules/module.py", line 727, in _call_impl
+    result = self.forward(*input, **kwargs)
+  File "/home/louis/miniconda3/envs/textzoom/lib/python3.8/site-packages/torch/nn/modules/conv.py", line 423, in forward
+    return self._conv_forward(input, self.weight)
+  File "/home/louis/miniconda3/envs/textzoom/lib/python3.8/site-packages/torch/nn/modules/conv.py", line 419, in _conv_forward
+    return F.conv2d(input, weight, self.bias, self.stride,
+RuntimeError: Given groups=1, weight of size [64, 4, 9, 9], expected input[1, 5, 32, 256] to have 4 channels, but got 5 channels instead
+```
+
+TODO: patch, debug further or wait for patches (seems to be under active development)
