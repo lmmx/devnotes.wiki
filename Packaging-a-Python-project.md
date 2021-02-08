@@ -53,7 +53,8 @@
       git tag -a "v$INCREMENTED" -m "$TAG_MESSAGE"
       ```
       where:
-      - `$INCREMENTED` is the next version number (e.g. `0.1.2` is the next after `0.1.1`)
+      - `$INCREMENTED` is the next version number (e.g. `0.1.2` is the next after `0.1.1`), and it's
+        preceded by "v"
       - `$TAG_MESSAGE` is a description of the code state at the time it's tagged (similar to a
         git commit message, an empty or missing git tag message is not allowed).
 
