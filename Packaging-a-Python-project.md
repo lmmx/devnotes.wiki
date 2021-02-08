@@ -41,7 +41,7 @@
       [mvdef has 4 such `console_scripts`](https://github.com/lmmx/mvdef/blob/master/setup.py))
     - The `version_scheme` interprets the
       [`git tag`](https://git-scm.com/book/en/v2/Git-Basics-Tagging) to auto-version
-      upon each new tag
+      the package accordingly
       - I use helper functions `retag_republish_major`/minor/micro to automate the
         simultaneous git tag and PyPi republish steps, see
         [[Rebuild Python package for PyPi and republish]] for code/further details
