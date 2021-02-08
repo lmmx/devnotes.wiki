@@ -50,8 +50,11 @@ Paths in the following section are under `src/pkgname` (replacing 'pkgname' with
   `__init__.py` and any computation for things to be exported into the main namespace there
   in `utils.py` (but do not crowd this directory with anything else!)
 
-- Keep data separate from computation on that data, and separate
-  fixed data used for computation (`share/data`) from artifacts outputs from your package (`store/`)
+- Keep data separate from computation on that data
+  - Keep fixed data files used for computation in `share/data`
+    - This will be included in the distributed package by `setup.py` by setting `include_package_data=True` in `setuptools.setup()`
+  - Keep artifacts [outputs computed from running your package code] in `store/`
+    - This will be excluded from the distributed package by `.gitignore`
   - Don't put data at the top-level (above `src`) outside the package, your code won't be able to
     interact with it properly (by exposing directory paths from `__init__.py` files)
     - [as done for `dx` in `share/data/__init__.py`](https://github.com/lmmx/dx/blob/master/src/dx/share/data/__init__.py)
