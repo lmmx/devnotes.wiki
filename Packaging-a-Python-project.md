@@ -3,7 +3,7 @@
 - [ ] `git init`
 
 - [ ] `.gitignore`
-  <details><summary>Examples:</summary>
+  <details><summary>**Examples:**</summary>
   <p>
 
   - [pyx-sys](https://github.com/lmmx/pyx-sys/blob/master/.gitignore) and [mvdef](https://github.com/lmmx/mvdef/blob/master/.gitignore)
