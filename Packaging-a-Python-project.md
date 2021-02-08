@@ -158,3 +158,20 @@ git push -u origin master # gpushu
 ```
 
 </details>
+
+## Local environment
+
+- [ ] Create a conda environment for local "editable" pip installation
+
+  <details><summary><em>More details</em></summary>
+  
+  Having set up a git repo and put a working Python package in it, we can install the package to
+  a conda environment with `pip install -e .` (e for
+  [`--editable`](https://pip.pypa.io/en/stable/reference/pip_install/#install-editable))
+  
+  ```sh
+  conda create -n pkgname_edit python # gives python=3.9
+  pip install -e .
+  ```
+  
+  </details>
