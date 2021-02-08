@@ -3,7 +3,7 @@
 - [ ] `git init`
 
 - [ ] `.gitignore`
-  <details><summary>**Examples:**</summary>
+  <details><summary><em>Examples:</em></summary>
   <p>
 
   - [pyx-sys](https://github.com/lmmx/pyx-sys/blob/master/.gitignore) and [mvdef](https://github.com/lmmx/mvdef/blob/master/.gitignore)
@@ -16,7 +16,7 @@
 </details>
 
 - [ ] `README.md`
-  <details><summary>More details:</summary>
+  <details><summary><em>More details:</em></summary>
   <p>
 
   - title e.g. `# myproject` (add a brief description, copy this to the GitHub repo description)
@@ -28,7 +28,7 @@
 
   </p>
 - [ ] `LICENSE`
-  <details><summary>Details/example:</summary>
+  <details><summary><em>Details/example:</em></summary>
   <p>
 
   - If you haven't pushed to GitHub yet, copy a LICENSE (the text will be detected)
@@ -36,7 +36,7 @@
 
   </p>
 - [ ] `pyproject.toml`
-  <details><summary>More details:</summary>
+  <details><summary><em>More details:</em></summary>
   <p>
 
   - Handles the requirements for building binaries/wheels to ship (not required for package users),
@@ -50,7 +50,7 @@
 - [ ] `echo > requirements.txt` (if you haven't written any code yet, otherwise list requirements for pip)
 
 - [ ] `setup.py`
-  <details><summary>Details/examples:</summary>
+  <details><summary><em>Details/examples:</em></summary>
   <p>
 
   - Handles the metadata for pip installation
@@ -76,7 +76,7 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
 
 - [ ] **Handling paths to directories**
 
-  <details><summary>More details:</summary>
+  <details><summary><em>More details:</em></summary>
   <p>
 
   - Create modules for each section (e.g. `share`, `dataset`, `model`) as well as a top-level
@@ -87,7 +87,7 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
 
 - [ ] **Organising different types of data**
 
-  <details><summary>More details:</summary>
+  <details><summary><em>More details:</em></summary>
   <p>
   
   - Make a deliberate plan about where your data will go within the package, not just the first place
@@ -130,7 +130,7 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
 Once you've done initial set up for your project locally, go to GitHub and create a repo,
 copy the description you put in your README to the description
 
-<details><summary>More details</summary>
+<details><summary><em>More details</em></summary>
 
 - If it's for a specific organisation (e.g. the engine to drive a website) put it there rather than your
   personal account
@@ -148,7 +148,7 @@ Immediately I run these steps (comments are my bashrc aliases)
 
 </details>
 
-<details><summary>Code snippet to set up the new package repo</summary>
+<details><summary><em>Code snippet to set up the new package repo</em></summary>
 
 ```sh
 git add --all # gadd
