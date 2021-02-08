@@ -44,34 +44,42 @@
 
 ## Package source code
 
-Paths in the following section are under `src/pkgname` (replacing 'pkgname' with your package)
+Paths in the following sections are under `src/pkgname` (replacing 'pkgname' with your package)
+
+- `share` indicates `/src/pkgname/share`
+
+### Path management
 
 - Create modules for each section (e.g. `share`, `dataset`, `model`) as well as a top-level
   `__init__.py` and any computation for things to be exported into the main namespace there
   in `utils.py` (but do not crowd this directory with anything else!)
 
-- Keep data separate from computation on that data
-  - Keep fixed data files used for computation in `share/data`
-    - This will be included in the distributed package by `setup.py` by setting `include_package_data=True` in `setuptools.setup()`
-  - Keep artifacts [outputs computed from running your package code] in `store/`
-    - This will be excluded from the distributed package by `.gitignore`
-  - Don't put data at the top-level (above `src`) outside the package, your code won't be able to
-    interact with it properly (by exposing directory paths from `__init__.py` files)
-    - [as done for `dx` in `share/data/__init__.py`](https://github.com/lmmx/dx/blob/master/src/dx/share/data/__init__.py)
-      
-      ```py
-      from . import __path__ as _dir_nspath
-      from pathlib import Path as _Path
-      
-      __all__ = ["dir_path"]
-      
-      dir_path = _Path(list(_dir_nspath)[0])
-      ```
-      
-      which is then provided to the `share.scraper.parse_topics` module:
-      
-      ```py
-      from ..data import dir_path as data_dir
-      ```
+### Data management
 
-  - E.g. 
+- Keep data separate from computation on that data
+  - `src` contains both but not in the same subdirectories
+
+- Keep fixed data files used for computation in `share/data`
+  - This will be included in the distributed package via `setup.py` by setting `include_package_data=True` in `setuptools.setup()`
+
+- Keep artifacts [outputs computed from running your package code] in `store/`
+  - This will be excluded from the distributed package via `.gitignore` by the line `**/store/*`
+
+- Don't put data at the top-level (above `src`) outside the package, your code won't be able to
+  interact with it properly (by exposing directory paths from `__init__.py` files)
+  - [as done for `dx` in `share/data/__init__.py`](https://github.com/lmmx/dx/blob/master/src/dx/share/data/__init__.py)
+    
+    ```py
+    from . import __path__ as _dir_nspath
+    from pathlib import Path as _Path
+    
+    __all__ = ["dir_path"]
+    
+    dir_path = _Path(list(_dir_nspath)[0])
+    ```
+    
+    which is then provided to the `share.scraper.parse_topics` module:
+    
+    ```py
+    from ..data import dir_path as data_dir
+    ```
