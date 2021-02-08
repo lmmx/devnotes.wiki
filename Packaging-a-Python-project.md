@@ -35,6 +35,7 @@
     - E.g. from [dx](https://github.com/lmmx/dx/blob/master/LICENSE) (click 'Raw' to get plain text)
   
   - GitHub has a LICENSE picker tool at `https://github.com/USER/REPO/community/license/new?branch=master`
+    - E.g. add `&template=agpl-3.0` for a GPL license, or `&template=mit` for MIT license
 
   </p>
 - [ ] `pyproject.toml`
