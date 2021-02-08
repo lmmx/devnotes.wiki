@@ -42,7 +42,7 @@
     - The `version_scheme` interprets the git tag to auto-version upon each new tag
       (see [guide](https://git-scm.com/book/en/v2/Git-Basics-Tagging) to `git tag`)
       - I use helper functions `retag_republish_major`/minor/micro to automate the
-        simultaneous git tag and PyPi republishing, see
+        simultaneous git tag and PyPi republish steps, see
         [[Rebuild Python package for PyPi and republish]] for code/further details
 
 ## Package source code
