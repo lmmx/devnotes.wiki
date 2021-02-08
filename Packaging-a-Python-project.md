@@ -74,11 +74,16 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
 
 - `share` indicates `/src/pkgname/share`
 
-### Path management
+- [ ] Path management
 
-- Create modules for each section (e.g. `share`, `dataset`, `model`) as well as a top-level
-  `__init__.py` and any computation for things to be exported into the main namespace there
-  in `utils.py` (but do not crowd this directory with anything else!)
+  <details><summary>More details:</summary>
+  <p>
+
+  - Create modules for each section (e.g. `share`, `dataset`, `model`) as well as a top-level
+    `__init__.py` and any computation for things to be exported into the main namespace there
+    in `utils.py` (but do not crowd this directory with anything else!)
+
+  </p>
 
 ### Data management
 
