@@ -27,7 +27,7 @@
       to reproduce it ([as here for `emoji-liif`](https://github.com/lmmx/emoji-liif/blob/master/README.md#requirements))
 
   </p>
-- [ ] LICENSE
+- [ ] `LICENSE`
   <details><summary>Details/example:</summary>
   <p>
 
@@ -35,7 +35,7 @@
     - E.g. from [dx](https://github.com/lmmx/dx/blob/master/LICENSE) (click 'Raw' to get plain text)
 
   </p>
-- [ ] pyproject.toml
+- [ ] `pyproject.toml`
   <details><summary>More details:</summary>
   <p>
 
@@ -49,7 +49,7 @@
   </p>
 - [ ] `echo > requirements.txt` (if you haven't written any code yet, otherwise list requirements for pip)
 
-- [ ] setup.py
+- [ ] `setup.py`
   <details><summary>Details/examples:</summary>
   <p>
 
@@ -74,7 +74,7 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
 
 - `share` indicates `/src/pkgname/share`
 
-- [ ] Path management
+- [ ] **Handling paths to directories**
 
   <details><summary>More details:</summary>
   <p>
@@ -85,7 +85,7 @@ Paths in the following sections are under `src/pkgname` (replacing 'pkgname' wit
 
   </p>
 
-- [ ] Data management
+- [ ] **Organising different types of data**
 
   <details><summary>More details:</summary>
   <p>
