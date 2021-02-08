@@ -31,6 +31,7 @@ sudo apt install git-all xclip tmux parcellite hub
   - Unset home page from the Linux Mint site
     - Set both "Homepage and new windows" & "New tabs" to the option "Firefox Home"
 - Untick "Ctrl + Tab cycles through tabs in recently used order" (type "Tab" in search bar)
+- Add uBlock Origin
 
 ## Git
 - [[Regenerate SSH keys|Regenerating SSH keys on Linux]]

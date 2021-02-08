@@ -11,6 +11,8 @@ conda install pytorch torchvision -c pytorch
 pip install $(cat requirements.txt | grep -Ev "^(torch(vision)?)$")
 ```
 
+- Also used in [[Installing TextZoom]]
+
 To use with PyTorch 1.8.0 from the pytorch-nightly channel (ahead of its release)
 I could only get it to install with Python 3.7
 
