@@ -12,6 +12,8 @@
   - sections "## Usage" and "## Requirements"
 
 - LICENSE
+  - If you haven't pushed to GitHub yet, copy a LICENSE (the text will be detected)
+    - E.g. from [dx](https://github.com/lmmx/dx/blob/master/LICENSE) (click 'Raw' to get plain text)
 
 - pyproject.toml
   - Handles the requirements for building binaries/wheels to ship (not required for package users),
