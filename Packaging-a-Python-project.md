@@ -54,7 +54,7 @@ Paths in the following section are under `src/pkgname` (replacing 'pkgname' with
   fixed data used for computation (`share/data`) from artifacts outputs from your package (`store/`)
   - Don't put data at the top-level, your code won't be able to interact with it properly (by
     exposing directory paths from `__init__.py` files
-    - [as done for `dx` in `share/data/__init__.py`](https://github.com/lmmx/dx/blob/master/src/dx/share/data/__init__.py))
+    - [as done for `dx` in `share/data/__init__.py`](https://github.com/lmmx/dx/blob/master/src/dx/share/data/__init__.py)
       ```py
       from . import __path__ as _dir_nspath
       from pathlib import Path as _Path
@@ -62,6 +62,10 @@ Paths in the following section are under `src/pkgname` (replacing 'pkgname' with
       __all__ = ["dir_path"]
       
       dir_path = _Path(list(_dir_nspath)[0])
+      ```
+      which is then provided to the `share.scraper.parse_topics` module:
+      ```py
+      from ..data import dir_path as data_dir
       ```
 
   - E.g. 
