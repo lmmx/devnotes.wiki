@@ -49,10 +49,10 @@
     [mvdef](https://github.com/lmmx/mvdef/releases))
 
     - The call to `git tag` has the format
-    ```sh
-    git tag -a "v$INCREMENTED" -m "$TAG_MESSAGE"
-    ```
-    where:
+      ```sh
+      git tag -a "v$INCREMENTED" -m "$TAG_MESSAGE"
+      ```
+      where:
       - `$INCREMENTED` is the next version number (e.g. `0.1.2` is the next after `0.1.1`)
       - `$TAG_MESSAGE` is a description of the code state at the time it's tagged (similar to a
         git commit message, an empty or missing git tag message is not allowed).
