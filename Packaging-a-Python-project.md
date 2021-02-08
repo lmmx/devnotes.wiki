@@ -3,12 +3,14 @@
 - [ ] `git init`
 
 - [ ] `.gitignore`
-<details><summary>Examples:</summary>
+  <details><summary>Examples:</summary>
+  <p>
   - [pyx-sys](https://github.com/lmmx/pyx-sys/blob/master/.gitignore) and [mvdef](https://github.com/lmmx/mvdef/blob/master/.gitignore)
     - packaged projects with vim swap files and Python build/dist artifacts (`build`, `dist`, `.eggs` etc.)
   - [dx](https://github.com/lmmx/dx/blob/master/.gitignore)
     - a packaged project as above, also with `store/` and `tmp/` data directories
   - [emoji-liif](https://github.com/lmmx/emoji-liif/blob/master/.gitignore) with Jupyter notebooks
+  </p>
 </details>
 
 - [ ] `README.md`
