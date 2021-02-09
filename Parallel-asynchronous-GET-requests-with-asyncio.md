@@ -138,7 +138,7 @@ if __name__ == "__main__":
     asyncio.run(bulk_crawl_and_write(file=outpath, urls=urls))
 ```
 
-The call to `run` at the end means you don’t have to handle the opening and closing of the event loop itself,
+The call to `run` at the end of this example means you don’t have to handle the opening and closing of the event loop itself,
 it’s handled for you ([as the Python docs for `asyncio` recommend](https://docs.python.org/3/library/asyncio-eventloop.html))
 
 > Application developers should typically use the high-level asyncio functions, such as asyncio.run(), and should rarely need to reference the loop object or call its methods. This section is intended mostly for authors of lower-level code, libraries, and frameworks, who need finer control over the event loop behavior.
