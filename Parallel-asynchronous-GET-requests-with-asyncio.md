@@ -4,9 +4,11 @@ The 3 types of async statement in Python 3.5+ to get to know here are
 - `async for` (asynchronous generator)
 - (asynchronous generators)
 
-[via](https://youtu.be/SyiTd4rLb2s)
+[via Łukasz Langa](https://youtu.be/SyiTd4rLb2s)
 
 (also will see `async def` asynchronous function)
+
+Another via [RealPython](https://realpython.com/async-io-python/#a-full-program-asynchronous-requests)
 
 > The high-level program structure will look like this:
 >
