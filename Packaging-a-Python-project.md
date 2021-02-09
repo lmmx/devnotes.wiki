@@ -81,13 +81,13 @@
       - I use helper functions `retag_republish_major`/minor/micro to automate the
         simultaneous git tag and PyPi republish steps, see
         [[Rebuild Python package for PyPi and republish]] for code/further details
-    - Alternatively you can use [`setup.cfg`](https://setuptools.readthedocs.io/en/latest/setuptools.html#setup-cfg-only-projects)
-      ([PEP 517](https://www.python.org/dev/peps/pep-0517/)) but note that to be compatible with
-      editable pip installs you will need a minimal `setup.py` (just to call `setuptools.setup()`
-      if `__name__ == "__main__"`)
-      - See screed’s example of [`setup.cfg`](https://github.com/dib-lab/screed/blob/latest/setup.cfg) and
-        [minimal `setup.py`](https://github.com/dib-lab/screed/blob/latest/setup.py)
-        ([via](http://ivory.idyll.org/blog/2021-transition-to-pyproject.toml-example.html))
+  - Alternatively you can use [`setup.cfg`](https://setuptools.readthedocs.io/en/latest/setuptools.html#setup-cfg-only-projects)
+    ([PEP 517](https://www.python.org/dev/peps/pep-0517/)) but note that to be compatible with
+    editable pip installs you will need a minimal `setup.py` (just to call `setuptools.setup()`
+    if `__name__ == "__main__"`)
+    - See screed’s example of [`setup.cfg`](https://github.com/dib-lab/screed/blob/latest/setup.cfg) and
+      [minimal `setup.py`](https://github.com/dib-lab/screed/blob/latest/setup.py)
+      ([via](http://ivory.idyll.org/blog/2021-transition-to-pyproject.toml-example.html))
 
   </p>
 ## Package source code
