@@ -21,4 +21,19 @@ GPU_CORE_SIZES=$(nvidia-smi --query-compute-apps=used_memory --format=csv,nohead
 python -c 'print(sum(map(int, """'"$GPU_CORE_SIZES"'""".split())) / (2**10), end="GB\n")'
 ```
 
+As a bashrc function:
+
+```sh
+function gpu_memory_usage {
+	GPU_CORE_SIZES=$(nvidia-smi --query-compute-apps=used_memory --format=csv,noheader | cut -d " " -f 1)
+	python -c 'print(sum(map(int, """'"$GPU_CORE_SIZES"'""".split())) / (2**10), end="GB\n")'
+}
+```
+
+which you can then just loop over while your jobs run to get a sense of the distribution over time
+
+```sh
+for x in {1..10000}; do clear; gpu_memory_usage; sleep 1; done
+```
+
 - See also [nvtop](https://github.com/Syllo/nvtop) ([[Installing nvtop]])
