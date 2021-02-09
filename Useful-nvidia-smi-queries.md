@@ -21,4 +21,4 @@ GPU_CORE_SIZES=$(nvidia-smi --query-compute-apps=used_memory --format=csv,nohead
 python -c 'print(sum(map(int, """'"$GPU_CORE_SIZES"'""".split())) / (2**10), end="GB\n")'
 ```
 
-- See also [nvtop](https://github.com/Syllo/nvtop)
+- See also [nvtop](https://github.com/Syllo/nvtop) ([[Installing nvtop]])
