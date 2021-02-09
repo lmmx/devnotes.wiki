@@ -190,12 +190,12 @@ git push origin "v0.0.1"
   <details><summary><em>More details</em></summary>
   
   Having set up a git repo and put a working Python package in it, we can install the package to
-  a conda environment with `pip install -e .` (e for
+  a Python 3.9 conda environment with `pip install -e .` (e for
   [`--editable`](https://pip.pypa.io/en/stable/reference/pip_install/#install-editable))
   
   ```sh
-  conda create -n pkgname_edit python # gives python=3.9
-  conda activate pkgname_edit # conda deactivate first if needed
+  conda create -n pkgname_edit python
+  conda activate pkgname_edit # hiss pkgname_edit
   pip install -e .
   ```
   
