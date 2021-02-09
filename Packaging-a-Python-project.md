@@ -195,6 +195,7 @@ git push origin "v0.0.1"
   
   ```sh
   conda create -n pkgname_edit python # gives python=3.9
+  conda activate pkgname_edit # conda deactivate first if needed
   pip install -e .
   ```
   
