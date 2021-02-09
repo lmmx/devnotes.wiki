@@ -9,6 +9,7 @@ The 3 types of async statement in Python 3.5+ to get to know here are
 (also will see `async def` asynchronous function)
 
 Another via [RealPython](https://realpython.com/async-io-python/#a-full-program-asynchronous-requests)
+uses [aiohttp](http://docs.aiohttp.org/en/stable/index.html)
 
 > The high-level program structure will look like this:
 >
