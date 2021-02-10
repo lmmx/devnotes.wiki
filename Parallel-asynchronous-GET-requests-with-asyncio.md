@@ -400,3 +400,5 @@ Furthermore, HTTP/2 is available (but requires the dependency to be specified to
 
 - Under the hood `httpx` uses [`h11`](https://sans-io.readthedocs.io/),
   a [sans-I/O parser](https://github.com/python-hyper/h11)
+  - [Docs](https://www.python-httpx.org/), [quick start](https://www.python-httpx.org/quickstart/),
+    [async support](https://www.python-httpx.org/async/), [HTTP/2](https://www.python-httpx.org/http2/)
