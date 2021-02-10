@@ -178,9 +178,8 @@ def get_urls():
     for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
         yield f"https://{s}.spin.systems"
 
-foo = main(get_urls())
 loop = asyncio.get_event_loop()
-loop.run_until_complete(foo)
+loop.run_until_complete(main(get_urls()))
 loop.close()
 ```
 
