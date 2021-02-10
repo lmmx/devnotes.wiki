@@ -234,6 +234,10 @@ if __name__ == '__main__':
 I found this example didn't actually run as intended any more, but the important
 part is to see the GET request taking place within the `fetch` (async) function:
 
+<details><summary><em>Code example</em></summary>
+
+<p>
+
 ```py
 async def fetch(session, url):
     with aiohttp.Timeout(10):
@@ -248,6 +252,10 @@ async def fetch(session, url):
     await asyncio.sleep(1 + 4*random.random())
     return url
 ```
+
+</p>
+
+</details>
 
 The [`aiohttp.Timeout(10)` context manager](https://docs.aiohttp.org/en/stable/client_reference.html)
 seems ([from the docs](https://docs.aiohttp.org/en/stable/client_quickstart.html?highlight=timeout#timeouts))
