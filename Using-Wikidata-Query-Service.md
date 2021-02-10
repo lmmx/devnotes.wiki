@@ -13,6 +13,12 @@ SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en" 
 }
 ```
 
+The first line is read as 4 components:
+- `?item` means 
+- `wdt:P31` means [“instance of”](https://www.wikidata.org/wiki/Property:P31)
+- `wd:Q146 .` means 
+- `wdt:P18` means 
+
 The first step to finding images I want is to go backwards and inspect the properties of an image
 found already (from the Commons: Featured pictures link above)
 
