@@ -390,8 +390,13 @@ class StreamUrlSet(EpisodeStreamPartURL):
 ## HTTPX
 
 Michael Kennedy [recommends](https://twitter.com/mkennedy/status/1351666061007982593?s=21)
-`httpx` instead of `aiohttp` (as mentioned above it’s
+[`httpx`](https://www.python-httpx.org/) instead of `aiohttp` (as mentioned above it’s
 focused on the bilateral communication of a client and a server)
 
 > [HTTPX is] single purpose -- just about being a client. Whereas
 > aiohttp is great but is both client and server framework.
+
+Furthermore, HTTP/2 is available (but requires the dependency to be specified to pip as `httpx[http2]`)
+
+- Under the hood `httpx` uses [`h11`](https://sans-io.readthedocs.io/),
+  a [sans-I/O parser](https://github.com/python-hyper/h11)
