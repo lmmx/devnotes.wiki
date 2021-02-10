@@ -386,3 +386,12 @@ class StreamUrlSet(EpisodeStreamPartURL):
 </p>
 
 </details>
+
+## HTTPX
+
+Michael Kennedy [recommends](https://twitter.com/mkennedy/status/1351666061007982593?s=21)
+`httpx` instead of `aiohttp` (as mentioned above it’s
+focused on the bilateral communication of a client and a server)
+
+> [HTTPX is] single purpose -- just about being a client. Whereas
+> aiohttp is great but is both client and server framework.
