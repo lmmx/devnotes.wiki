@@ -261,3 +261,80 @@ async def main():
 loop = asyncio.get_event_loop()
 loop.run_until_complete(main())
 ```
+
+Notice there's the standard `assert` statement for the HTTP status code, which can just be added
+before the `return await` to give the full example:
+
+```py
+import asyncio
+import aiohttp
+import random
+from aiostream import stream
+
+async def main(urls):
+    async with aiohttp.ClientSession() as session:
+        ws = stream.repeat(session)
+        xs = stream.zip(ws, stream.iterate(urls))
+        ys = stream.starmap(xs, fetch, ordered=False, task_limit=10)
+        zs = stream.map(ys, process)
+        await zs
+
+async def fetch(session, url):
+    async with session.get(url) as response:
+        assert response.status == 200
+        return await response.text()
+
+async def process(data):
+    print(data)
+
+def get_urls():
+    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+        yield f"https://{s}.spin.systems"
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(get_urls()))
+loop.close()
+```
+
+...though in reality my generator function providing the URLs is
+[actually](https://github.com/lmmx/tap/blob/master/src/tap/scrape/stream_url_handling.py)
+a little more complicated:
+
+```py
+class StreamUrlSet(EpisodeStreamPartURL):
+    def __init__(self, size, url_prefix, filename_prefix, url_suffix, zero_based=False):
+        super().__init__(url_prefix, filename_prefix, url_suffix)
+        self.size = size # class is an iterator not a list so record size
+        self.zero_based = zero_based
+        self.reset_pos()
+
+    @property
+    def size(self):
+        return self._size
+
+    @size.setter
+    def size(self, n):
+        self._size = n
+
+    @property
+    def pos_end(self):
+        return self.size if self.zero_based else self.size + 1
+
+    def reset_pos(self):
+        self.pos = 0 if self.zero_based else 1
+
+    def increment_pos(self):
+        self.pos += 1
+
+    def __repr__(self):
+        return f"{self.size} URLs"
+
+    def __iter__(self):
+        return next(self)
+
+    def __next__(self):
+        while self.pos < self.pos_end:
+            p = self.pos
+            self.increment_pos()
+            yield self.make_part_url(p)
+```
