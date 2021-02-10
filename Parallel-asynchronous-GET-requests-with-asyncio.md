@@ -146,3 +146,44 @@ The call to `run` at the end of this example means you don’t have to handle th
 it’s handled for you ([as the Python docs for `asyncio` recommend](https://docs.python.org/3/library/asyncio-eventloop.html))
 
 > Application developers should typically use the high-level asyncio functions, such as asyncio.run(), and should rarely need to reference the loop object or call its methods. This section is intended mostly for authors of lower-level code, libraries, and frameworks, who need finer control over the event loop behavior.
+
+## aiostream
+
+I quite liked this demo ([via](https://stackoverflow.com/a/48261157/2668831)):
+
+- I removed the `pipe` part and added a generator function (TODO: try an async generator)
+
+```py
+import asyncio
+import aiohttp
+import random
+from aiostream import stream
+
+async def main(urls):
+    async with aiohttp.ClientSession() as session:
+        ws = stream.repeat(session)
+        xs = stream.zip(ws, stream.iterate(urls))
+        ys = stream.starmap(xs, fetch, ordered=False, task_limit=10)
+        zs = stream.map(ys, process)
+        await zs
+
+async def fetch(session, url):
+    await asyncio.sleep(1 + 4*random.random())
+    return url
+
+async def process(data):
+    print(data)
+
+def get_urls():
+    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+        yield f"https://{s}.spin.systems"
+
+foo = main(get_urls())
+loop = asyncio.get_event_loop()
+loop.run_until_complete(foo)
+loop.close()
+```
+
+...but it doesn't actually download anything!
+
+It's clear though that the HTTP GET request would go where the `asyncio.sleep` is
