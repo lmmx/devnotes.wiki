@@ -186,4 +186,79 @@ loop.close()
 
 ...but it doesn't actually download anything!
 
-It's clear though that the HTTP GET request would go where the `asyncio.sleep` is
+It's clear though that the HTTP GET request would go where the `asyncio.sleep` is,
+and an example of that can be found
+[here](https://stackoverflow.com/questions/35926917/asyncio-web-scraping-101-fetching-multiple-urls-with-aiohttp):
+
+```py
+import aiohttp
+import asyncio
+
+async def fetch(session, url):
+    with aiohttp.Timeout(10):
+        async with session.get(url) as response:
+            return await response.text()
+
+async def fetch_all(session, urls, loop):
+    results = await asyncio.wait([loop.create_task(fetch(session, url))
+                                  for url in urls])
+    return results
+
+if __name__ == '__main__':
+    loop = asyncio.get_event_loop()
+    # breaks because of the first url
+    urls = ['http://SDFKHSKHGKLHSKLJHGSDFKSJH.com',
+            'http://google.com',
+            'http://twitter.com']
+    with aiohttp.ClientSession(loop=loop) as session:
+        the_results = loop.run_until_complete(
+            fetch_all(session, urls, loop))
+        # do something with the the_results
+```
+
+I found this example didn't actually run as intended any more, but the important
+part is to see the GET request taking place within the `fetch` (async) function:
+
+```py
+async def fetch(session, url):
+    with aiohttp.Timeout(10):
+        async with session.get(url) as response:
+            return await response.text()
+```
+
+rather than
+
+```py
+async def fetch(session, url):
+    await asyncio.sleep(1 + 4*random.random())
+    return url
+```
+
+The [`aiohttp.Timeout(10)` context manager](https://docs.aiohttp.org/en/stable/client_reference.html)
+seems ([from the docs](https://docs.aiohttp.org/en/stable/client_quickstart.html?highlight=timeout#timeouts))
+to be an outdated way of setting an option on the session (default seems to be 5 mins).
+
+So I'd suggest:
+
+```py
+async def fetch(session, url):
+    async with session.get(url) as response:
+        return await response.text()
+```
+
+and to copy the [client reference](https://docs.aiohttp.org/en/v3.7.3/client_reference.html):
+
+```py
+async def fetch(client):
+    async with client.get('http://python.org') as resp:
+        assert resp.status == 200
+        return await resp.text()
+
+async def main():
+    async with aiohttp.ClientSession() as client:
+        html = await fetch(client)
+        print(html)
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main())
+```
