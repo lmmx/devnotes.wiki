@@ -11,3 +11,8 @@
   ```vim
   :%s/o/a/g | wn
   ```
+  
+  You might combine this with grep to find the files with the matching string:
+  ```sh
+  vim $(grep -r "o" | cut -d ":" -f 1 | sort | uniq)
+  ```
