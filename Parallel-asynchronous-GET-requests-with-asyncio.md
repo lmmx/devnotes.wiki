@@ -153,6 +153,10 @@ I quite liked this demo ([via](https://stackoverflow.com/a/48261157/2668831)):
 
 - I removed the `pipe` part and added a generator function (TODO: try an async generator)
 
+<details><summary><em>Code example</em></summary>
+
+<p>
+
 ```py
 import asyncio
 import aiohttp
@@ -183,11 +187,19 @@ loop.run_until_complete(main(get_urls()))
 loop.close()
 ```
 
+</p>
+
+</details>
+
 ...but it doesn't actually download anything!
 
 It's clear though that the HTTP GET request would go where the `asyncio.sleep` is,
 and an example of that can be found
 [here](https://stackoverflow.com/questions/35926917/asyncio-web-scraping-101-fetching-multiple-urls-with-aiohttp):
+
+<details><summary><em>Code example</em></summary>
+
+<p>
 
 ```py
 import aiohttp
@@ -214,6 +226,10 @@ if __name__ == '__main__':
             fetch_all(session, urls, loop))
         # do something with the the_results
 ```
+
+</p>
+
+</details>
 
 I found this example didn't actually run as intended any more, but the important
 part is to see the GET request taking place within the `fetch` (async) function:
@@ -247,6 +263,10 @@ async def fetch(session, url):
 
 and to copy the [client reference](https://docs.aiohttp.org/en/v3.7.3/client_reference.html):
 
+<details><summary><em>Code example</em></summary>
+
+<p>
+
 ```py
 async def fetch(client):
     async with client.get('http://python.org') as resp:
@@ -262,8 +282,16 @@ loop = asyncio.get_event_loop()
 loop.run_until_complete(main())
 ```
 
+</p>
+
+</details>
+
 Notice there's the standard `assert` statement for the HTTP status code, which can just be added
 before the `return await` to give the full example:
+
+<details><summary><em>Code example</em></summary>
+
+<p>
 
 ```py
 import asyncio
@@ -296,9 +324,17 @@ loop.run_until_complete(main(get_urls()))
 loop.close()
 ```
 
+</p>
+
+</details>
+
 ...though in reality my generator function providing the URLs is
 [actually](https://github.com/lmmx/tap/blob/master/src/tap/scrape/stream_url_handling.py)
 a little more complicated:
+
+<details><summary><em>Code example</em></summary>
+
+<p>
 
 ```py
 class StreamUrlSet(EpisodeStreamPartURL):
@@ -338,3 +374,7 @@ class StreamUrlSet(EpisodeStreamPartURL):
             self.increment_pos()
             yield self.make_part_url(p)
 ```
+
+</p>
+
+</details>
