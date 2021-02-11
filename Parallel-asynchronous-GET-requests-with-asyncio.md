@@ -492,7 +492,7 @@ import httpx
 from aiostream import stream
 
 
-def get_urls():
+def gen_urls():
 	for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
 		yield f"https://{s}.spin.systems"
 
@@ -517,7 +517,7 @@ async def main(urls):
 
 
 loop = asyncio.get_event_loop()
-loop.run_until_complete(main(get_urls()))
+loop.run_until_complete(main(gen_urls()))
 loop.close()
 ```
 ⇣
@@ -531,3 +531,4 @@ loop.close()
 ```
 
 - Note that `<Response [404 not found]>` also shows up in STDERR
+- Note that the URL generator is not async (doesn’t seem to matter? TBC)
