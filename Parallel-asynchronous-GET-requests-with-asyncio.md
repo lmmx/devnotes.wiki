@@ -519,27 +519,28 @@ from aiostream import stream
 
 
 def gen_urls():
-	for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
-		yield f"https://{s}.spin.systems"
+    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+        yield f"https://{s}.spin.systems"
 
 
 async def fetch(session, url):
 	response = await session.get(url)
+	#response.raise_for_status()
 	return response
 
 
 async def process(data):
-	print({data.url: data})
+    print({data.url: data})
 
 
 async def main(urls):
-	async with httpx.AsyncClient(http2=True) as session:
-		#await asyncio.gather(*[fetch(session, url) for url in urls])
-		ws = stream.repeat(session)
-		xs = stream.zip(ws, stream.iterate(urls))
-		ys = stream.starmap(xs, fetch, ordered=False, task_limit=10)
-		zs = stream.map(ys, process)
-		return await zs
+    async with httpx.AsyncClient(http2=True) as session:
+        #await asyncio.gather(*[fetch(session, url) for url in urls])
+        ws = stream.repeat(session)
+        xs = stream.zip(ws, stream.iterate(urls))
+        ys = stream.starmap(xs, fetch, ordered=False, task_limit=10)
+        zs = stream.map(ys, process)
+        return await zs
 
 
 loop = asyncio.get_event_loop()
@@ -561,6 +562,8 @@ loop.close()
 </details>
 
 - Note that `<Response [404 not found]>` also shows up in STDERR
+  - Uncommenting `#response.raise_for_status()` will throw an exception
+    (see the example of handling this back at the start)
 - Note that the URL generator is not async (nothing is awaited
   [unlike these examples](https://realpython.com/lessons/asynchronous-generators-python/)).
   - Async. funcdefs may call sync. funcdefs but not _vice versa_
