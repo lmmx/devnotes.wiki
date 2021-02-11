@@ -406,6 +406,10 @@ Furthermore, HTTP/2 is available (but requires the dependency to be specified to
 In brief, you use `httpx` HTTP2 similarly to the above, but as `async with httpx.AsyncClient(http2=True)`
 which makes the working code snippet:
 
+<details><summary><em>Code example</em></summary>
+
+<p>
+
 ```py
 import asyncio
 import httpx
@@ -437,10 +441,18 @@ loop.run_until_complete(main(get_urls()))
 loop.close()
 ```
 
+</p>
+
+</details>
+
 - Note that here the response doesn’t have a `text` method, as HTTP/2 is a binary protocol (making it more efficient)
   not a text protocol
 
 An alternative way of writing this is shown [here](https://stackoverflow.com/a/61550673/2668831)
+
+<details><summary><em>Code example</em></summary>
+
+<p>
 
 ```py
 import aiohttp
@@ -457,8 +469,15 @@ async with httpx.AsyncClient() as session:
     await asyncio.gather(*[call_url(session)
 ```
 
+</p>
+
+</details>
+
 with a little rejigging this becomes:
 
+<details><summary><em>Code example</em></summary>
+
+<p>
 
 ```py
 import asyncio
@@ -481,12 +500,19 @@ loop.run_until_complete(main(get_urls()))
 loop.close()
 ```
 
+</p>
+
+</details>
+
 However this lacks the nice `itertools`-like combinatorial operators from `aiostream`
 
 We can now put them back in to handle callbacks:
 
-```py
+<details><summary><em>Code example</em></summary>
 
+<p>
+
+```py
 import asyncio
 import httpx
 from aiostream import stream
@@ -529,6 +555,10 @@ loop.close()
 {URL('https://ocu.spin.systems'): <Response [200 OK]>}
 {URL('https://poll.spin.systems'): <Response [200 OK]>}
 ```
+
+</p>
+
+</details>
 
 - Note that `<Response [404 not found]>` also shows up in STDERR
 - Note that the URL generator is not async (nothing is awaited
