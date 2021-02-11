@@ -402,3 +402,132 @@ Furthermore, HTTP/2 is available (but requires the dependency to be specified to
   a [sans-I/O parser](https://github.com/python-hyper/h11)
   - [Docs](https://www.python-httpx.org/), [quick start](https://www.python-httpx.org/quickstart/),
     [async support](https://www.python-httpx.org/async/), [HTTP/2](https://www.python-httpx.org/http2/)
+
+In brief, you use `httpx` HTTP2 similarly to the above, but as `async with httpx.AsyncClient(http2=True)`
+which makes the working code snippet:
+
+```py
+import asyncio
+import httpx
+import random
+from aiostream import stream
+
+async def main(urls):
+    async with httpx.AsyncClient(http2=True) as session:
+        ws = stream.repeat(session)
+        xs = stream.zip(ws, stream.iterate(urls))
+        ys = stream.starmap(xs, fetch, ordered=False, task_limit=10)
+        zs = stream.map(ys, process)
+        await zs
+
+async def fetch(session, url):
+    async with session.get(url) as response:
+        assert response.status == 200
+        return await response.text()
+
+async def process(data):
+    print(data)
+
+def get_urls():
+    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+        yield f"https://{s}.spin.systems"
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(get_urls()))
+loop.close()
+```
+
+- Note that here the response doesn’t have a `text` method, as HTTP/2 is a binary protocol (making it more efficient)
+  not a text protocol
+
+An alternative way of writing this is shown [here](https://stackoverflow.com/a/61550673/2668831)
+
+```py
+import aiohttp
+import asyncio
+import time
+import httpx
+
+async def call_url(session):
+    url = "https://services.cancerimagingarchive.net/services/v3/TCIA/query/getCollectionValues"
+    response = await session.request(method='GET', url=url)
+    return response
+
+async with httpx.AsyncClient() as session:
+    await asyncio.gather(*[call_url(session)
+```
+
+with a little rejigging this becomes:
+
+
+```py
+import asyncio
+import httpx
+
+def get_urls():
+    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+        yield f"https://{s}.spin.systems"
+
+async def call_url(session, url):
+    response = await session.get(url)
+    return response
+
+async def main(urls):
+    async with httpx.AsyncClient(http2=True) as session:
+        await asyncio.gather(*[call_url(session, url) for url in urls])
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(get_urls()))
+loop.close()
+```
+
+However this lacks the nice `itertools`-like combinatorial operators from `aiostream`
+
+We can now put them back in to handle callbacks:
+
+```py
+
+import asyncio
+import httpx
+from aiostream import stream
+
+
+def get_urls():
+	for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+		yield f"https://{s}.spin.systems"
+
+
+async def fetch(session, url):
+	response = await session.get(url)
+	return response
+
+
+async def process(data):
+	print({data.url: data})
+
+
+async def main(urls):
+	async with httpx.AsyncClient(http2=True) as session:
+		#await asyncio.gather(*[fetch(session, url) for url in urls])
+		ws = stream.repeat(session)
+		xs = stream.zip(ws, stream.iterate(urls))
+		ys = stream.starmap(xs, fetch, ordered=False, task_limit=10)
+		zs = stream.map(ys, process)
+		return await zs
+
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(get_urls()))
+loop.close()
+```
+⇣
+```STDOUT
+{URL('https://cal.spin.systems'): <Response [404 not found]>}
+{URL('https://pore.spin.systems'): <Response [200 OK]>}
+{URL('https://qrx.spin.systems'): <Response [200 OK]>}
+{URL('https://conf.spin.systems'): <Response [200 OK]>}
+{URL('https://ocu.spin.systems'): <Response [200 OK]>}
+{URL('https://poll.spin.systems'): <Response [200 OK]>}
+```
+
+- Note that `<Response [404 not found]>` also shows up in STDERR
