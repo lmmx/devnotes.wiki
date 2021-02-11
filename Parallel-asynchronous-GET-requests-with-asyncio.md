@@ -531,4 +531,6 @@ loop.close()
 ```
 
 - Note that `<Response [404 not found]>` also shows up in STDERR
-- Note that the URL generator is not async (doesn’t seem to matter? TBC)
+- Note that the URL generator is not async (nothing is awaited
+  [unlike these examples](https://realpython.com/lessons/asynchronous-generators-python/)).
+  - Async. funcdefs may call sync. funcdefs but not _vice versa_
