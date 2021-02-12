@@ -95,8 +95,8 @@ In an appendix, the README says:
 > 
 > Obtain the latest Lame and MAD source code from approprate locations.
 > 
-> [Lame MP3 encoder](http://lame.sourceforge.net)
-> [MAD MP3 decoder](http://www.underbit.com/products/mad)
+> - [Lame MP3 encoder](http://lame.sourceforge.net)
+> - [MAD MP3 decoder](http://www.underbit.com/products/mad)
 > 
 > If your system is setup to compile software, then the following commands
 > can be used.  Note: since SoX is distributed as a 32-bit i386 binary,
@@ -114,3 +114,5 @@ In an appendix, the README says:
 > make
 > sudo make install
 > ```
+
+
