@@ -581,6 +581,8 @@ libraries
 /usr/lib/
 ```
 
+- There are a lot of lines here, the only important one is `/usr/lib/x86_64-linux-gnu/` (6th line from the last)
+
 I also tried a completely unrelated cross-compilation [of `cgo`](https://stackoverflow.com/questions/38797098/cgo-cross-compile-failing-to-find-libraries):
 
 > So the problem is that for the cross-compiler to properly find its headers and libraries it needs
@@ -596,4 +598,152 @@ so the `configure` call would become:
 
 ...but this made no difference
 
+Adding `-print-search-dirs` to the `CFLAGS` confirmed that `/usr/lib/x86_64-linux-gcc` is definitely
+searched when looking for the files it says it can't find
 
+```STDERR
+configure:3677: checking whether the C compiler works
+configure:3699: gcc -march=i386 -m32 -print-search-dirs  -march=i386 conftest.c  >&5
+install: /usr/lib/gcc/x86_64-linux-gnu/9/
+programs:
+=/usr/lib/gcc/x86_64-linux-gnu/9/:/usr/lib/gcc/x86_64-linux-gnu/9/:/usr/lib/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/9/:/usr/lib/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/x86_64-linux-gnu/9/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/i386-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/
+libraries:
+=/usr/lib/gcc/x86_64-linux-gnu/9/32/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/9/32/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/i386-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/../lib32/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../x86_64-linux-gnu/9/32/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../i386-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../lib32/:/lib/x86_64-linux-gnu/9/32/:/lib/i386-linux-gnu/:/lib/../lib32/:/usr/lib/x86_64-linux-gnu/9/32/:/usr/lib/i386-linux-gnu/:/usr/lib/../lib32/:/usr/lib/gcc/x86_64-linux-gnu/9/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/9/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/i386-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../x86_64-linux-gnu/9/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../i386-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/9/../../../:/lib/x86_64-linux-gnu/9/:/lib/i386-linux-gnu/:/lib/:/usr/lib/x86_64-linux-gnu/9/:/usr/lib/i386-linux-gnu/:/usr/lib/
+configure:3703: $? = 0
+configure:3741: result: no
+```
+
+If we split those lines of programs and libraries at the colons we get
+
+```sh
+tail --lines=+112 config.log | head -2 | tr ":" "\n"
+```
+⇣
+```STDERR
+programs
+ =/usr/lib/gcc/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/i386-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/
+libraries
+ =/usr/lib/gcc/x86_64-linux-gnu/9/32/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/9/32/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/i386-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/../lib32/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../x86_64-linux-gnu/9/32/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../i386-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../lib32/
+/lib/x86_64-linux-gnu/9/32/
+/lib/i386-linux-gnu/
+/lib/../lib32/
+/usr/lib/x86_64-linux-gnu/9/32/
+/usr/lib/i386-linux-gnu/
+/usr/lib/../lib32/
+/usr/lib/gcc/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/i386-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../i386-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../
+/lib/x86_64-linux-gnu/9/
+/lib/i386-linux-gnu/
+/lib/
+/usr/lib/x86_64-linux-gnu/9/
+/usr/lib/i386-linux-gnu/
+/usr/lib/
+```
+
+Again there are a lot of lines, but notice that the one important line (`/usr/lib/x86_64-linux-gnu/`) is now missing!
+Instead, there is `/usr/lib/i386-linux-gnu/`, which suggests two solutions could resolve this error:
+
+1. Add `/usr/lib/x86_64-linux-gnu/` to the library search path
+2. Add the i386 packages which provide these dependencies
+
+As mentioned above, it appears that the files in question come from `libc6-dev`, which I verified
+with:
+
+```sh
+dpkg -S crti.o
+```
+⇣
+```STDOUT
+libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/crti.o
+```
+
+To get an i386 build of the package we just run
+
+```sh
+apt install libc6-dev:i386
+```
+⇣
+```STDOUT
+The following additional packages will be installed:
+  libcrypt-dev:i386 linux-libc-dev:i386
+Suggested packages:
+  glibc-doc:i386
+The following NEW packages will be installed
+  libc6-dev:i386 libcrypt-dev:i386 linux-libc-dev:i386
+```
+
+...and now we have
+
+```sh
+find / -iname "Scrt1.o" 2> /dev/null
+find / -iname "crti.o" 2> /dev/null
+```
+⇣
+```STDOUT
+/usr/lib/i386-linux-gnu/Scrt1.o
+/usr/lib/x86_64-linux-gnu/Scrt1.o
+/usr/lib/i386-linux-gnu/crt1.o
+/usr/lib/x86_64-linux-gnu/crt1.o
+```
+
+...so I'd expect the `configure` call to work now...
+
+```sh
+./configure CFLAGS="-march=i386 -m32" LDFLAGS="-march=i386" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu
+```
+⇣
+```STDOUT
+configure:3677: checking whether the C compiler works
+configure:3699: gcc -march=i386 -m32  -march=i386 conftest.c  >&5
+/usr/bin/ld: skipping incompatible /usr/lib/gcc/x86_64-linux-gnu/9/libgcc.a when searching for -lgcc
+/usr/bin/ld: cannot find -lgcc
+/usr/bin/ld: skipping incompatible /usr/lib/gcc/x86_64-linux-gnu/9/libgcc.a when searching for -lgcc
+/usr/bin/ld: cannot find -lgcc
+collect2: error: ld returned 1 exit status
+```
+
+So now we just need to get a compatible (presumably i386) `libgcc.a` file
+
+```sh
+dpkg -S libgcc.a
+```
+⇣
+```STDOUT
+libgcc-9-dev:amd64: /usr/lib/gcc/x86_64-linux-gnu/9/libgcc.a
+```
+
+So this suggests we also need:
+
+```sh
+apt install libgcc-9-dev:i386
+```
+⇣
+```STDOUT
+The following additional packages will be installed:
+  gcc-9-base:i386 libasan5:i386 libitm1:i386 libquadmath0:i386 libubsan1:i386
+The following NEW packages will be installed
+  gcc-9-base:i386 libasan5:i386 libgcc-9-dev:i386 libitm1:i386 libquadmath0:i386
+  libubsan1:i386
+```
+
+...and again run the `configure` call...
+
+(The error didn't change: TODO add the `-print-search-dirs` again and continue...)
