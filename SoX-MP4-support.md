@@ -115,4 +115,35 @@ In an appendix, the README says:
 > sudo make install
 > ```
 
+So even though it's not stated, we can compare this instruction to the listing for MP3 on
+[the features page](http://sox.sourceforge.net/Docs/Features):
 
+> MP2/MP3 (with optional libmad, libtwolame and libmp3lame libraries)
+
+So by rephrasing the MP3 instructions, we can surmise that the requirements for MP4 will be something like:
+
+- "placing FFMPEG encoding library and/or FFMPEG decoding library into a standard library search location such
+  as `/usr/lib` or set `LTDL_LIBRARY_PATH` to location."
+  - The FFMPEG source code includes 7 libraries:
+    ```
+    libavcodec libavformat libavutil libavfilter libavdevice libswresample libswscale
+    ```
+  - Of these, `libavcodec` and `libavformat` sound the most like decoding libraries.
+
+- "These can be compiled yourself, they may turn up on searches of the internet
+  or may be included with other MP3 applications already installed
+  on your system. Try searching for `libmp4ffmpeg.dylib` and `libffmepg.dylib`."
+  - The 32-bit versions will not be likely to be found on a 64-bit system I'd presume,
+    but may be available online
+
+- Obtain the latest FFMPEG source code from approprate locations.
+  ([GitHub](https://github.com/FFmpeg/FFmpeg)
+  or [FFMPEG](https://ffmpeg.org/download.html) or
+  [FFMPEG git tree](https://git.ffmpeg.org/ffmpeg.git))
+
+  ```sh
+  cd ffmpeg
+  ./configure CFLAGS="-arch i386 -m32" LDFALGS="-arch i386"
+  make
+  sudo make install
+  ```
