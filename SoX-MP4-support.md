@@ -132,7 +132,7 @@ So by rephrasing the MP3 instructions, we can surmise that the requirements for 
 
 - "These can be compiled yourself, they may turn up on searches of the internet
   or may be included with other MP3 applications already installed
-  on your system. Try searching for `libmp4ffmpeg.dylib` and `libffmepg.dylib`."
+  on your system. Try searching for `libmp4ffmpeg.dylib` and `libffmpeg.dylib`."
   - The 32-bit versions will not be likely to be found on a 64-bit system I'd presume,
     but may be available online
 
