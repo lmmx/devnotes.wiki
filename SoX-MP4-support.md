@@ -149,6 +149,11 @@ So by rephrasing the MP3 instructions, we can surmise that the requirements for 
 
 - "placing FFMPEG encoding library and/or FFMPEG decoding library into a standard library search location such
   as `/usr/lib` or set `LTDL_LIBRARY_PATH` to location."
+  - FFMPEG “offers MPEG-4 Part 2 video encoder under LGPL, and MPEG-4 Part 10 through libx264 under GPL”
+    ([via](https://stackoverflow.com/a/11169697/2668831))
+    - x264 [“is just an encoder”](https://en.wikipedia.org/wiki/List_of_open-source_codecs)
+    - “Codecs in the libavcodec library from the FFmpeg project [include] MPEG-4 part 2”
+    - “Decoders in the libavcodec library [include] H.264”
   - The FFMPEG source code includes 7 libraries:
     ```
     libavcodec libavformat libavutil libavfilter libavdevice libswresample libswscale
