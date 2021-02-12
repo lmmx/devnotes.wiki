@@ -1,0 +1,116 @@
+SoX lists MP4 support on [its features page](http://sox.sourceforge.net/Docs/Features):
+
+> MP4, AAC, AC3, WAVPACK, AMR-NB files (with optional ffmpeg library)
+
+So install `ffmpeg`:
+
+```sh
+sudo apt install ffmpeg
+```
+
+To check the formats `sox` and ffmpeg will read:
+
+```sh
+sox --help-format all
+ffmpeg -formats
+ffmpeg -codecs
+```
+
+- `ffmpeg -formats` gives a line:
+
+  ```
+    E mp4             MP4 (MPEG-4 Part 14)
+  ```
+
+  in which the `E` indicates "[Muxing](https://en.wikipedia.org/wiki/Multiplexing) supported"
+
+To test out the support:
+
+```sh
+sox output.mp4 output.wav
+```
+⇣
+```STDERR
+sox FAIL formats: no handler for file extension `mp4'
+```
+
+or even simply use the `play` utility SoX provides:
+
+```sh
+play output.mp4
+```
+⇣
+```STDERR
+play WARN alsa: can't encode 0-bit Unknown or not applicable
+play FAIL formats: no handler for file extension `mp4'
+```
+
+---
+
+Since `sox` doesn't work with `ffmpeg` to read MP4 'out of the box' (i.e. from pre-built binary)
+we will follow [this suggestion](https://stackoverflow.com/a/3658719/2668831):
+
+> Yes..sox has support for mp4, m4p, & m4a. They're marked as optional in the pdf manual. Perhaps one
+> has to compile sox from the source files e.g. the sox(version number).tar.gz source package...unpack
+> it using an archive manager, then do something like make, make install, etc... while including the
+> additional option for the mp4 types of files. Checkout the README file in the package to make sure.
+
+First remove the `apt`-installed binary and any other libraries it pulled in:
+
+```sh
+sudo apt purge --autoremove sox
+```
+⇣
+```STDERR
+The following packages will be REMOVED
+  libsox-fmt-alsa* libsox-fmt-base* libsox3* sox*
+```
+
+The source code can be downloaded from the repo as
+
+```sh
+git clone https://git.code.sf.net/p/sox/code sox-code
+```
+
+in which the `README.osx` (by which they mean Unix, i.e. OSX and Linux)
+
+In an appendix, the README says:
+
+> Appendix - MP3 Support
+> ----------------------
+> 
+> SoX contains support for reading and writing MP3 files but does not ship
+> with the dylib's that perform decoding and encoding of MP3 data because
+> of patent restrictions.  For further details, refer to:
+> 
+> [https://en.wikipedia.org/wiki/MP3#Licensing_and_patent_issues](https://en.wikipedia.org/wiki/MP3#Licensing_and_patent_issues)
+> 
+> MP3 support can be enabled by placing Lame encoding library and/or
+> MAD decoding library into a standard library search location such
+> as `/usr/lib` or set `LTDL_LIBRARY_PATH` to location.
+> 
+> These can be compiled yourself, they may turn up on searches of the internet
+> or may be included with other MP3 applications already installed
+> on your system. Try searching for `libmp3lame.dylib` and `libmad.dylib`.
+> 
+> Obtain the latest Lame and MAD source code from approprate locations.
+> 
+> [Lame MP3 encoder](http://lame.sourceforge.net)
+> [MAD MP3 decoder](http://www.underbit.com/products/mad)
+> 
+> If your system is setup to compile software, then the following commands
+> can be used.  Note: since SoX is distributed as a 32-bit i386 binary,
+> the library must match that format as well:
+> 
+> ```sh
+> cd lame-398-2
+> ./configure CFLAGS="-arch i386 -m32" LDFALGS="-arch i386"
+> make
+> sudo make install
+> 
+> 
+> cd libmad-0.15.1b
+> ./configure CFLAGS="-arch i386 -m32" LDFALGS="-arch i386"
+> make
+> sudo make install
+> ```
