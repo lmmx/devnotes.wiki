@@ -104,21 +104,46 @@ In an appendix, the README says:
 > 
 > ```sh
 > cd lame-398-2
-> ./configure CFLAGS="-arch i386 -m32" LDFALGS="-arch i386"
+> ./configure CFLAGS="-arch i386 -m32" LDFLAGS="-arch i386"
 > make
 > sudo make install
 > 
 > 
 > cd libmad-0.15.1b
-> ./configure CFLAGS="-arch i386 -m32" LDFALGS="-arch i386"
+> ./configure CFLAGS="-arch i386 -m32" LDFLAGS="-arch i386"
 > make
 > sudo make install
 > ```
+
+The `-m32` flag to `gcc` is mentioned [here](https://stackoverflow.com/a/3328054/2668831)
+in a suggestion of the unusual format:
+
+```sh
+CPPFLAGS=-m32 ./configure ...
+```
+
+and then below this a longer suggestion:
+
+```sh
+./configure --build=i686-pc-linux-gnu "CFLAGS=-m32" "CXXFLAGS=-m32" "LDFLAGS=-m32"
+```
+
+which has the `CXXFLAGS` parameter set too. The suggestion we got for MP3s just had `CFLAGS` and `LDFLAGS`
+
+```sh
+./configure CFLAGS="-arch i386 -m32" LDFLAGS="-arch i386"
+```
+
+(Come back here if the configure step encounters problems)
 
 So even though it's not stated, we can compare this instruction to the listing for MP3 on
 [the features page](http://sox.sourceforge.net/Docs/Features):
 
 > MP2/MP3 (with optional libmad, libtwolame and libmp3lame libraries)
+
+To get MP4 support for SoX we’ll need to compile 32-bit i386 binaries and statically link them
+[somewhere](https://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html#AEN80) SoX can find them
+like `/usr/lib/`.
 
 So by rephrasing the MP3 instructions, we can surmise that the requirements for MP4 will be something like:
 
