@@ -189,7 +189,7 @@ So by rephrasing the MP3 instructions, we can surmise that the requirements for 
   sudo make install
   ```
 
-However the problem here is there's no `configure` for `libavcodec` alone. That leaves 2 options:
+However a problem arises: there's no `configure` for `libavcodec` alone! That leaves 2 options:
 
 - Build `ffmpeg` from source but add a bunch of flags that prevent installing all libraries (?)
 - Install from APT: `apt install libavcodec-extra:i386` (use `--dry-run` to just see what would change)
@@ -271,3 +271,329 @@ The following NEW packages will be installed
 </p>
 
 </details>
+
+To check what changed (what was installed) by this command, run
+
+```sh
+diff <(ls /usr/lib/i386-linux-gnu/) <(cat usr_lib_i386_list.txt) | grep -E "^<"
+```
+
+The following line of output indicates the file `/usr/lib/i386-linux-gnu/libavcodec.so.58` exists (i.e. version 58 of libavcodec):
+
+```STDOUT
+< libavcodec.so.58
+```
+
+- (There should be nothing uninstalled, i.e. changing the last argument to `"^>"` should give nothing)
+
+Additionally, no non-i386 libraries should've changed. These should give nothing:
+
+```sh
+diff <(ls /usr/lib/x86_64-linux-gnu/) <(cat usr_lib_x86_list.txt)
+diff <(ls /usr/lib/) <(cat usr_lib_list.txt)
+```
+
+The point of all of this was so SoX would be able to use them.
+
+First I tried to just re-install it and check if anything changed (I didn't expect it to,
+as it was pre-built so obviously could not find the statically linked libraries I just installed)
+then I moved on to build from source:
+
+- There is a `configure.ac` file but no `configure` script so we run `autoconf`
+  ([via](https://unix.stackexchange.com/a/158961/89254))
+
+I'd expect something like this:
+
+```sh
+cd sox-code
+autoconf
+./configure CFLAGS="-arch i386 -m32" LDFLAGS="-arch i386"
+make
+sudo make install
+```
+
+The file `osxbuild` is a little more complex (and specific to OSX) but involves:
+
+```sh
+autoreconf -i
+```
+
+- The `-i` is for "install" and means the missing auxiliary files (in particular `configure` will be
+  "installed" to the directory, i.e. created there)
+
+so first get `autoreconf` from `autoconf`:
+
+```sh
+apt install autoconf
+```
+
+- We get the same error twice: _Libtool library used but 'LIBTOOL' is undefined_
+  - It suggests to put `LT_INIT` in `configure.ac` or to check its definition is in `aclocal`'s
+    search path
+  - Inspecting `configure.ac`, the variable `LT_INIT` is set as `LT_INIT([win32-dll])`, clearly
+    wrong!
+
+So it seems the standard version of `sox` is Mac-only, boo. However this just means that it can't
+be how the Ubuntu-distributed binaries were built, which means that we must be able to get their
+source tarballs from launchpad and build those instead, never mind the official repo.
+
+By following the upstream link from [the sox package in Ubuntu](https://launchpad.net/ubuntu/+source/sox)
+to [the sox project](https://launchpad.net/sox) to the
+[repo for sox](https://code.launchpad.net/~spvkgn/sox/+git/sox)
+
+...but this has the same problem, the `LT_INIT` line says "win32-dll"...
+
+Another option is [to download the package source](https://askubuntu.com/questions/28372/how-do-i-get-and-modify-the-source-code-of-packages-installed-through-apt-get)
+through APT (into the current working directory)
+
+```sh
+cd ~/opt
+apt-get source sox
+```
+
+However I get the error that I "don't have src URIs" in `/etc/apt/sources.list`
+
+- I'm on Mint 20.1 Ulyssa with an Ubuntu 20.04 Focal Fossa base
+
+- [This](https://askubuntu.com/questions/496549/error-you-must-put-some-source-uris-in-your-sources-list#857433)
+  suggests `software-properties-gtk` (available as "Software Sources" in the menu),
+  which has an option for "Source code repositories", which when set to use updates
+  the APT cache.
+
+  - For me this did not update the `sources.list` file, I added
+    [an answer with my alternative](https://askubuntu.com/a/1315897/266014)
+
+    ```
+    deb http://archive.ubuntu.com/ubuntu/ focal main restricted universe multiverse
+    deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted universe multiverse
+    
+    deb http://archive.ubuntu.com/ubuntu/ focal-updates main restricted universe multiverse
+    deb-src http://archive.ubuntu.com/ubuntu/ focal-updates main restricted universe multiverse
+    
+    deb http://archive.ubuntu.com/ubuntu/ focal-security main restricted universe multiverse
+    deb-src http://archive.ubuntu.com/ubuntu/ focal-security main restricted universe multiverse
+    
+    deb http://archive.ubuntu.com/ubuntu/ focal-backports main restricted universe multiverse
+    deb-src http://archive.ubuntu.com/ubuntu/ focal-backports main restricted universe multiverse
+    
+    deb http://archive.canonical.com/ubuntu focal partner
+    deb-src http://archive.canonical.com/ubuntu focal partner
+    ```
+
+- Upon running `apt-get source sox` again, I now get notified:
+  > NOTICE: 'sox' packaging is maintained in the 'Git' version control system at:
+  > https://salsa.debian.org/multimedia-team/sox.git
+
+- If we once again download the source code from the *real* packaged repo source:
+
+  ```sh
+  git clone https://salsa.debian.org/multimedia-team/sox.git sox-deb
+  ```
+
+- It turns out this is actually on the launchpad page (click the "Latest upload" then the tarball
+  there has the same content as the git repo)
+
+- We can see with `diff` that there is no difference (except of course that we get the `.git`
+  directory in `sox-deb`). If you're doing this manually I'd go for the git repo for neatness,
+  if automating efficiently go for the tarball and unpack it.
+
+So once again uninstall `sox`:
+
+```sh
+sudo apt purge --autoremove sox
+```
+
+and now this repo has actually got some auxiliary files like `configure`, so no need to run
+`autoreconf`, and we can use the original plan for installing:
+
+```sh
+cd sox-deb
+./configure CFLAGS="-arch i386 -m32" LDFLAGS="-arch i386"
+make
+sudo make install
+```
+
+This time the `configure` step gives the following error (which was warned about earlier on!)
+
+```STDERR
+checking build system type... x86_64-unknown-linux-gnu
+checking host system type... x86_64-unknown-linux-gnu
+checking target system type... x86_64-unknown-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking for gcc... gcc
+checking whether the C compiler works... no
+configure: error: in `/home/louis/opt/sox-deb':
+configure: error: C compiler cannot create executables
+See `config.log' for more details
+```
+
+- We can see the error arises on the first 3 lines: `target system type` should not be
+  `x86_64-unknown-linux-gnu`, we're targetting i386!
+- `C compiler cannot create executables` is an error that arises when "cross-compiling",
+  that is when compiling for a different target OS than the build/host system's (which
+  here is compiling for 32-bit Linux while the host is 64-bit Linux).
+- To overcome it, we need to supply the `configure` call with the information since it
+  won't guess it from the `CFLAGS` (either of these are fine):
+
+  ```sh
+  --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu
+  --build=x86_64-unknown-linux-gnu --host=x86_64-unknown-linux-gnu --target=i386-unknown-linux-gnu
+  ```
+
+This makes the full setup:
+
+```sh
+cd sox-deb
+./configure CFLAGS="-arch i386 -m32" LDFLAGS="-arch i386" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu
+make
+sudo make install
+```
+
+The `configure` call then gives:
+
+```STDERR
+checking build system type... x86_64-unknown-linux-gnu
+checking host system type... x86_64-unknown-linux-gnu
+checking target system type... i386-unknown-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking for x86_64-unknown-linux-gnu-gcc... no
+checking for gcc... gcc
+checking whether the C compiler works... no
+configure: error: in `/home/louis/opt/sox-deb':
+configure: error: C compiler cannot create executables
+See `config.log' for more details
+```
+
+> Aside: a cool option to get around this is LXD [as here](https://stackoverflow.com/a/24697226/2668831)
+
+I can silence the failing checks for `x86_64-unknown-linux-gnu-gcc` by omitting the `--build` and
+`--host` flags, doing so doesn't stop the C compiler check failing though, which highlights the real
+problem upon inspecting `config.log`:
+
+```STDERR
+configure:3677: checking whether the C compiler works
+configure:3699: gcc -arch i386 -m32  -arch i386 conftest.c  >&5
+gcc: error: i386: No such file or directory
+gcc: error: i386: No such file or directory
+gcc: error: unrecognized command line option '-arch'
+gcc: error: unrecognized command line option '-arch'
+```
+
+and that's [because it's for OSX `gcc`](https://stackoverflow.com/a/4391256/2668831), which makes
+sense as the original README I was reading from was for OSX
+
+> The `-arch` option is part of the Apple extensions to `gcc`.  You need to use the `gcc` supplied
+> by Apple's Developer Tools, `Xcode`.
+
+checking `man` shows that it [should be `-march` instead](https://stackoverflow.com/a/8184661/2668831)
+
+> The `-arch` option is only in the Apple-provided version of `gcc`. Change `CFLAGS` (which might be
+> set via your environment, your makefile, or your configure options) so it uses `-march` or `-m32`
+> instead.
+
+This changes the `configure` call to:
+
+```sh
+./configure CFLAGS="-march=i386 -m32" LDFLAGS="-march=i386" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu
+```
+
+and _finally_ a more interesting error appears in `config.log`:
+
+```STDERR
+configure:3677: checking whether the C compiler works
+configure:3699: gcc -march=i386 -m32  -march=i386 conftest.c  >&5
+/usr/bin/ld: cannot find Scrt1.o: No such file or directory
+/usr/bin/ld: cannot find crti.o: No such file or directory
+/usr/bin/ld: skipping incompatible /usr/lib/gcc/x86_64-linux-gnu/9/libgcc.a when searching for -lgcc
+/usr/bin/ld: cannot find -lgcc
+/usr/bin/ld: skipping incompatible /usr/lib/gcc/x86_64-linux-gnu/9/libgcc.a when searching for -lgcc
+/usr/bin/ld: cannot find -lgcc
+collect2: error: ld returned 1 exit status
+```
+
+Looking up these files `Scrt1.o` and `crti.o`, I found ([1](https://github.com/blacklabelops-legacy/rsnapshot/issues/4),
+[2](https://github.com/hound-search/hound/issues/238)) they can be acquired from the package `musl-dev` (on APT), however
+this usually seems to occur in Docker (Alpine Linux is a minimal Linux distro for application containers). I tried
+installing it and it didn't change the error, so I uninstalled it again.
+
+In fact, I can see the files were already there:
+
+```sh
+find / -iname "Scrt1.o" 2> /dev/null
+find / -iname "crti.o" 2> /dev/null
+```
+⇣
+```STDERR
+/usr/lib/x86_64-linux-gnu/Scrt1.o
+/usr/lib/x86_64-linux-gnu/crt1.o
+```
+
+This was also explored [here](https://stackoverflow.com/questions/54607496/how-to-add-a-directory-to-the-search-path-of-gcc-crti-o-not-found)
+(this Q&A seems to suggest they come from `libc6-dev` but I'm not certain of this).
+
+It suggests `gcc -print-search-dirs` to diagnose the search paths, which for me gives:
+
+```sh
+gcc -print-search-dirs | tr ":" "\n"
+```
+⇣
+```STDOUT
+install
+ /usr/lib/gcc/x86_64-linux-gnu/9/
+programs
+ =/usr/lib/gcc/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/x86_64-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/bin/
+libraries
+ =/usr/lib/gcc/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/../lib/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../x86_64-linux-gnu/9/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../x86_64-linux-gnu/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../lib/
+/lib/x86_64-linux-gnu/9/
+/lib/x86_64-linux-gnu/
+/lib/../lib/
+/usr/lib/x86_64-linux-gnu/9/
+/usr/lib/x86_64-linux-gnu/
+/usr/lib/../lib/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../../x86_64-linux-gnu/lib/
+/usr/lib/gcc/x86_64-linux-gnu/9/../../../
+/lib/
+/usr/lib/
+```
+
+I also tried a completely unrelated cross-compilation [of `cgo`](https://stackoverflow.com/questions/38797098/cgo-cross-compile-failing-to-find-libraries):
+
+> So the problem is that for the cross-compiler to properly find its headers and libraries it needs
+> a [`--sysroot` option](https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html), in your case
+> `--sysroot /am335x_toolchain/` added both to CGO_CFLAGS and CGO_LDFLAGS.
+
+By analogy we would change `/am335x_toolchain/` to `/usr/lib/x86_64-linux-gnu/`,
+so the `configure` call would become:
+
+```sh
+./configure CFLAGS="-march=i386 -m32 --sysroot=/usr/lib/x86_64-linux-gnu/" LDFLAGS="-march=i386 --sysroot=/usr/lib/x86_64-linux-gnu/" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu
+```
+
+...but this made no difference
+
+
