@@ -152,19 +152,20 @@ So by rephrasing the MP3 instructions, we can surmise that the requirements for 
   - FFMPEG “offers MPEG-4 Part 2 video encoder under LGPL, and MPEG-4 Part 10 through libx264 under GPL”
     ([via](https://stackoverflow.com/a/11169697/2668831))
     - x264 [“is just an encoder”](https://en.wikipedia.org/wiki/List_of_open-source_codecs)
+      (like LAME is for MP3)
     - “Codecs in the libavcodec library from the FFmpeg project [include] MPEG-4 part 2”
-    - “Decoders in the libavcodec library [include] H.264”
+    - “Decoders in the libavcodec library [include] H.264” (like MAD is for MP3)
   - The FFMPEG source code includes 7 libraries:
     ```
     libavcodec libavformat libavutil libavfilter libavdevice libswresample libswscale
     ```
-  - Of these, `libavcodec` and `libavformat` sound the most like decoding libraries.
+  - Of these, `libavcodec` is the only encoding/decoding library, but `libavformat` sounds important too(?)
 
 - "These can be compiled yourself, they may turn up on searches of the internet
   or may be included with other MP3 applications already installed
   on your system. Try searching for `libmp4ffmpeg.dylib` and `libffmpeg.dylib`."
   - The 32-bit versions will not be likely to be found on a 64-bit system I'd presume,
-    but may be available online
+    but may be available online (but I’d rather just build myself)
 
 - Obtain the latest FFMPEG source code from approprate locations.
   ([GitHub](https://github.com/FFmpeg/FFmpeg)
@@ -172,7 +173,7 @@ So by rephrasing the MP3 instructions, we can surmise that the requirements for 
   [FFMPEG git tree](https://git.ffmpeg.org/ffmpeg.git))
 
   ```sh
-  cd ffmpeg
+  cd ffmpeg/libavcodec/
   ./configure CFLAGS="-arch i386 -m32" LDFALGS="-arch i386"
   make
   sudo make install
