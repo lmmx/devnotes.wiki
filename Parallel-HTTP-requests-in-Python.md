@@ -1,3 +1,5 @@
+> **Edit:** thankfully this is now outdated! See [[Parallel asynchronous GET requests with asyncio]] instead
+
 - I've come across this in Go and thought it looked hairy, but the solution in Python seems simple (and old news even!)
 - Will Larson's 2008 blog post shares the following (which I've Py3-ified and replaced `urllib` with `requests`):
 

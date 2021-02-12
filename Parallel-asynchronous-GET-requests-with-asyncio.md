@@ -386,3 +386,184 @@ class StreamUrlSet(EpisodeStreamPartURL):
 </p>
 
 </details>
+
+## HTTPX
+
+Michael Kennedy [recommends](https://twitter.com/mkennedy/status/1351666061007982593?s=21)
+[`httpx`](https://www.python-httpx.org/) instead of `aiohttp` (as mentioned above it’s
+focused on the bilateral communication of a client and a server)
+
+> [HTTPX is] single purpose -- just about being a client. Whereas
+> aiohttp is great but is both client and server framework.
+
+Furthermore, HTTP/2 is available (but requires the dependency to be specified to pip as `httpx[http2]`)
+
+- Under the hood `httpx` uses [`h11`](https://sans-io.readthedocs.io/),
+  a [sans-I/O parser](https://github.com/python-hyper/h11)
+  - [Docs](https://www.python-httpx.org/), [quick start](https://www.python-httpx.org/quickstart/),
+    [async support](https://www.python-httpx.org/async/), [HTTP/2](https://www.python-httpx.org/http2/)
+
+In brief, you use `httpx` HTTP2 similarly to the above, but as `async with httpx.AsyncClient(http2=True)`
+which makes the working code snippet:
+
+<details><summary><em>Code example</em></summary>
+
+<p>
+
+```py
+import asyncio
+import httpx
+import random
+from aiostream import stream
+
+async def main(urls):
+    async with httpx.AsyncClient(http2=True) as session:
+        ws = stream.repeat(session)
+        xs = stream.zip(ws, stream.iterate(urls))
+        ys = stream.starmap(xs, fetch, ordered=False, task_limit=10)
+        zs = stream.map(ys, process)
+        await zs
+
+async def fetch(session, url):
+    async with session.get(url) as response:
+        assert response.status == 200
+        return await response.text()
+
+async def process(data):
+    print(data)
+
+def get_urls():
+    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+        yield f"https://{s}.spin.systems"
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(get_urls()))
+loop.close()
+```
+
+</p>
+
+</details>
+
+- Note that here the response doesn’t have a `text` method, as HTTP/2 is a binary protocol (making it more efficient)
+  not a text protocol
+
+An alternative way of writing this is shown [here](https://stackoverflow.com/a/61550673/2668831)
+
+<details><summary><em>Code example</em></summary>
+
+<p>
+
+```py
+import aiohttp
+import asyncio
+import time
+import httpx
+
+async def call_url(session):
+    url = "https://services.cancerimagingarchive.net/services/v3/TCIA/query/getCollectionValues"
+    response = await session.request(method='GET', url=url)
+    return response
+
+async with httpx.AsyncClient() as session:
+    await asyncio.gather(*[call_url(session)
+```
+
+</p>
+
+</details>
+
+with a little rejigging this becomes:
+
+<details><summary><em>Code example</em></summary>
+
+<p>
+
+```py
+import asyncio
+import httpx
+
+def get_urls():
+    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+        yield f"https://{s}.spin.systems"
+
+async def call_url(session, url):
+    response = await session.get(url)
+    return response
+
+async def main(urls):
+    async with httpx.AsyncClient(http2=True) as session:
+        await asyncio.gather(*[call_url(session, url) for url in urls])
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(get_urls()))
+loop.close()
+```
+
+</p>
+
+</details>
+
+However this lacks the nice `itertools`-like combinatorial operators from `aiostream`
+
+We can now put them back in to handle callbacks:
+
+<details><summary><em>Code example</em></summary>
+
+<p>
+
+```py
+import asyncio
+import httpx
+from aiostream import stream
+
+
+def gen_urls():
+    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+        yield f"https://{s}.spin.systems"
+
+
+async def fetch(session, url):
+	response = await session.get(url)
+	#response.raise_for_status()
+	return response
+
+
+async def process(data):
+    print({data.url: data})
+
+
+async def main(urls):
+    async with httpx.AsyncClient(http2=True) as session:
+        #await asyncio.gather(*[fetch(session, url) for url in urls])
+        ws = stream.repeat(session)
+        xs = stream.zip(ws, stream.iterate(urls))
+        ys = stream.starmap(xs, fetch, ordered=False, task_limit=10)
+        zs = stream.map(ys, process)
+        return await zs
+
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(gen_urls()))
+loop.close()
+```
+⇣
+```STDOUT
+{URL('https://cal.spin.systems'): <Response [404 not found]>}
+{URL('https://pore.spin.systems'): <Response [200 OK]>}
+{URL('https://qrx.spin.systems'): <Response [200 OK]>}
+{URL('https://conf.spin.systems'): <Response [200 OK]>}
+{URL('https://ocu.spin.systems'): <Response [200 OK]>}
+{URL('https://poll.spin.systems'): <Response [200 OK]>}
+```
+
+</p>
+
+</details>
+
+- Note that `<Response [404 not found]>` also shows up in STDERR
+  - Uncommenting `#response.raise_for_status()` will throw an exception
+    (see the example of handling this back at the start)
+- Note that the URL generator is not async (nothing is awaited
+  [unlike these examples](https://realpython.com/lessons/asynchronous-generators-python/)).
+  - Async. funcdefs may call sync. funcdefs but not _vice versa_
