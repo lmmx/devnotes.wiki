@@ -1461,7 +1461,7 @@ To clean up and put everything back to normal:
 
 ```sh
 apt purge --autoremove ffmpeg:i386
-apt install ffmpeg
+apt install ffmpeg sox
 ```
 
 If we [search the git repo for `ffmpeg`](https://salsa.debian.org/search?utf8=%E2%9C%93&search=ffmpeg&group_id=2151&project_id=8217&scope=&search_code=true&snippets=false&repository_ref=master&nav_source=navbar)
