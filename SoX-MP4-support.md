@@ -1255,3 +1255,12 @@ libsox-fmt-pulse:i386 libsox3:i386 libsystemd0:i386
 </p>
 
 </details>
+
+Now it builds with `make -s && sudo make install` and `sudo ln -s /usr/local/bin/i386-pc-linux-gnu-sox /usr/local/bin/sox`
+sets up the correct binary name via symlink (allowing `play` to link it)
+
+...but after all that it still doesn't read MP4
+
+```STDERR
+play FAIL formats: no handler for file extension `mp4'
+```
