@@ -1265,4 +1265,108 @@ sets up the correct binary name via symlink (allowing `play` to link it)
 play FAIL formats: no handler for file extension `mp4'
 ```
 
-I don't get why not, but I built sox from source in the end at least...
+Frustratingly anticlimactic, but I built sox from source in the end at least...
+
+Plan B ideas:
+
+- Install `libavcodec-dev:i386`
+
+- Install FFMPEG itself rather than just libavcodec (`ffmpeg:i386`)
+
+I'll try them in that order.
+
+<details><summary>Attempt to install libavcodec-dev:i386 and retry installation (unsuccessful)</summary>
+
+<p>
+
+```sh
+apt install libavcodec-dev:i386
+```
+⇣
+```STDOUT
+The following additional packages will be installed:
+  libavutil-dev:i386 libswresample-dev:i386
+The following NEW packages will be installed
+  libavcodec-dev:i386 libavutil-dev:i386 libswresample-dev:i386
+0 to upgrade, 3 to newly install, 0 to remove and 0 not to upgrade.
+```
+
+```sh
+sudo make uninstall
+sudo rm /usr/local/bin/sox # Remove symlink when uninstalling
+./configure CFLAGS="-march=i386 -m32" LDFLAGS="-march=i386" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu
+make -s && sudo make install
+sudo ln -s /usr/local/bin/i386-pc-linux-gnu-sox /usr/local/bin/sox
+```
+
+</p>
+
+</details>
+
+(Still no change)
+
+Lastly I'm going to try installing FFMPEG in its entirety on i386 (which annoyingly will uninstall ffmpeg,
+this is why people use containers I guess...
+
+<details><summary>Attempt to install ffmpeg:i386 and retry installation (unsuccessful)</summary>
+
+<p>
+
+```sh
+apt install ffmpeg:i386
+```
+⇣
+```STDOUT
+The following package was automatically installed and is no longer required:
+  libavresample4
+Use 'sudo apt autoremove' to remove it.
+The following additional packages will be installed:
+  libass9:i386 libavc1394-0:i386 libavdevice58:i386 libavfilter7:i386 libavformat58:i386 libavresample4:i386 libbluray2:i386 libbs2b0:i386 libcaca0:i386 libcdio-cdda2:i386
+  libcdio-paranoia2:i386 libcdio18:i386 libchromaprint1:i386 libcom-err2:i386 libdc1394-22:i386 libfftw3-double3:i386 libflite1:i386 libgme0:i386 libgmp10:i386 libgnutls30:i386
+  libgpm2:i386 libgssapi-krb5-2:i386 libhogweed5:i386 libiec61883-0:i386 libjack-jackd2-0:i386 libk5crypto3:i386 libkeyutils1:i386 libkrb5-3:i386 libkrb5support0:i386 liblilv-0-0:i386
+  libmpg123-0:i386 libmysofa1:i386 libncursesw6:i386 libnettle7:i386 libnorm1:i386 libopenal1:i386 libopenmpt0:i386 libp11-kit0:i386 libpgm-5.2-0:i386 libpostproc55:i386 libraw1394-11:i386
+  librubberband2:i386 libsamplerate0:i386 libsdl2-2.0-0:i386 libserd-0-0:i386 libslang2:i386 libsndio7.0:i386 libsodium23:i386 libsord-0-0:i386 libsratom-0-0:i386 libssh-gcrypt-4:i386
+  libssl1.1:i386 libswscale5:i386 libtasn1-6:i386 libudev1:i386 libusb-1.0-0:i386 libvidstab1.1:i386 libwayland-cursor0:i386 libwayland-egl1:i386 libxcb-shape0:i386 libxcursor1:i386
+  libxi6:i386 libxinerama1:i386 libxkbcommon0:i386 libxrandr2:i386 libxss1:i386 libxv1:i386 libzmq5:i386
+Suggested packages:
+  ffmpeg-doc:i386 libbluray-bdj:i386 libfftw3-bin:i386 libfftw3-dev:i386 gnutls-bin:i386 gpm:i386 krb5-doc:i386 krb5-user:i386 jackd2:i386 libportaudio2:i386 libraw1394-doc:i386 serdi:i386
+  sndiod:i386 sordi:i386
+Recommended packages:
+  libaacs0:i386
+The following packages will be REMOVED
+  ffmpeg
+The following NEW packages will be installed
+  ffmpeg:i386 libass9:i386 libavc1394-0:i386 libavdevice58:i386 libavfilter7:i386 libavformat58:i386 libavresample4:i386 libbluray2:i386 libbs2b0:i386 libcaca0:i386 libcdio-cdda2:i386
+  libcdio-paranoia2:i386 libcdio18:i386 libchromaprint1:i386 libcom-err2:i386 libdc1394-22:i386 libfftw3-double3:i386 libflite1:i386 libgme0:i386 libgmp10:i386 libgnutls30:i386
+  libgpm2:i386 libgssapi-krb5-2:i386 libhogweed5:i386 libiec61883-0:i386 libjack-jackd2-0:i386 libk5crypto3:i386 libkeyutils1:i386 libkrb5-3:i386 libkrb5support0:i386 liblilv-0-0:i386
+  libmpg123-0:i386 libmysofa1:i386 libncursesw6:i386 libnettle7:i386 libnorm1:i386 libopenal1:i386 libopenmpt0:i386 libp11-kit0:i386 libpgm-5.2-0:i386 libpostproc55:i386 libraw1394-11:i386
+  librubberband2:i386 libsamplerate0:i386 libsdl2-2.0-0:i386 libserd-0-0:i386 libslang2:i386 libsndio7.0:i386 libsodium23:i386 libsord-0-0:i386 libsratom-0-0:i386 libssh-gcrypt-4:i386
+  libssl1.1:i386 libswscale5:i386 libtasn1-6:i386 libudev1:i386 libusb-1.0-0:i386 libvidstab1.1:i386 libwayland-cursor0:i386 libwayland-egl1:i386 libxcb-shape0:i386 libxcursor1:i386
+  libxi6:i386 libxinerama1:i386 libxkbcommon0:i386 libxrandr2:i386 libxss1:i386 libxv1:i386 libzmq5:i386
+0 to upgrade, 69 to newly install, 1 to remove and 0 not to upgrade.
+```
+
+```sh
+sudo make uninstall
+sudo rm /usr/local/bin/sox # Remove symlink when uninstalling
+./configure CFLAGS="-march=i386 -m32" LDFLAGS="-march=i386" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu
+make -s && sudo make install
+sudo ln -s /usr/local/bin/i386-pc-linux-gnu-sox /usr/local/bin/sox
+```
+
+(Still no change, out of ideas, giving up for now...)
+
+To undo the last step and put the system back to how I found it at this point:
+
+```sh
+sudo make uninstall
+sudo rm /usr/local/bin/sox # Remove symlink when uninstalling
+apt purge --autoremove ffmpeg:i386
+apt install ffmpeg
+```
+
+</p>
+
+</details>
+
+TBC?
