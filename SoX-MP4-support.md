@@ -76,6 +76,11 @@ in which the `README.osx` (by which they mean Unix, i.e. OSX and Linux)
 
 In an appendix, the README says:
 
+<details><summary>sox OSX repo appendix: MP3 support</summary>
+
+<p>
+
+
 > Appendix - MP3 Support
 > ----------------------
 > 
@@ -114,6 +119,10 @@ In an appendix, the README says:
 > make
 > sudo make install
 > ```
+
+</p>
+
+</details>
 
 The `-m32` flag to `gcc` is mentioned [here](https://stackoverflow.com/a/3328054/2668831)
 in a suggestion of the unusual format:
