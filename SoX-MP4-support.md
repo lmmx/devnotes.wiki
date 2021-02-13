@@ -743,6 +743,11 @@ dpkg -S libgcc.a
 libgcc-9-dev:amd64: /usr/lib/gcc/x86_64-linux-gnu/9/libgcc.a
 ```
 
+
+<details><summary>(Mistaken attempt to install libgcc-9-dev:i386</summary>
+
+<p>
+
 [Spoiler: wrong] So this suggests we also need:
 
 ```sh
@@ -758,6 +763,10 @@ The following NEW packages will be installed
 ```
 
 ...and again run the `configure` call... but no change, so this was removed.
+
+</p>
+
+</details>
 
 In fact, [the suggested approach](https://stackoverflow.com/a/60553661/2668831)
 is to install 32-bit versions of the development libraries (not mentioned in the
