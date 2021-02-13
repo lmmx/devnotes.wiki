@@ -443,6 +443,10 @@ See `config.log' for more details
   --build=x86_64-unknown-linux-gnu --host=x86_64-unknown-linux-gnu --target=i386-unknown-linux-gnu
   ```
 
+<details><summary>configure retry (passing in build, host, target)</summary>
+
+<p>
+
 This makes the full setup:
 
 ```sh
@@ -472,6 +476,10 @@ configure: error: in `/home/louis/opt/sox-deb':
 configure: error: C compiler cannot create executables
 See `config.log' for more details
 ```
+
+</p>
+
+</details>
 
 > Aside: a cool option to get around this is LXD [as here](https://stackoverflow.com/a/24697226/2668831)
 
