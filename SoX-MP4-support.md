@@ -730,7 +730,7 @@ dpkg -S libgcc.a
 libgcc-9-dev:amd64: /usr/lib/gcc/x86_64-linux-gnu/9/libgcc.a
 ```
 
-So this suggests we also need:
+[Spoiler: wrong] So this suggests we also need:
 
 ```sh
 apt install libgcc-9-dev:i386
@@ -744,9 +744,7 @@ The following NEW packages will be installed
   libubsan1:i386
 ```
 
-...and again run the `configure` call...
-
-(The error didn't change: TODO add the `-print-search-dirs` again and continue...)
+...and again run the `configure` call... but no change, so this was removed.
 
 In fact, [the suggested approach](https://stackoverflow.com/a/60553661/2668831)
 is to install 32-bit versions of the development libraries (not mentioned in the
@@ -755,3 +753,474 @@ sox README!)
 ```
 sudo apt install gcc-multilib g++-multilib libc6-dev-i386
 ```
+
+and finally we get a compilation!
+
+<details><summary>Successfull configure output</summary>
+
+<p>
+
+```STDOUT
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking target system type... i386-pc-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking for x86_64-pc-linux-gnu-gcc... no
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking whether gcc understands -c and -o together... yes
+checking for style of include used by make... GNU
+checking dependency style of gcc... gcc3
+checking whether ln -s works... yes
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking the maximum length of command line arguments... 1572864
+checking whether the shell understands some XSI constructs... yes
+checking whether the shell understands "+="... yes
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format...
+func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for x86_64-pc-linux-gnu-objdump... no
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for x86_64-pc-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for x86_64-pc-linux-gnu-ar... no
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for x86_64-pc-linux-gnu-strip... no
+checking for strip... strip
+checking for x86_64-pc-linux-gnu-ranlib... no
+checking for ranlib... ranlib
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for x86_64-pc-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking how to run the C preprocessor... gcc -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... yes
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_i386) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking for shl_load... no
+checking for shl_load in -ldld... no
+checking for dlopen... no
+checking for dlopen in -ldl... yes
+checking whether a program can dlopen itself... yes
+checking whether a statically linked program can dlopen itself... no
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for x86_64-pc-linux-gnu-pkg-config... /usr/bin/x86_64-pc-linux-gnu-pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking whether to make a debug build... 
+checking whether libssp exists... no
+checking whether stack-smashing protection is available... yes
+checking whether stack-smashing protection is buggy... yes
+checking gcc version... 9
+checking whether byte ordering is bigendian... no
+checking for inline... inline
+checking for ANSI C header files... (cached) yes
+checking fcntl.h usability... yes
+checking fcntl.h presence... yes
+checking for fcntl.h... yes
+checking for unistd.h... (cached) yes
+checking byteswap.h usability... yes
+checking byteswap.h presence... yes
+checking for byteswap.h... yes
+checking for sys/stat.h... (cached) yes
+checking sys/time.h usability... yes
+checking sys/time.h presence... yes
+checking for sys/time.h... yes
+checking sys/timeb.h usability... yes
+checking sys/timeb.h presence... yes
+checking for sys/timeb.h... yes
+checking for sys/types.h... (cached) yes
+checking sys/utsname.h usability... yes
+checking sys/utsname.h presence... yes
+checking for sys/utsname.h... yes
+checking termios.h usability... yes
+checking termios.h presence... yes
+checking for termios.h... yes
+checking glob.h usability... yes
+checking glob.h presence... yes
+checking for glob.h... yes
+checking fenv.h usability... yes
+checking fenv.h presence... yes
+checking for fenv.h... yes
+checking for strcasecmp... yes
+checking for strdup... yes
+checking for popen... yes
+checking for vsnprintf... yes
+checking for gettimeofday... yes
+checking for mkstemp... yes
+checking for fmemopen... yes
+checking for library containing pow... -lm
+checking for library containing lrint... none required
+checking for lrint... yes
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... 64
+checking for _LARGEFILE_SOURCE value needed for large files... no
+configure: Forcing _LARGEFILE_SOURCE to be safe since off_t is 64 bits
+checking whether libtool should be silenced... yes
+checking ltdl.h usability... no
+checking ltdl.h presence... no
+checking for ltdl.h... no
+checking for gcc option to support OpenMP... -fopenmp
+checking for libtool version... 2.4.2, OK
+checking magic.h usability... no
+checking magic.h presence... no
+checking for magic.h... no
+checking png.h usability... no
+checking png.h presence... no
+checking for png.h... no
+checking libpng/png.h usability... no
+checking libpng/png.h presence... no
+checking for libpng/png.h... no
+checking mad.h usability... no
+checking mad.h presence... no
+checking for mad.h... no
+checking whether to dlopen mad... no
+checking for mad_stream_buffer in -lmad... no
+checking id3tag.h usability... no
+checking id3tag.h presence... no
+checking for id3tag.h... no
+checking whether to dlopen lame... no
+checking lame/lame.h usability... no
+checking lame/lame.h presence... no
+checking for lame/lame.h... no
+checking lame.h usability... no
+checking lame.h presence... no
+checking for lame.h... no
+checking for lame_get_lametag_frame in -lmp3lame... no
+checking for id3tag_set_fieldvalue in -lmp3lame... no
+checking twolame.h usability... no
+checking twolame.h presence... no
+checking for twolame.h... no
+checking whether to dlopen twolame... no
+checking for twolame_init in -ltwolame... no
+checking gsm/gsm.h usability... no
+checking gsm/gsm.h presence... no
+checking for gsm/gsm.h... no
+checking gsm.h usability... no
+checking gsm.h presence... no
+checking for gsm.h... no
+checking for gsm_create in -lgsm... no
+checking lpc10.h usability... no
+checking lpc10.h presence... no
+checking for lpc10.h... no
+checking for lpc10.h... (cached) no
+checking for create_lpc10_encoder_state in -llpc10... no
+checking vorbis/codec.h usability... no
+checking vorbis/codec.h presence... no
+checking for vorbis/codec.h... no
+checking for OPUS... no
+checking FLAC/all.h usability... no
+checking FLAC/all.h presence... no
+checking for FLAC/all.h... no
+checking opencore-amrwb/dec_if.h usability... no
+checking opencore-amrwb/dec_if.h presence... no
+checking for opencore-amrwb/dec_if.h... no
+checking amrwb/dec.h usability... no
+checking amrwb/dec.h presence... no
+checking for amrwb/dec.h... no
+checking opencore-amrnb/interf_dec.h usability... no
+checking opencore-amrnb/interf_dec.h presence... no
+checking for opencore-amrnb/interf_dec.h... no
+checking amrnb/sp_dec.h usability... no
+checking amrnb/sp_dec.h presence... no
+checking for amrnb/sp_dec.h... no
+checking wavpack/wavpack.h usability... no
+checking wavpack/wavpack.h presence... no
+checking for wavpack/wavpack.h... no
+checking sndio.h usability... no
+checking sndio.h presence... no
+checking for sndio.h... no
+checking CoreAudio/CoreAudio.h usability... no
+checking CoreAudio/CoreAudio.h presence... no
+checking for CoreAudio/CoreAudio.h... no
+checking alsa/asoundlib.h usability... no
+checking alsa/asoundlib.h presence... no
+checking for alsa/asoundlib.h... no
+checking ao/ao.h usability... no
+checking ao/ao.h presence... no
+checking for ao/ao.h... no
+checking pulse/simple.h usability... no
+checking pulse/simple.h presence... no
+checking for pulse/simple.h... no
+checking for mmsystem.h... no
+checking for SNDFILE... no
+checking sndfile.h usability... no
+checking sndfile.h presence... no
+checking for sndfile.h... no
+checking sys/soundcard.h usability... yes
+checking sys/soundcard.h presence... yes
+checking for sys/soundcard.h... yes
+checking sys/audioio.h usability... no
+checking sys/audioio.h presence... no
+checking for sys/audioio.h... no
+checking sun/audioio.h usability... no
+checking sun/audioio.h presence... no
+checking for sun/audioio.h... no
+checking whether to enable symlinks... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating libgsm/Makefile
+config.status: creating lpc10/Makefile
+config.status: creating msvc9/Makefile
+config.status: creating msvc10/Makefile
+config.status: creating sox.pc
+config.status: creating src/soxconfig.h
+config.status: src/soxconfig.h is unchanged
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+BUILD OPTIONS
+Debugging build............no
+Distro name ...............not specified!
+Dynamic loading support....no
+Pkg-config location........$(libdir)/pkgconfig
+Play and rec symlinks......yes
+Symlinks enabled...........yes
+
+OPTIONAL DEVICE DRIVERS
+ao (Xiph)..................no
+alsa (Linux)...............no
+coreaudio (Mac OS X).......no
+sndio (OpenBSD)............no
+oss........................yes
+pulseaudio.................no
+sunaudio...................no
+waveaudio (MS-Windows).....no
+
+OPTIONAL FILE FORMATS
+amrnb......................no
+amrwb......................no
+flac.......................no
+gsm........................yes (in-tree)
+lpc10......................yes (in-tree)
+mp2/mp3....................no
+ id3tag....................no
+ lame......................no
+ mad.......................no
+ twolame...................no
+oggvorbis..................no
+opus.......................no
+sndfile....................no
+wavpack....................no
+
+OTHER OPTIONS
+ladspa effects.............no
+magic support..............no
+png support................no
+OpenMP support.............yes, -fopenmp
+
+Configure finished.  Do 'make -s && make install' to compile and install SoX.
+```
+
+</p>
+
+</details>
+
+and then just
+
+```sh
+make
+sudo make install
+```
+
+Here `make` gives a warning:
+
+```STDERR
+WARNING: 'aclocal-1.14' is missing on your system.
+         You should only need it if you modified 'acinclude.m4' or
+         'configure.ac' or m4 files included by 'configure.ac'.
+         The 'aclocal' program is part of the GNU Automake package:
+         <http://www.gnu.org/software/automake>
+         It also requires GNU Autoconf, GNU m4 and Perl in order to run:
+         <http://www.gnu.org/software/autoconf>
+         <http://www.gnu.org/software/m4/>
+         <http://www.perl.org/>
+make: *** [Makefile:473: aclocal.m4] Error 127
+```
+
+The solution to this is:
+
+> Before running `./configure` try running `autoreconf -f -i`.  The autoreconf program automatically
+> runs autoheader, aclocal, automake, autopoint and libtoolize as required.
+
+> *Edit to add:* This is usually caused by checking out code from Git instead of extracting it from a
+`.zip` or `.tar.gz` archive.  In order to trigger rebuilds when files change, Git does not preserve
+files' timestamps, so the  `configure` script might appear to be out of date.  As others have
+mentioned, there are ways to get around this if you don't have a sufficiently recent version of
+`autoreconf`.
+
+> *Another edit:* This error can also be caused by copying the source folder extracted from an archive
+with scp to another machine. The timestamps can be updated, suggesting that a rebuild is necessary.
+To avoid this, copy the archive and extract it in place.
+
+That would be correct: I did get this from `git`.
+
+Upon trying to run `autoreconf -f -i` I get told:
+
+```STDERR
+Can't exec "libtoolize": No such file or directory at /usr/share/autoconf/Autom4te/FileUtils.pm line 345, <GEN3> line 4.
+autoreconf: failed to run libtoolize: No such file or directory
+autoreconf: libtoolize is needed because this package uses Libtool
+```
+
+So just `apt install libtool`...
+
+..and the _eventual_ workflow is:
+
+```sh
+autoreconf -f -i
+./configure CFLAGS="-arch i386 -m32" LDFLAGS="-arch i386" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu
+make
+sudo make install
+```
+
+...and it completed!
+
+Unfortunately there are a couple of problems:
+
+- The binary is created as `/usr/local/bin/i386-pc-linux-gnu-sox` while the symlinks set up in `/usr/local/bin/` (`play`, `rec`, `soxi`) point to
+  `/usr/local/bin/sox`
+  - This can be manually fixed by `sudo ln -s /usr/local/bin/i386-pc-linux-gnu-sox /usr/local/bin/sox`
+  - There is probably a way to configure this but I'm not sure of it yet
+- When run (e.g. `play some_file.mp4`) you get the error:
+
+  ```STDERR
+  soxi: error while loading shared libraries: libsox.so.3: cannot open shared object file: No such file or directory
+  ```
+
+  which [apparently](https://github.com/mozilla/DeepSpeech/issues/978) indicates you're missing `libsox-dev`: if we look at the `sox` package
+  dependencies we see this:
+
+  ```sh
+  apt show sox | grep -E "^Depends" | cut -d ":" -f 2- | tr "|" "\n"
+  ```
+  ⇣
+  ```STDOUT
+  libsox-fmt-alsa (= 14.4.2+git20190427-2) 
+  libsox-fmt-ao (= 14.4.2+git20190427-2) 
+  libsox-fmt-oss (= 14.4.2+git20190427-2) 
+  libsox-fmt-pulse (= 14.4.2+git20190427-2), libsox-fmt-base (= 14.4.2+git20190427-2), libsox3 (= 14.4.2+git20190427-2), libc6 (>= 2.29)
+  ```
+
+- Note that this time, these dependencies are for running on the 64-bit OS, so they don't need to be i386(?)
+  - Not all of them exist as i386:
+    - [x] `libsox-fmt-alsa:i386` (exists)
+    - [x] `libsox-fmt-ao:i386` (exists)
+    - [x] `libsox-fmt-oss:i386` (exists)
+    - [x] `libsox-fmt-pulse:i386` (exists)
+    - [ ] `libsox-fmt-base:i386` (does not exist)
+    - [x] `libsox3:i386` (exists)
+    - [x] `libc6:i386` (exists, installed along with `libc6-dev:i386`) (DO NOT TOUCH)
+    - [x] `libsox-fmt-all` (exists)
+
+- Attempting to install these also suggests `libsox-fmt-all`
+
+<details><summary>APT install details</summary>
+
+<p>
+
+```sh
+apt install libsox-fmt-alsa libsox-fmt-ao libsox-fmt-ao libsox-fmt-pulse libsox-fmt-base libsox3 libc6 libsox-fmt-all
+```
+⇣
+```STDOUT
+libc6 is already the newest version (2.31-0ubuntu9.2).
+The following additional packages will be installed:
+  libsox-fmt-mp3 libsox-fmt-oss
+The following NEW packages will be installed
+  libsox-fmt-all libsox-fmt-alsa libsox-fmt-ao libsox-fmt-base libsox-fmt-mp3 libsox-fmt-oss
+libsox-fmt-pulse libsox3
+0 to upgrade, 8 to newly install, 0 to remove and 0 not to upgrade.
+```
+
+</p>
+
+</details>
+
+- Attempting to install the i386 versions also suggests:
+  - `libaudio2:i386`
+  - `libsndio6.1:i386`
+  - `libasound2-plugins:i386`
+  - `rng-tools:i386`
+
+<details><summary>APT install details (i386)</summary>
+
+<p>
+
+
+```sh
+apt install libsox-fmt-alsa:i386 libsox-fmt-ao:i386 libsox-fmt-ao:i386 libsox-fmt-pulse:i386 libsox-fmt-base:i386 libsox3:i386 libsox-fmt-all:i386 # libc6:i386
+```
+⇣
+```STDOUT
+The following additional packages will be installed:
+  libao4:i386 libapparmor1:i386 libasound2:i386 libasyncns0:i386 libbz2-1.0:i386 libdbus-1-3:i386
+libflac8:i386 libgcrypt20:i386 libgpg-error-l10n libgpg-error0:i386 libid3tag0:i386 libltdl7:i386
+liblz4-1:i386 libmad0:i386
+  libmagic1:i386 libpulse0:i386 libsndfile1:i386 libsox-fmt-mp3:i386 libsox-fmt-oss:i386
+libsystemd0:i386 libvorbisfile3:i386 libwrap0:i386
+Suggested packages:
+  libaudio2:i386 libsndio6.1:i386 libasound2-plugins:i386 rng-tools:i386
+The following NEW packages will be installed
+  libao4:i386 libapparmor1:i386 libasound2:i386 libasyncns0:i386 libbz2-1.0:i386 libdbus-1-3:i386
+libflac8:i386 libgcrypt20:i386 libgpg-error-l10n libgpg-error0:i386 libid3tag0:i386 libltdl7:i386
+liblz4-1:i386 libmad0:i386
+  libmagic1:i386 libpulse0:i386 libsndfile1:i386 libsox-fmt-all:i386 libsox-fmt-alsa:i386
+libsox-fmt-ao:i386 libsox-fmt-base:i386 libsox-fmt-mp3:i386 libsox-fmt-oss:i386
+libsox-fmt-pulse:i386 libsox3:i386 libsystemd0:i386
+  libvorbisfile3:i386 libwrap0:i386
+0 to upgrade, 28 to newly install, 0 to remove and 0 not to upgrade.
+```
+
+</p>
+
+</details>
