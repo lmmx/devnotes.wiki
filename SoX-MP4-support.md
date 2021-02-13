@@ -1264,3 +1264,5 @@ sets up the correct binary name via symlink (allowing `play` to link it)
 ```STDERR
 play FAIL formats: no handler for file extension `mp4'
 ```
+
+I don't get why not, but I built sox from source in the end at least...
