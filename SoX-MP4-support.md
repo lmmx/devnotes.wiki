@@ -1087,6 +1087,11 @@ Configure finished.  Do 'make -s && make install' to compile and install SoX.
 
 </details>
 
+<details><summary>Attempt to make install (spoiler: needs autoreconf first and install libtool)</summary>
+
+<p>
+
+
 and then just
 
 ```sh
@@ -1133,6 +1138,10 @@ Can't exec "libtoolize": No such file or directory at /usr/share/autoconf/Autom4
 autoreconf: failed to run libtoolize: No such file or directory
 autoreconf: libtoolize is needed because this package uses Libtool
 ```
+
+</p>
+
+</details>
 
 So just `apt install libtool`...
 
