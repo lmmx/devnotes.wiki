@@ -747,3 +747,11 @@ The following NEW packages will be installed
 ...and again run the `configure` call...
 
 (The error didn't change: TODO add the `-print-search-dirs` again and continue...)
+
+In fact, [the suggested approach](https://stackoverflow.com/a/60553661/2668831)
+is to install 32-bit versions of the development libraries (not mentioned in the
+sox README!)
+
+```
+sudo apt install gcc-multilib g++-multilib libc6-dev-i386
+```
