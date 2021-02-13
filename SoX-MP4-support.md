@@ -369,26 +369,6 @@ However I get the error that I "don't have src URIs" in `/etc/apt/sources.list`
   which has an option for "Source code repositories", which when set to use updates
   the APT cache.
 
-  - For me this did not update the `sources.list` file, I added
-    [an answer with my alternative](https://askubuntu.com/a/1315897/266014)
-
-    ```
-    deb http://archive.ubuntu.com/ubuntu/ focal main restricted universe multiverse
-    deb-src http://archive.ubuntu.com/ubuntu/ focal main restricted universe multiverse
-    
-    deb http://archive.ubuntu.com/ubuntu/ focal-updates main restricted universe multiverse
-    deb-src http://archive.ubuntu.com/ubuntu/ focal-updates main restricted universe multiverse
-    
-    deb http://archive.ubuntu.com/ubuntu/ focal-security main restricted universe multiverse
-    deb-src http://archive.ubuntu.com/ubuntu/ focal-security main restricted universe multiverse
-    
-    deb http://archive.ubuntu.com/ubuntu/ focal-backports main restricted universe multiverse
-    deb-src http://archive.ubuntu.com/ubuntu/ focal-backports main restricted universe multiverse
-    
-    deb http://archive.canonical.com/ubuntu focal partner
-    deb-src http://archive.canonical.com/ubuntu focal partner
-    ```
-
 - Upon running `apt-get source sox` again, I now get notified:
   > NOTICE: 'sox' packaging is maintained in the 'Git' version control system at:
   > https://salsa.debian.org/multimedia-team/sox.git
