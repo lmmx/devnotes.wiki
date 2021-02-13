@@ -516,6 +516,10 @@ This changes the `configure` call to:
 
 and _finally_ a more interesting error appears in `config.log`:
 
+<details><summary>config.log (missing Scrt1.o/crti.o, obtained via libc6-dev:i386)</summary>
+
+<p>
+
 ```STDERR
 configure:3677: checking whether the C compiler works
 configure:3699: gcc -march=i386 -m32  -march=i386 conftest.c  >&5
@@ -708,6 +712,10 @@ find / -iname "crti.o" 2> /dev/null
 /usr/lib/i386-linux-gnu/crt1.o
 /usr/lib/x86_64-linux-gnu/crt1.o
 ```
+
+</p>
+
+</details>
 
 ...so I'd expect the `configure` call to work now...
 
