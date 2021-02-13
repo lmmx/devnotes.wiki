@@ -402,7 +402,11 @@ make
 sudo make install
 ```
 
-This time the `configure` step gives the following error (which was warned about earlier on!)
+This time the `configure` step gives the following error
+
+<details><summary>configure error (build, host, target all x86)</summary>
+
+<p>
 
 ```STDERR
 checking build system type... x86_64-unknown-linux-gnu
@@ -421,6 +425,10 @@ configure: error: in `/home/louis/opt/sox-deb':
 configure: error: C compiler cannot create executables
 See `config.log' for more details
 ```
+
+</p>
+
+</details>
 
 - We can see the error arises on the first 3 lines: `target system type` should not be
   `x86_64-unknown-linux-gnu`, we're targetting i386!
