@@ -1463,3 +1463,27 @@ To clean up and put everything back to normal:
 apt purge --autoremove ffmpeg:i386
 apt install ffmpeg
 ```
+
+If we [search the git repo for `ffmpeg`](https://salsa.debian.org/search?utf8=%E2%9C%93&search=ffmpeg&group_id=2151&project_id=8217&scope=&search_code=true&snippets=false&repository_ref=master&nav_source=navbar)
+the most recent `ChangeLog` entry in fact states that the `ffmpeg` format was removed in 14.4.2 (which is
+the version still being distributed):
+
+```
+$ox-14.4.2      2015-02-22
+----------
+
+Previously deprecated features that have been removed in this release:
+
+  Deprec-  Feature    [O(ption)]
+  ated in  [F(ormat)] [E(ffect)]   Replacement
+  -------  ----------------------  ----------------------
+  14.3.0   O -1/-2/-3/-4/-8        -b
+  14.3.0   O -s/-u/-f              -e
+  14.3.0   O -A/-U/-o/-i/-a/-g     -e
+  14.4.0   E swap with parameters  remix
+  14.4.0   E mixer                 remix
+  14.4.1   OpenMP < 3.0            OpenMP >= 3.0
+  14.4.1   F ffmpeg                ffmpeg/avconv via pipe
+```
+
+Instead it is replaced by "ffmpeg/avconv via pipe". Case closed!
