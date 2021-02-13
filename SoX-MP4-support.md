@@ -1369,4 +1369,97 @@ apt install ffmpeg
 
 </details>
 
-TBC?
+At this point I dug into the search results for the more popular search result
+"sox compile with MP3 support", which took me
+[via a StackOverflow comment](https://stackoverflow.com/q/10824990/2668831)
+to [an archived blog post on CentOS](https://web.archive.org/web/20100625062158/http://techblog.netwater.com/?p=4) which mentioned something I hadn't seen:
+
+```STDOUT
+OPTIONAL FILE FORMATS
+amrnb......................no
+amrwb......................no
+ffmpeg.....................no
+flac.......................yes
+gsm........................yes (in-tree)
+lpc10......................yes (in-tree)
+mp3........................yes
+ id3tag....................yes
+ lame......................yes
+ dlopen lame...............no
+ mad.......................yes
+ dlopen mad................no
+oggvorbis..................yes
+sndfile....................no
+wavpack....................no
+```
+
+This is apparently the output at the end of the `configure` call (which I had overlooked)
+so I re-ran it to see if I could diagnose the build's file formats.
+
+```sh
+apt purge --autoremove ffmpeg
+apt install ffmpeg:i386
+./configure CFLAGS="-march=i386 -m32" LDFLAGS="-march=i386" --build=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --target=i386-pc-linux-gnu | tee configure_tee.out
+```
+
+This time, at the `configure` step I `tee` the result to a file `configure_tee.out`... and it turns
+out that `ffmpeg` is not included here at all! It's no longer an option in the package being
+distributed via Ubuntu, which... explains it I suppose.
+
+```sh
+tail -42 configure_tee.out | head -40
+```
+⇣
+```STDOUT
+BUILD OPTIONS
+Debugging build............no
+Distro name ...............not specified!
+Dynamic loading support....no
+Pkg-config location........$(libdir)/pkgconfig
+Play and rec symlinks......yes
+Symlinks enabled...........yes
+
+OPTIONAL DEVICE DRIVERS
+ao (Xiph)..................no
+alsa (Linux)...............no
+coreaudio (Mac OS X).......no
+sndio (OpenBSD)............no
+oss........................yes
+pulseaudio.................no
+sunaudio...................no
+waveaudio (MS-Windows).....no
+
+OPTIONAL FILE FORMATS
+amrnb......................no
+amrwb......................no
+flac.......................no
+gsm........................yes (in-tree)
+lpc10......................yes (in-tree)
+mp2/mp3....................no
+ id3tag....................no
+ lame......................no
+ mad.......................no
+ twolame...................no
+oggvorbis..................no
+opus.......................no
+sndfile....................no
+wavpack....................no
+
+OTHER OPTIONS
+ladspa effects.............no
+magic support..............no
+png support................no
+OpenMP support.............yes, -fopenmp
+```
+
+The file formats that are supported are: `amrnb`, `amrwb`, `flac`, `gsm`, `lpc10`,
+`mp2/mp3` (`id3tag`, `lame`, `mad`, `twolame`), `oggvorbis`, `opus`, `sndfile`, `wavpack`
+
+...and the older versions of SoX that support MP4 can only be built with OSX!
+
+To clean up and put everything back to normal:
+
+```sh
+apt purge --autoremove ffmpeg:i386
+apt install ffmpeg
+```
