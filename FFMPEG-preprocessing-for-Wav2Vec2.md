@@ -17,3 +17,9 @@ E.g.
 ```STDOUT
 output000000000.wav
 ```
+
+If you choose [a time period too short](https://github.com/pytorch/fairseq/issues/2953), you'll see the error that
+
+```STDERR
+RuntimeError: Calculated padded input size per channel: (2). Kernel size: (10). Kernel size can't be greater than actual input size
+```
