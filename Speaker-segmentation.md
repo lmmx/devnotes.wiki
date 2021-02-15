@@ -20,5 +20,30 @@ pip install pyAudioAnalysis/
 Then use the audio segmentation module:
 
 ```py
-from pyAudioAnalysis import audioSegmentation as aS
+from pyAudioAnalysis.audioSegmentation import speaker_diarization
+audio_filename = "/home/louis/Music/sample_audio/r4-today-feb-13_two-speakers.wav"
+speaker_vec = speaker_diarization(audio_filename, 2, lda_dim=0)
+```
+
+This works well **provided you know the correct number of speakers**.
+
+Otherwise it will insert extra speaker changes in, and for a short clip this can butcher the
+segmentation.
+
+On the other hand, it changes the task of labelling into a task of simply counting participants.
+This is trivial in some situations (e.g. a meeting of N participants), rarely ever difficult.
+
+There's also [inaSpeechSegmenter](https://github.com/ina-foss/inaSpeechSegmenter)
+
+```sh
+conda create -n inaseg
+conda activate inaseg
+conda install python tensorflow-gpu
+pip install inaSpeechSegmenter
+```
+
+Then use the audio segmentation command-line script:
+
+```sh
+ina_speech_segmenter.py -i "/home/louis/Music/sample_audio/r4-today-feb-13_two-speakers.wav" -o "/home/louis/Music/sample_audio/seg/" -g "false"
 ```
