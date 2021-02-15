@@ -47,3 +47,16 @@ Then use the audio segmentation command-line script:
 ```sh
 ina_speech_segmenter.py -i "/home/louis/Music/sample_audio/r4-today-feb-13_two-speakers.wav" -o "/home/louis/Music/sample_audio/seg/" -g "false"
 ```
+
+It gives very nice results, though will:
+
+- sometimes modulate genders on the same speaker (very modern but perhaps inaccurate)
+- **very** occasionally declare audio with an odd profile to be "noEnergy" i.e. blank
+  - This can be detected by having a particularly high peak amplitude (probably other metrics)
+- To segment well, different speakers should be separated completely, but it may suffice to 
+  just split on the `noEnergy` spaces
+  - Since the transcription model will likely be more accurate than the segmentation model,
+    I personally prefer to segment on the `noEnergy` gaps but retain the entire audio
+
+You could probably do interesting things involving re-processing in entirety and in the
+minimal length segments...
