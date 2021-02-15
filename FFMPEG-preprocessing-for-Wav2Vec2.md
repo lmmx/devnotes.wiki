@@ -23,3 +23,5 @@ If you choose [a time period too short](https://github.com/pytorch/fairseq/issue
 ```STDERR
 RuntimeError: Calculated padded input size per channel: (2). Kernel size: (10). Kernel size can't be greater than actual input size
 ```
+
+- See also: [[FFMPEG in Python]]
