@@ -8,30 +8,7 @@ The 3 types of async statement in Python 3.5+ to get to know here are
 
 (also will see `async def` asynchronous function)
 
-**Update** it is now recommended to use `asyncio.run` not handle the event
-loop directly, the code examples in this guide have been edited accordingly:
-  
-<details><summary><em>Code example</em></summary>
-
-<p>
-
-```py
-loop = asyncio.get_event_loop()
-loop.run_until_complete(main(gen_urls()))
-loop.close()
-```
-
-instead becomes
-
-```py
-asyncio.run(main(gen_urls()))
-```
-
-</p>
-
-</details>
-
-Another via [RealPython](https://realpython.com/async-io-python/#a-full-program-asynchronous-requests)
+Demo code via [RealPython](https://realpython.com/async-io-python/#a-full-program-asynchronous-requests)
 uses [aiohttp](http://docs.aiohttp.org/en/stable/index.html)
 
 > The high-level program structure will look like this:
@@ -169,6 +146,28 @@ The call to `run` at the end of this example means you don’t have to handle th
 it’s handled for you ([as the Python docs for `asyncio` recommend](https://docs.python.org/3/library/asyncio-eventloop.html))
 
 > Application developers should typically use the high-level asyncio functions, such as asyncio.run(), and should rarely need to reference the loop object or call its methods. This section is intended mostly for authors of lower-level code, libraries, and frameworks, who need finer control over the event loop behavior.
+
+Here’s an example of how you’d write it in either form:
+  
+<details><summary><em>Code example</em></summary>
+
+<p>
+
+```py
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(gen_urls()))
+loop.close()
+```
+
+instead becomes
+
+```py
+asyncio.run(main(gen_urls()))
+```
+
+</p>
+
+</details>
 
 ## aiostream
 
