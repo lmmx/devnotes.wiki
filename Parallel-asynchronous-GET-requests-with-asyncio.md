@@ -8,6 +8,29 @@ The 3 types of async statement in Python 3.5+ to get to know here are
 
 (also will see `async def` asynchronous function)
 
+**Update** it is now recommended to use `asyncio.run` not handle the event
+loop directly, the code examples in this guide have been edited accordingly:
+  
+<details><summary><em>Code example</em></summary>
+
+<p>
+
+```py
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main(gen_urls()))
+loop.close()
+```
+
+instead becomes
+
+```py
+asyncio.run(main(gen_urls()))
+```
+
+</p>
+
+</details>
+
 Another via [RealPython](https://realpython.com/async-io-python/#a-full-program-asynchronous-requests)
 uses [aiohttp](http://docs.aiohttp.org/en/stable/index.html)
 
@@ -178,13 +201,11 @@ async def fetch(session, url):
 async def process(data):
     print(data)
 
-def get_urls():
+def gen_urls():
     for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
         yield f"https://{s}.spin.systems"
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(main(get_urls()))
-loop.close()
+asyncio.run(main(gen_urls())) 
 ```
 
 </p>
@@ -286,8 +307,7 @@ async def main():
         html = await fetch(client)
         print(html)
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(main())
+asyncio.run(main())
 ```
 
 </p>
@@ -323,13 +343,11 @@ async def fetch(session, url):
 async def process(data):
     print(data)
 
-def get_urls():
+def gen_urls():
     for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
         yield f"https://{s}.spin.systems"
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(main(get_urls()))
-loop.close()
+asyncio.run(main(gen_urls()))
 ```
 
 </p>
@@ -432,13 +450,11 @@ async def fetch(session, url):
 async def process(data):
     print(data)
 
-def get_urls():
+def gen_urls():
     for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
         yield f"https://{s}.spin.systems"
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(main(get_urls()))
-loop.close()
+asyncio.run(main(gen_urls()))
 ```
 
 </p>
@@ -483,7 +499,7 @@ with a little rejigging this becomes:
 import asyncio
 import httpx
 
-def get_urls():
+def gen_urls():
     for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
         yield f"https://{s}.spin.systems"
 
@@ -495,9 +511,7 @@ async def main(urls):
     async with httpx.AsyncClient(http2=True) as session:
         await asyncio.gather(*[call_url(session, url) for url in urls])
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(main(get_urls()))
-loop.close()
+asyncio.run(main(gen_urls()))
 ```
 
 </p>
@@ -517,16 +531,14 @@ import asyncio
 import httpx
 from aiostream import stream
 
-
 def gen_urls():
-    for s in ["qrx", "conf", "ocu", "pore", "cal", "poll"]:
+    for s in "qrx conf ocu pore cal poll".split():
         yield f"https://{s}.spin.systems"
 
-
 async def fetch(session, url):
-	response = await session.get(url)
-	#response.raise_for_status()
-	return response
+    response = await session.get(url)
+    #response.raise_for_status()
+    return response
 
 
 async def process(data):
@@ -542,10 +554,7 @@ async def main(urls):
         zs = stream.map(ys, process)
         return await zs
 
-
-loop = asyncio.get_event_loop()
-loop.run_until_complete(main(gen_urls()))
-loop.close()
+asyncio.run(main(gen_urls()))
 ```
 ⇣
 ```STDOUT
