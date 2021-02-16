@@ -147,7 +147,8 @@ it’s handled for you ([as the Python docs for `asyncio` recommend](https://doc
 
 > Application developers should typically use the high-level asyncio functions, such as asyncio.run(), and should rarely need to reference the loop object or call its methods. This section is intended mostly for authors of lower-level code, libraries, and frameworks, who need finer control over the event loop behavior.
 
-Here’s an example of how you’d write it in either form:
+Here’s an example of how to write the event loop handling from
+the examples below in either form:
   
 <details><summary><em>Code example</em></summary>
 
@@ -164,6 +165,9 @@ instead becomes
 ```py
 asyncio.run(main(gen_urls()))
 ```
+
+- In my experience `asyncio.run` can remove some bugs encountered when handling the event
+  loop directly, as well as being simpler.
 
 </p>
 
