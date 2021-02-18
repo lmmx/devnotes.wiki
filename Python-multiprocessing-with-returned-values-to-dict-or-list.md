@@ -105,6 +105,47 @@ if __name__ == "__main__":
     `partial` of the wrapped `store_dict_entry` function, you get a freeze, as the method gets
     locked when multiple async processes try to use it
 
+Here's another version, which can either return a dictionary (if none is supplied as
+`pool_results_dict`) or else update the pre-existing dictionary (if one is supplied).
+
+
+<details><summary>Code example</summary>
+
+<p>
+
+```py
+def batch_multiprocess_to_dict(
+    function_list, pool_results_dict=None, n_cores=mp.cpu_count(), show_progress=True
+):
+    """
+    Run a list of functions on `n_cores` (default: all CPU cores),
+    with the option to show a progress bar using tqdm (default: shown).
+    """
+    iterator = [*chunked(function_list, n_cores)]
+    no_preexisting_dict = pool_results_dict is None
+    if no_preexisting_dict:
+        pool_results_dict = {}
+    pool = Pool(processes=n_cores)
+    if show_progress:
+        iterator = tqdm(iterator)
+    for func_batch in iterator:
+        procs = []
+        for f in func_batch:
+            pool.apply_async(func=f, callback=pool_results_dict.update)
+    pool.close()
+    pool.join()
+    # if pool_results_dict was supplied, it's been updated, otherwise return new dict
+    if no_preexisting_dict:
+        return pool_results_dict
+```
+
+</p>
+
+</details>
+
+- Note: if you're using Python 3.8+ already, you could use the walrus operator to assign
+  `no_preexisting_dict` more concisely
+
 ## Async multiprocessing with list append upon return
 
 A simpler example with lists is:
