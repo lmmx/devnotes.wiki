@@ -28,3 +28,32 @@ def dfpager(dataframe):
 `listpager` lets you page a list (or any long string) using the system pager, and the `dfpager` function does the same for pandas DataFrames. I use these all the time now!
 
 \* Note that this means you must have `pandas` in every environment... but if you use it a lot that might be OK!
+
+**Update** after getting annoyed by the `ModuleNotFoundError` when loading in an environment without
+pandas (often installing pandas just to make it go away!) I modified `.pythonrc` to the following:
+
+```py
+from pydoc import pager
+from pprint import pformat, pprint
+
+def listpager(l):
+    pager("\n".join([i if type(i) is str else repr(i) for i in l]))
+
+try:
+    from pandas import option_context
+    no_pandas = False
+except ModuleNotFoundError as e:
+    no_pandas = True # No pandas in environment, skip
+
+def dfpager(df):
+    if no_pandas:
+        return
+    with option_context("display.max_rows", None, "display.max_columns", None):
+        listpager([df.to_string()])
+
+if no_pandas:
+    del dfpager # Clean up the namespace if not applicable
+
+def prettypager(anything_pprintable):
+    listpager(pformat(anything_pprintable).split("\n"))
+```
