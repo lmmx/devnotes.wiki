@@ -33,11 +33,11 @@ def dfpager(dataframe):
 pandas (often installing pandas just to make it go away!) I modified `.pythonrc` to the following:
 
 ```py
-from pydoc import pager
+from pydoc import pager as _pager
 from pprint import pformat, pprint
 
 def listpager(l):
-    pager("\n".join([i if type(i) is str else repr(i) for i in l]))
+    _pager("\n".join([i if type(i) is str else repr(i) for i in l]))
 
 try:
     from pandas import option_context
@@ -51,9 +51,11 @@ def dfpager(df):
     with option_context("display.max_rows", None, "display.max_columns", None):
         listpager([df.to_string()])
 
-if no_pandas:
-    del dfpager # Clean up the namespace if not applicable
-
 def prettypager(anything_pprintable):
     listpager(pformat(anything_pprintable).split("\n"))
+
+# Clean up the namespace
+if no_pandas:
+    del dfpager
+del no_pandas
 ```
