@@ -146,6 +146,60 @@ def batch_multiprocess_to_dict(
 - Note: if you're using Python 3.8+ already, you could use the walrus operator to assign
   `no_preexisting_dict` more concisely
 
+
+Another nice feature to include is an argument to switch the behaviour of the function to
+sequential (rather than asynchronous), in case you need to verify that the concurrency
+is not the source of an error you're seeing in the output from the functions passing
+through this mechanism.
+
+
+<details><summary>Code example</summary>
+
+<p>
+
+```py
+def batch_multiprocess_with_dict_updates(
+    function_list, pool_results_dict=None, n_cores=mp.cpu_count(), show_progress=True,
+    tqdm_desc=None, sequential=True,
+):
+    """
+    Run a list of functions on `n_cores` (default: all CPU cores),
+    with the option to show a progress bar using tqdm (default: shown).
+    """
+    iterator = [*chunked(function_list, n_cores)]
+    no_preexisting_dict = pool_results_dict is None
+    if no_preexisting_dict:
+        pool_results_dict = {}
+    if not sequential:
+        pool = Pool(processes=n_cores)
+    if show_progress:
+        pbar = tqdm(total=len(function_list), desc=tqdm_desc)
+    else:
+        pbar=None
+    update_pool_results = partial(
+        update_dict_and_pbar, callback_dict=pool_results_dict, callback_pbar=pbar
+    )
+    for func_batch in iterator:
+        procs = []
+        for f in func_batch:
+            if sequential:
+                update_pool_results(f())
+            else:
+                pool.apply_async(func=f, callback=update_pool_results)
+    if not sequential:
+        pool.close()
+        pool.join()
+    # if pool_results_dict was supplied, it's been updated, otherwise return new dict
+    if no_preexisting_dict:
+        return pool_results_dict
+```
+
+</p>
+
+</details>
+
+- In addition this version has a `tqdm_desc` setting, to set a message on the progress bar
+
 ## Async multiprocessing with list append upon return
 
 A simpler example with lists is:
