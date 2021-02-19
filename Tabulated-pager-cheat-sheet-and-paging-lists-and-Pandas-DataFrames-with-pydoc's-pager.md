@@ -41,21 +41,12 @@ def listpager(l):
 
 try:
     from pandas import option_context
-    no_pandas = False
+    def dfpager(df):
+        with option_context("display.max_rows", None, "display.max_columns", None):
+            listpager([df.to_string()])
 except ModuleNotFoundError as e:
-    no_pandas = True # No pandas in environment, skip
-
-def dfpager(df):
-    if no_pandas:
-        return
-    with option_context("display.max_rows", None, "display.max_columns", None):
-        listpager([df.to_string()])
+    pass
 
 def prettypager(anything_pprintable):
     listpager(pformat(anything_pprintable).split("\n"))
-
-# Clean up the namespace
-if no_pandas:
-    del dfpager
-del no_pandas
 ```
