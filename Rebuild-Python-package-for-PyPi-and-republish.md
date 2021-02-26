@@ -32,7 +32,8 @@ just run:
 keyring set https://upload.pypi.org/legacy/ __token__
 ```
 
-and then paste in the API token and you'll save it to your [Python] keyring,
+and then paste in the API token (to clarify: the username is `__token__`
+and the password is the token itself) and you'll save it to your [Python] keyring,
 and when you run `python3 -m twine upload dist/*` it'll automatically resolve
 to that repository URL and since that matches the keyring with username
 `__token__` it won't ask for your credentials and just upload immediately.
