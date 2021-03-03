@@ -1,6 +1,7 @@
 To install Blender on Linux, go to the [Downloads](https://www.blender.org/download/)
 and get the tarball link (it's currently
-[`blender-2.91.2-linux64.tar.xz` from `ftp.nluug.nl`](https://ftp.nluug.nl/pub/graphics/blender/release/Blender2.91/blender-2.91.2-linux64.tar.xz)), then copy the link from the browser and `wget` it instead
+[`blender-2.92.0-linux64.tar.xz` from `ftp.nluug.nl`](https://ftp.nluug.nl/pub/graphics/blender/release/Blender2.92/blender-2.92.0-linux64.tar.xz)),
+then copy the link from the browser and `wget` it instead
 
 - Explore release files [in the FTP archive here](https://ftp.nluug.nl/pub/graphics/blender/release/Blender2.91/)
 - `untar` [with `-J` for `xz` tarballs](https://askubuntu.com/a/709144/266014)
@@ -8,7 +9,8 @@ and get the tarball link (it's currently
 
 ```sh
 cd ~/opt
-TARBALL="https://ftp.nluug.nl/pub/graphics/blender/release/Blender2.91/blender-2.91.2-linux64.tar.xz"
+TARBALL="https://ftp.nluug.nl/pub/graphics/blender/release/Blender2.92/blender-2.92.0-linux64.tar.xz"
+wget -c $TARBALL
 tar -xJf $(basename "$TARBALL") && rm $(basename "$TARBALL")
 cd $(basename -s ".tar.xz" "$TARBALL")
 BLENDER_PROG=$(readlink -f blender)
@@ -56,4 +58,4 @@ cd ~/.local/share/applications
 wget "https://raw.githubusercontent.com/lmmx/desktops/master/blender.desktop"
 ```
 
-This didn't load the file (presumably becomes available on restart)
+This didn't load the file (presumed it would become available on restart but no?)
