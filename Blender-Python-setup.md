@@ -1,17 +1,5 @@
-* Scripting: select the dropdown at the top, select or search for Scripting, a console appears
-* Importing a script, like [Scott Hartley's blmol](https://github.com/scotthartley/blmol), `import blmol`, won't work without custom Python module installation:
-  * e.g. `numpy` [needs its own installation in the Blender directory](http://blenderartists.org/forum/showthread.php?217270-How-to-install-numpy):
-  * `sudo apt-get install python3.4`
-  * `sudo apt-get install python3-pip`
-  * `sudo pip3 install numpy`
-  * `sudo cp -r /usr/local/lib/python3.4/dist-packages/num* /usr/share/blender/scripts/modules/`
-    * apparently also works in `.../addons/modules`
+Python's Blender interface is a module called _bpy_, though the module available [on PyPi](https://pypi.org/project/bpy/)
+is a separate effort (which seems only partly ready, and marked as 'alpha').
 
-Example usage:
-
-<pre>
-import blmol
-m = blmol.Molecule()
-m.read_pdb('/home/louis/Downloads/3SIG.pdb')
-m.draw_atoms()
-</pre>
+Instead, the Blender Python API (currently 2.92) is documented
+[here](https://docs.blender.org/api/current/index.html)
