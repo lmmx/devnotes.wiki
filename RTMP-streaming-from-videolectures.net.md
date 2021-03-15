@@ -24,3 +24,23 @@ Re: that last point, VLC can also take the command so rather than fiddling with 
 For [David MacKay's *Gaussian Process Basics*](http://videolectures.net/gpip06_mackay_gpb/), the address for VLC is `rtmp://oxy.videolectures.net/video/gpip06_mackay_gpb/flv:v000/a7/u7mevpiqbufsbd2g7yglhtyjymodckhh`
 
 [![](https://github.com/lmmx/devnotes/blob/master/rtmp%20videolectures.png?raw=true)](https://github.com/lmmx/devnotes/blob/master/rtmp%20videolectures.png?raw=true)
+
+---
+
+### Update: 2021
+
+Looks like youtube-dl has videolectures.net covered (playlists too!), no longer RTMP but SMIL
+([XML spec for presentations](https://en.wikipedia.org/wiki/Synchronized_Multimedia_Integration_Language))
+
+If you really wanted to you can just look in here for the source code and reimplement
+
+I just tried the following and got a complementary MP3 with my flv:
+
+> youtube-dl is capable (2017-10) of extracting this video. The RTMP links appear to be down.
+>
+> The 'medium bandwidth' .flv stream appears to end up with the best quality (VP6 Flash codec), 320x240:
+>
+> `youtube-dl -v -xk -f http-415 "http://videolectures.net/gpip06_mackay_gpb/"`
+>
+> List available formats with:
+> `youtube-dl -v -F "http://videolectures.net/gpip06_mackay_gpb/"`
