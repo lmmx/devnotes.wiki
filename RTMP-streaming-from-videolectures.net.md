@@ -32,7 +32,9 @@ For [David MacKay's *Gaussian Process Basics*](http://videolectures.net/gpip06_m
 Looks like youtube-dl has videolectures.net covered (playlists too!), no longer RTMP but SMIL
 ([XML spec for presentations](https://en.wikipedia.org/wiki/Synchronized_Multimedia_Integration_Language))
 
-If you really wanted to you can just look in here for the source code and reimplement
+If you really wanted to you can just look in
+[its repo](https://github.com/ytdl-org/youtube-dl/tree/master/youtube_dl/extractor)
+and reimplement the relevant parts
 
 I just tried the following and got a complementary MP3 with my flv:
 
