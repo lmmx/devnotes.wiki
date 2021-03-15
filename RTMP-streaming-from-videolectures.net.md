@@ -34,7 +34,9 @@ Looks like youtube-dl has videolectures.net covered (playlists too!), no longer 
 
 If you really wanted to you can just look in
 [its repo](https://github.com/ytdl-org/youtube-dl/tree/master/youtube_dl/extractor)
-and reimplement the relevant parts
+and reimplement the relevant parts (see [this
+commit](https://github.com/ytdl-org/youtube-dl/commit/acfb717a18cfa9c0f377372068e16862bba345b4) in
+particular)
 
 I just tried the following and got a complementary MP3 with my flv:
 
