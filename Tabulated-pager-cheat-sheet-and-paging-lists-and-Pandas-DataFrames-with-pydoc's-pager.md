@@ -44,7 +44,7 @@ try:
     def dfpager(df):
         with option_context("display.max_rows", None, "display.max_columns", None):
             listpager([df.to_string()])
-except ModuleNotFoundError as e:
+except (ModuleNotFoundError, ImportError) as e:
     pass
 
 def prettypager(anything_pprintable):
