@@ -11,7 +11,7 @@ If you export `PAGER` as `less -S` in your `.bashrc`:
 export PAGER='less -S'
 ```
 
-Then you can set up the following Python functions (I put them in my `~/.pythonrc` which loads in every Python session\*)
+Then you can set up the following Python functions (I put them in my `~/.pythonrc` which loads in every interactive Python session)
 
 ```sh
 from pydoc import pager
@@ -27,10 +27,7 @@ def dfpager(dataframe):
 
 `listpager` lets you page a list (or any long string) using the system pager, and the `dfpager` function does the same for pandas DataFrames. I use these all the time now!
 
-\* Note that this means you must have `pandas` in every environment... but if you use it a lot that might be OK!
-
-**Update** after getting annoyed by the `ModuleNotFoundError` when loading in an environment without
-pandas (often installing pandas just to make it go away!) I modified `.pythonrc` to the following:
+Since `.pythonrc` loads in every environment (including those without pandas), catch a `ModuleNotFoundError` when loading in an environment without it:
 
 ```py
 from pydoc import pager as _pager
