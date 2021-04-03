@@ -12,4 +12,4 @@ Instead we get a colab link and a `demo.py`
 - The colab notebook has `!`-prefixed shell commands that involve a lot of colab-specific junk
 - it’s rarely clear how strong the requirement to pin the particular version of Python/TensorFlow/etc is
   - or what in particular would prevent earlier/later versions of things
-- Since running this code at all is GPU-specific, it’s not clear what kinds of guarantees CI-testing could actually provide, but it’s an interesting idea to at least try and call the `-h` flag as a “test pipeline” in a GitHub Action
+- Since running this code at all is GPU-specific, it’s not clear what kinds of guarantees CI-testing could actually provide, but it’s an interesting idea to at least try and call the `-h` flag as a “test pipeline” in a GitHub Action (could just fork and copy across from a prior example after doing it the first time...)
