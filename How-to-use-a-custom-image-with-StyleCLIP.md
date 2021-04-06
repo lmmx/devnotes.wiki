@@ -4,7 +4,7 @@ You can't directly open a photo in StyleCLIP, you first need to encode it "into"
 
 > My tip is: you can encode a batch of multiple selfies in one go and then pick the best. It helps if you number them as 01.jpg, 02.jpg, ... so that you can tell which came from which in the output folder.
 >
-> I tried a few different selfies until I got one that was not too far from my likeness (it's not that close, I'm curious how the authors got such a good one of [Oren Patashnik](https://en.wikipedia.org/wiki/Oren_Patashnik)! Probably lots of trial and error).
+> I tried a few different selfies until I got one that was not too far from my likeness (it's not that close, I'm curious how the authors got such a good one of [Or Patashnik](https://twitter.com/OPatashnik)! Probably lots of trial and error).
 
 Once you've run e4e, you'll need the `latents.pt` (but can discard the other files it generates).
 
