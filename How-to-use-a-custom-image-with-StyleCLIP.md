@@ -10,6 +10,38 @@ Once you've run e4e, you'll need the `latents.pt` (but can discard the other fil
 
 ## Setting up StyleCLIP
 
+> Note: if your GPU requires CUDA 11, use `nvidia-tensorflow` instead of TensorFlow. My suggested conda setup is below
+
+<details><summary>Click to show suggested conda setup for CUDA 11</summary>
+
+<p>
+
+```
+conda create -y -n styleclip12
+conda activate styleclip12
+conda install -y "python<3.7" -c conda-forge # Python 3.6.13 (restricted by TensorFlow 1.x dependency)
+pip install nvidia-pyindex
+pip install nvidia-tensorflow==1.15.4 # only available for Python 3.6, replaces tensorflow-gpu==1.15.2
+conda install -y "cudatoolkit>=11,<11.2" -c pytorch # 11.0.221
+pip install torch==1.7.1+cu110 torchvision==0.8.2+cu110 -f https://download.pytorch.org/whl/torch_stable.html
+pip install git+https://github.com/openai/CLIP.git # forces pytorch 1.7.1 install
+pip install pandas requests opencv-python matplotlib scikit-learn
+git clone https://github.com/omertov/encoder4editing.git
+
+cd global
+python GetCode.py --code_type "w"
+```
+
+If all went well, you will be able to run `GetCode.py` here with success, if not you will get a CUDA compilation
+failure within TensorFlow ("Setting up TensorFlow plugin "fused_bias_act.cu": Failed!"). More details
+[in the issue I have now closed](https://github.com/orpatashnik/StyleCLIP/issues/20).
+
+</p>
+
+</details>
+
+---
+
 Copy the `global/data/ffhq` folder to then reuse it
 
 ```sh
