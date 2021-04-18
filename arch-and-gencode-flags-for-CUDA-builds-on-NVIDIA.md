@@ -40,10 +40,10 @@ The problem was that since CUDA 11, `compute_30` is deprecated.
 >   | sm_35 | sm_52 | sm_61 | sm_72 |   | sm_86 |   |  
 >   | sm_37 | sm_53 | sm_62 |  
 > 
-> † Fermi and Kepler are deprecated from CUDA 9 and 11 onwards
-> ‡ Maxwell is deprecated from CUDA 12 onwards
-> \* Lovelace is the microarchitecture replacing Ampere (AD102)
-> \*\* Hopper is NVIDIA’s rumored “tesla-next” series, with a 5nm process.
+> † Fermi and Kepler are deprecated from CUDA 9 and 11 onwards 
+> ‡ Maxwell is deprecated from CUDA 12 onwards 
+> \* Lovelace is the microarchitecture replacing Ampere (AD102) 
+> \*\* Hopper is NVIDIA’s rumored “tesla-next” series, with a 5nm process. 
 
 - The latest series is RTX 30, which have the Ampere architecture and can only use CUDA 11 and
   upwards.
