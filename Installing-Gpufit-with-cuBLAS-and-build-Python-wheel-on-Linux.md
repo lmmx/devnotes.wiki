@@ -185,3 +185,13 @@ Test completed!
 </p>
 
 </details>
+
+One of the first things you might want to do with your new speedy Python interface
+is try out the examples:
+
+```sh
+cd ../gpufit/Gpufit/python/examples
+python simple.py
+python gauss2d.py
+python gauss2d_plot.py
+```
