@@ -79,6 +79,29 @@ I also changed the `gpufit/Gpufit/CMakeLists.txt` else block at line 195 to:
 ...as only the first 2 listed there were picked up with just the `CUDA_TOOLKIT_ROOT_DIR`
 and subsequently I got various "undefined reference to..." errors from the linker.
 
+I also noticed that not all of the models in the library are exposed via the Python API, so I added
+them to `gpufit/Gpufit/python/pygpufit/gpufit.py`:
+
+```py
+class ModelID():
+
+    GAUSS_1D = 0
+    GAUSS_2D = 1
+    GAUSS_2D_ELLIPTIC = 2
+    GAUSS_2D_ROTATED = 3
+    CAUCHY_2D_ELLIPTIC = 4
+    LINEAR_1D = 5
+    CAUCHY_2D_ELLIPTIC = 4
+    LINEAR_1D = 5
+    FLETCHER_POWELL_HELIX = 6
+    BROWN_DENNIS = 7
+    SPLINE_1D = 8
+    SPLINE_2D = 9
+    SPLINE_3D = 10
+    SPLINE_3D_MULTICHANNEL = 11
+    SPLINE_3D_PHASE_MULTICHANNEL = 12
+```
+
 After these changes, I then built as follows:
 
 ```sh
