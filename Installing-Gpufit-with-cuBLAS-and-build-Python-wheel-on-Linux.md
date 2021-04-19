@@ -15,8 +15,8 @@ Then proceed to install
 sudo apt install libboost-all-dev # required to build tests
 conda create -n gpufit
 conda activate gpufit
-conda install -y python numpy
-conda install -y pytorch cudatoolkit=11.1 cmake -c pytorch -c conda-forge
+conda install -y python numpy scipy # scipy not necessary
+conda install -y pytorch cudatoolkit=11.1 cmake -c pytorch -c conda-forge # pytorch not necessary
 git clone https://github.com/gpufit/GPUfit gpufit
 ```
 
