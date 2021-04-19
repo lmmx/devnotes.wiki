@@ -109,6 +109,10 @@ pip install --no-index --find-links "file://$PWD/pyGpufit/dist/pyGpufit-1.1.0-py
 
 - To run a single comparison of CPU to GPU run `./Gpufit_Cpufit_Nvidia_Profiler_Test`
 
+<details><summary>Click to show Gpufit_Cpufit_Nvidia_Profiler_Test result</summary>
+
+<p>
+
 ```
 generate test parameters
 generating 2000000 fits ...
@@ -130,8 +134,16 @@ x precision: 0.027328 px  mean iterations: 3.49
 PERFORMANCE GAIN Gpufit/Cpufit       59.37
 ```
 
+</p>
+
+</details>
+
 - To run many comparisons between CPU and GPU run `./Gpufit_Cpufit_Performance_Comparison`
   - This will also report whether cuBLAS is set up
+
+<details><summary>Click to show Gpufit_Cpufit_Performance_Comparison result</summary>
+
+<p>
 
 ```
 ----------------------------------------
@@ -169,3 +181,7 @@ Adding noise                  |||||||||||||||||||||||||
 
 Test completed!
 ```
+
+</p>
+
+</details>
