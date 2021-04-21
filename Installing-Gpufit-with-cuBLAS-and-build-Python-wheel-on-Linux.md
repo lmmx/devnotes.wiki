@@ -130,6 +130,12 @@ make
 pip install --no-index --find-links "file://$PWD/pyGpufit/dist/pyGpufit-1.1.0-py2.py3-none-any.whl" pyGpufit
 ```
 
+To avoid rebuilding if you're only changing the Python code, use an editable pip install
+
+```sh
+pip install -e ../gpufit/Gpufit/python/ --no-index --find-links "file://$PWD/pyGpufit/dist/pyGpufit-1.1.0-py2.py3-none-any.whl" pyGpufit
+```
+
 - To run a single comparison of CPU to GPU run `./Gpufit_Cpufit_Nvidia_Profiler_Test`
 
 <details><summary>Click to show Gpufit_Cpufit_Nvidia_Profiler_Test result</summary>
