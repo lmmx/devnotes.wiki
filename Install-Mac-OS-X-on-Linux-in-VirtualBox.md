@@ -31,3 +31,154 @@ Mapping table
 Press ESC in 1 seconds to skip startup.nsh or any other key to continue.
 Shell>
 ```
+
+I closed this and deleted the VM (as it shouldn't be doing that) and went
+once again to create a new VM. This time, the OS images from the DMG file
+had been loaded into the VirtualBox menu and I could now select
+various 64-bit macOS versions, from which I chose "macOS 10.13 High Sierra (64-bit)"
+
+Once again, starting this VM took me to the same shell console
+
+Apparently this isn't allowed in the sense of practicality more than legality,
+[see discussion
+here](https://superuser.com/questions/1235970/stuck-on-uefi-interactive-shell-with-mac-os-x-high-sierra-vm)
+
+To check if you booted with (U)EFI you need to check if `/sys/firmware/efi` exists
+
+```sh
+[ -d /sys/firmware/efi ] && echo UEFI || echo BIOS
+```
+
+- [per](https://askubuntu.com/questions/162564/how-can-i-tell-if-my-system-was-booted-as-efi-uefi-or-bios)
+
+When disabling EFI in the VM settings (as recommended
+[here](https://superuser.com/a/983331/244556))
+I got the error "No bootable medium" and it halts
+
+---
+
+After some more searching around I found there is a "push-button installer"
+[here](https://github.com/myspaghetti/macos-virtualbox), apparently also used
+for CI pipelines, `macos-guest-virtualbox.sh`
+
+> Tested on bash and zsh on Cygwin. Works on macOS, CentOS 7, and Windows.
+> Should work on most modern Linux distros.
+
+The dependencies are:
+
+> bash coreutils gzip unzip wget xxd dmg2img virtualbox
+
+I only needed to run `sudo apt install dmg2img` to meet these.
+
+The default config is:
+
+```
+vm_name="macOS"
+macOS_release_name="Catalina"    # install "HighSierra" "Mojave" "Catalina"
+storage_size=80000               # VM disk image size in MB, minimum 22000
+storage_format="vdi"             # VM disk image file format, "vdi" or "vmdk"
+cpu_count=2                      # VM CPU cores, minimum 2
+memory_size=4096                 # VM RAM in MB, minimum 2048
+gpu_vram=128                     # VM video RAM in MB, minimum 34, maximum 128
+resolution="1280x800"            # VM display resolution
+```
+
+I would prefer the resolution to be the `2880x1800` option but did not modify it.
+
+The script interacted with VirtualBox (I think using `VBoxManage`), and took some time
+to download the Catalina DMG etc. 
+
+I was away from my machine when the downloads finished, and it had launched
+a VirtualBox window with the shell open, but was apparently waiting to reach
+a dialogue box (which was not reached). One of the lines of output included
+the letters "ERR" suggesting an error in the setup process, so I re-ran the script
+with a modification to avoid having to wait for the large installation files
+to download again.
+
+Specifically, on line 497 I modified the script to add a condition to
+download if and only if the file does not exist.
+
+Originally it was:
+
+```sh
+echo "Downloading macOS installation files from swcdn.apple.com"
+for filename in "BaseSystem.chunklist" \
+                "InstallInfo.plist" \
+                "AppleDiagnostics.dmg" \
+                "AppleDiagnostics.chunklist" \
+                "BaseSystem.dmg" \
+                "InstallESDDmg.pkg"; \
+    do wget "${urlbase}${filename}" \
+            ${wgetargs} \
+            --output-document "${macOS_release_name}_${filename}"
+done
+```
+
+...and I changed it to:
+
+```sh
+echo "Downloading macOS installation files from swcdn.apple.com"
+for filename in "BaseSystem.chunklist" \
+                "InstallInfo.plist" \
+                "AppleDiagnostics.dmg" \
+                "AppleDiagnostics.chunklist" \
+                "BaseSystem.dmg" \
+                "InstallESDDmg.pkg"; \
+    do          
+    if [ -f "${macOS_release_name}_${filename}" ]; then
+        echo "Skipping download for $filename -- already exists"
+    else
+        wget "${urlbase}${filename}" \
+          ${wgetargs} \
+          --output-document "${macOS_release_name}_${filename}"
+    fi
+done
+```
+
+- When re-running the installer, you are asked to confirm the deletion of the existing
+  VM named "macOS".
+
+Upon running this again, the errors arise from `System\Library\PrelinkedKernels\`,
+which is documented in the README as an issue with "CPU compatibility".
+
+> CPU compatibility
+>
+> macOS guests on VirtualBox are incompatible with some CPU models. If the guest macOS boot process
+> hangs on “LoadKernelFromStream”, “EndRandomSeed”, or "EXITBS", see the documentation command
+> regarding VirtualBox CPU profiles and CPUID settings. Some CPU models released in 2020 and later may
+> fail to start or complete the installer, and may require manually adjusting the CPUID settings.
+
+Running the script with the `documentation` argument shows the documentation including
+
+>         CPU profiles and CPUID settings (unsupported)
+> macOS does not supprort every CPU supported by VirtualBox. If the macOS Base
+> System does not boot, try applying different CPU profiles to the virtual
+> machine with the VBoxManage commands described below. First, while the
+> VM is powered off, set the guest's CPU profile to the host's CPU profile, then
+> try to boot the virtual machine:
+>     VBoxManage modifyvm "${vm_name}" --cpu-profile host
+>     VBoxManage modifyvm "${vm_name}" --cpuidremoveall
+> If booting fails, try assigning each of the preconfigured CPU profiles while
+> the VM is powered off with the following command:
+>     VBoxManage modifyvm "${vm_name}" --cpu-profile "${cpu_profile}"
+> Available CPU profiles:
+>   "Intel Xeon X5482 3.20GHz"  "Intel Core i7-2635QM"  "Intel Core i7-3960X"
+>   "Intel Core i5-3570"  "Intel Core i7-5600U"  "Intel Core i7-6700K"
+> If booting fails after trying each preconfigured CPU profile, the host's CPU
+> requires specific macOS VirtualBox CPUID settings.
+
+So (after exiting the script and 'powering off' the VM) I want to change the CPU profile
+to an Intel i9 (probably not supported), and first I'll try just setting it as the `host`:
+
+```sh
+VBoxManage modifyvm "macOS" --cpu-profile host
+VBoxManage modifyvm "macOS" --cpuidremoveall
+```
+
+This didn't work, as expected, so I tried an i7 CPU ID:
+
+```sh
+VBoxManage modifyvm "macOS" --cpu-profile "Intel Core i7-6700K"
+```
+
+This time the installer proceeded to the GUI.
