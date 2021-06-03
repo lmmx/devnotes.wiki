@@ -14,6 +14,15 @@ This will run the 'trial CD' of a Linux Mint operating system, with access to a 
 >
 > In general only view this as a guide, see [the Ubuntu help page](https://help.ubuntu.com/community/Grub2/Installing)
 
+From the terminal:
+
+* `sudo mkdir /mnt/boot`
+* `sudo mount /dev/sda6 /mnt`
+* `sudo mount /dev/sda3 /mnt/boot`
+* `for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /mnt$i; done`
+* `sudo chroot /mnt`
+* `grub-install --target=x86_64-efi --efi-directory=/boot/efi /dev/sda`
+
 **Edit** 2021:
 * my OS disk is `/dev/nvme0n1` (replaces `/dev/sda`)
 * Linux system partition is now `nvme0n1p3` (replaced `sda6`)

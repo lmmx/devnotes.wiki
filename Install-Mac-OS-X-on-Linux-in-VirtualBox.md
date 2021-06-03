@@ -181,4 +181,43 @@ This didn't work, as expected, so I tried an i7 CPU ID:
 VBoxManage modifyvm "macOS" --cpu-profile "Intel Core i7-6700K"
 ```
 
-This time the installer proceeded to the GUI.
+This time the installer proceeded to the GUI, however I'd already exited the script
+to run the `VBoxManage` command.
+
+To incorporate the CPU ID edit into the script, I edited at line 842,
+specifically where the script starts the VM, to edit the VM CPU ID before it starts.
+
+```sh
+echo -e "\nStarting virtual machine \"${vm_name}\".
+```
+
+becomes
+
+```sh
+VBoxManage modifyvm "${vm_name}" --cpu-profile host
+VBoxManage modifyvm "${vm_name}" --cpuidremoveall
+VBoxManage modifyvm "${vm_name}" --cpu-profile "Intel Core i7-6700K"
+
+echo -e "\nStarting virtual machine \"${vm_name}\".
+```
+
+What happens eventually is that 2 terminal windows open, one of them running
+`startosinstall.sh` (which seems to complete) and the other running
+`nvram.sh` (which hangs).
+
+The hanging `nvram.sh` is not important, but the fact that it stays there
+indicates a failure of `startosinstall.sh` to finish successfully,
+as when it does so it initiates a (virtual) system reboot into the installed
+macOS VM, which does not happen.
+
+- This is documented
+  [here](https://github.com/myspaghetti/macos-virtualbox/issues/459#issuecomment-834246260)
+
+In short, this is a symptom of CPU compatibility issues.
+
+I tried again with the next-newest Intel CPU ID (since the docs
+are very clear that CPU 'teleporting' is not supported),
+"Intel Core i7-5600U" (but of course this gave the same result).
+
+After retrying a couple of times more I decided to just try installing
+on an old laptop in the hope its i7 CPU would be compatible.
