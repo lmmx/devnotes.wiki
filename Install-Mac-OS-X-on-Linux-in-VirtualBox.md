@@ -243,3 +243,20 @@ or crashes.
 After this successfully ran (and in fact I forgot the password I'd set...) I
 had to re-run the entire process once more, so I used the larger screen size
 (since I want to use the VM for app development and the more screen space the better)
+
+When installing the operating system, I clicked:
+
+- Country: United Kingdom
+- Keyboard layout: British
+- Sign in with Apple ID: Set Up Later
+- Agree to T&C's
+- Account details: [make a note of the password for Big Sur upgrade later]
+- Express Set Up: Customize Settings
+  - Do not enable Location Services
+  - Time Zone: London - UK
+  - Do not Share Mac Analytics with Apple
+- Theme: Light
+
+Once this finishes you will see the Mac OS X desktop. Click the magnifying glass
+icon in the top right of the screen and search for "Software Update", then
+click 'Upgrade Now' next to the macOS Big Sur option (11.4 - 12.4 GB).
