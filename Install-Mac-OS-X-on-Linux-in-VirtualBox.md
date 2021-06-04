@@ -263,3 +263,10 @@ click 'Upgrade Now' next to the macOS Big Sur option (11.4 - 12.4 GB).
 
 - Note: if the VM freezes it may just require clicking somewhere on the screen to
   bring the VM graphical interface back to life!
+- If you leave it for long enough the Mac may lock and you'll need to reenter the
+  password you set for the VM earlier
+
+After the Big Sur update runs you'll eventually get to what looks like a hanging error
+message which ends with a log from `unmount` which appears to be for the `/` path,
+when everything stops at this point you can power off the machine, and when
+you restart it you have a working Big Sur macOS VM !
