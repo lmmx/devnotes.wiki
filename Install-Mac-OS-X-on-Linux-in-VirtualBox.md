@@ -83,7 +83,8 @@ gpu_vram=128                     # VM video RAM in MB, minimum 34, maximum 128
 resolution="1280x800"            # VM display resolution
 ```
 
-I would prefer the resolution to be the `2880x1800` option but did not modify it.
+- I changed the resolution to `2880x1800` and (after trial and error)
+  the OS release to "Mojave"
 
 The script interacted with VirtualBox (I think using `VBoxManage`), and took some time
 to download the Catalina DMG etc. 
@@ -236,3 +237,9 @@ or crashes.
   the Cinnamon desktop environment after 15 minutes by default), which
   I disabled (and frequently moved the mouse around inside the VM during
   the upgrade to check it hadn't crashed).
+
+---
+
+After this successfully ran (and in fact I forgot the password I'd set...) I
+had to re-run the entire process once more, so I used the larger screen size
+(since I want to use the VM for app development and the more screen space the better)
