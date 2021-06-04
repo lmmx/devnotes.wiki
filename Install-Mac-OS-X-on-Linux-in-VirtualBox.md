@@ -260,3 +260,6 @@ When installing the operating system, I clicked:
 Once this finishes you will see the Mac OS X desktop. Click the magnifying glass
 icon in the top right of the screen and search for "Software Update", then
 click 'Upgrade Now' next to the macOS Big Sur option (11.4 - 12.4 GB).
+
+- Note: if the VM freezes it may just require clicking somewhere on the screen to
+  bring the VM graphical interface back to life!
