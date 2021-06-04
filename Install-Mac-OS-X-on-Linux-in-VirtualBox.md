@@ -219,5 +219,20 @@ I tried again with the next-newest Intel CPU ID (since the docs
 are very clear that CPU 'teleporting' is not supported),
 "Intel Core i7-5600U" (but of course this gave the same result).
 
-After retrying a couple of times more I decided to just try installing
-on an old laptop in the hope its i7 CPU would be compatible.
+> After retrying a couple of times more I decided to just try installing
+> on an old laptop in the hope its i7 CPU would be compatible. It wasn't,
+> and I then returned to trying to install on PC.
+
+I finally got it to work by changing the OS from "Catalina" to "Mojave",
+in the config at the start of the script. Either way, the OS can be
+upgraded to Big Sur so it makes no difference what you start as.
+
+Once it finishes, save a clone (I chose a "linked clone" snapshot) of
+the VM which you can roll back to if the upgrade to Big Sur has problems
+or crashes.
+
+- I experienced repeated VM crashes during the upgrade to Big Sur,
+  which appear to have been caused by the 'screensaver' (which locks
+  the Cinnamon desktop environment after 15 minutes by default), which
+  I disabled (and frequently moved the mouse around inside the VM during
+  the upgrade to check it hadn't crashed).
