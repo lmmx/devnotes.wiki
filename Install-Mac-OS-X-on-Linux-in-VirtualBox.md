@@ -270,3 +270,12 @@ After the Big Sur update runs you'll eventually get to what looks like a hanging
 message which ends with a log from `unmount` which appears to be for the `/` path,
 when everything stops at this point you can power off the machine, and when
 you restart it you have a working Big Sur macOS VM !
+
+In the Big Sur setup screen:
+
+- Accessibility: next
+- Analytics: leave unchecked
+- Screen time: set up later
+- Siri: uncheck
+
+Then done!
