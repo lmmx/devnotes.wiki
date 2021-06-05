@@ -86,6 +86,10 @@ resolution="1280x800"            # VM display resolution
 - I changed the resolution to `2880x1800` and (after trial and error)
   the OS release to "Mojave"
 
+Note: I uploaded my modified script as a GitHub Gist
+[here](https://gist.github.com/lmmx/7747a614382a7c645c72bfd69a4480e5)
+if you want to just copy that and run (or diff against the current version on the source repo).
+
 The script interacted with VirtualBox (I think using `VBoxManage`), and took some time
 to download the Catalina DMG etc. 
 
