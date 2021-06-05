@@ -283,3 +283,12 @@ In the Big Sur setup screen:
 - Siri: uncheck
 
 Then done!
+
+---
+
+Further notes:
+
+- To access USB devices, you need the extension pack (on the VirtualBox Downloads page),
+  and then run `sudo usermod -aG vboxusers <USERNAME>` to add yourself to the `vboxusers`
+  group ([via](https://www.techrepublic.com/article/how-to-enable-usb-in-virtualbox/)).
+  In my case for access to iOS devices to be used with XCode app development.
