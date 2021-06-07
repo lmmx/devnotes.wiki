@@ -197,6 +197,7 @@ udev rules are used to set persistent device permissions (as in, persisting for 
 even though its device number is changing each time).
 
 - See [archlinux wiki](https://wiki.archlinux.org/title/Udev)
+- See [this concise guide](http://reactivated.net/writing_udev_rules.html)
 
 There's another suggestion [in this
 thread](https://www.reddit.com/r/linuxquestions/comments/gfi31i/can_gvfs_be_disabled_and_removed/) to
