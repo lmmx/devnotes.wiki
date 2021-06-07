@@ -261,7 +261,22 @@ When installing the operating system, I clicked:
   - Do not Share Mac Analytics with Apple
 - Theme: Light
 
-Once this finishes you will see the Mac OS X desktop. Click the magnifying glass
+Once this finishes you will see the Mac OS X desktop.
+
+At this point I recommend shutting down the machine (power off), then add
+the storage attachment optical drive for the guest additions, which for
+me would not work by simply clicking "Devices > Insert Guest Additions CD Image".
+
+- it's at `/usr/share/virtualbox/VBoxGuestAdditions.iso`
+
+Once restarted, double click the DVD image icon on the desktop and run `VBoxDarwinAdditions.pkg`.
+When prompted, open the system preferences and permit the change to system extensions from
+this Oracle software (i.e. the VirtualBox Guest Additions, for USB passthrough from the host etc.)
+
+- You can now remove the guest additions image (remove attachment in the device storage settings),
+  this is like ejecting the DVD from the drive.
+
+Click the magnifying glass
 icon in the top right of the screen and search for "Software Update", then
 click 'Upgrade Now' next to the macOS Big Sur option (11.4 - 12.4 GB).
 
@@ -293,3 +308,4 @@ Further notes:
   group ([via](https://www.techrepublic.com/article/how-to-enable-usb-in-virtualbox/)),
   then log out and back in for the changes to take effect.
   - In my case for access to iOS devices to be used with XCode app development.
+  - See [[USB passthrough to VirtualBox on Linux]]
