@@ -1,3 +1,7 @@
+**Spoiler**: after some investigation it turns out that PCI passthrough (to pass through
+an entire USB controller) is preferable to per-device passthrough, and this was deprecated
+in v6.1, so I recommend following this guide with v6.0 rather than 6.1 (or whatever latest version)
+
 After installing the VirtualBox extension pack and guest additions I still couldn't
 get a USB to pass into the VM.
 
@@ -206,4 +210,205 @@ thread](https://www.reddit.com/r/linuxquestions/comments/gfi31i/can_gvfs_be_disa
 systemctl --user stop gvfs* 
 ```
 
-...but the list of commands there seems a bit chaotic/over the top 
+This in fact will make any USB disappear as if ejected... it seems a bit chaotic
+
+The error seems to come down to the fact ([according to
+this](https://ourcodeworld.com/articles/read/1296/how-to-solve-virtualbox-exception-when-attaching-a-usb-device-failed-to-create-a-proxy-device-for-the-usb-device-error-verr-pdm-no-usb-ports))
+that
+
+> "you are trying to attach directly a USB device to your VirtualBox
+> when it's already being used by the host OS"
+
+In other words, ejecting the USB device manually in some way would free it up
+for use by the guest VM.
+
+Running `systemctl status usbmuxd.service` shows the daemon is active when the device is plugged in,
+and inactive (dead) when not plugged in.
+
+Running `sudo apt show usbmuxd` explains
+
+```
+ This package includes udev rules to start the daemon when a supported
+ device is plugged in, and stop it when all devices are removed.
+```
+
+So the outline is: when iPad is plugged in over USB, a udev rule (probably named `usbmuxd.rules`)
+initiates the `usbmuxd` daemon, and stops it when unplugged.
+
+Searching for such a file (`find / -iname *usbmuxd.rules 2> /dev/null`) brings up one file:
+
+```
+/usr/lib/udev/rules.d/39-usbmuxd.rules
+```
+
+Which is quite simple
+
+```udev
+# usbmuxd (Apple Mobile Device Muxer listening on /var/run/usbmuxd)
+
+# systemd should receive all events relating to device
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{PRODUCT}=="5ac/12[9a][0-9a-f]/*", TAG+="systemd"
+
+# Initialize iOS devices into "deactivated" USB configuration state and activate usbmuxd
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{PRODUCT}=="5ac/12[9a][0-9a-f]/*", ACTION=="add",
+ENV{USBMUX_SUPPORTED}="1", ATTR{bConfigurationValue}="0", OWNER="usbmux",
+ENV{SYSTEMD_WANTS}="usbmuxd.service"
+
+# Make sure properties don't get lost when bind action is called
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{PRODUCT}=="5ac/12[9a][0-9a-f]/*", ACTION=="bind",
+ENV{USBMUX_SUPPORTED}="1", OWNER="usbmux", ENV{SYSTEMD_WANTS}="usbmuxd.service"
+
+# Exit usbmuxd when the last device is removed
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{PRODUCT}=="5ac/12[9a][0-9a-f]/*",
+ACTION=="remove", RUN+="/usr/sbin/usbmuxd -x"
+```
+
+One simple way to disable it (temporarily, easily fixable if it causes problems)
+would therefore be to just comment out this file.
+
+- Edit it with `sudo` (the file has root permissions)
+- Unplug the iPad USB first so the mounted device isn't "left hanging"
+- Other suggestions online include uninstalling usbmuxd altogether but this seems unnecessary
+
+This time, when plugged in the `usbmuxd.service` status remained inactive (dead), but the
+popup still opened to declare a device with photos had just attached (I think from gvfs?)
+
+There was another file in the udev rules, `60-libgphoto2-6.rules`, and also commented out,
+but the popup still appeared and the camera icon (indicating mounting occurred) still showed upon
+USB connection.
+
+Once again running `systemctl --user stop gvfs*` prevented this popup, and no camera icon now
+showed.
+
+This was the closest to indication of no mounted iPad over USB, however `lsusb` still
+showed: `Bus 001 Device 031: ID 05ac:12ab Apple, Inc. iPad 4/Mini1`,
+and this time attaching and detaching the iPad from the VM not only failed but
+crashed the VM entirely.
+
+Since that failed I tried uninstalling: `sudo apt remove usbmuxd`
+
+- The file I previously edited `39-usbmuxd.rules` disappeared
+- Nevertheless, the same loop began and the iPad did not pass through when connected to the VM
+
+I also tried the approach of untrusting all computers ("Reset location & privacy" in Settings)
+but this didn't stop the USB device appearing in `dmesg -w` and looping with incrementing device
+numbers
+
+---
+
+To pass through an entire USB controller since individual device passthrough didn't work,
+it'd be better to have multiple controllers and pass through an isolated IOMMU group
+but my machine only has one USB controller so I can only pass through that.
+
+This should prevent the host "holding on" to the USB device and preventing it from
+attaching to the guest macOS VM.
+
+One problem is that my keyboard uses a USB link, so I would need to use SSH to control
+the PCI attachment, detachment, and the starting/stopping of the VM. Thankfully
+I have another machine I can do this through (but it's not ideal).
+
+The [official guide](https://documentation.help/VirtualBox/ch09s06.html) gives the following
+example:
+
+> Once you made sure that the host kernel supports the IOMMU, the next step is to select the PCI card
+> and attach it to the guest. To figure out the list of available PCI devices, use the lspci command.
+> The output will look like this:
+> 
+> ```sh
+> 01:00.0 VGA compatible controller: ATI Technologies Inc Cedar PRO [Radeon HD 5450]
+> 01:00.1 Audio device: ATI Technologies Inc Manhattan HDMI Audio [Mobility Radeon HD 5000 Series]
+> 02:00.0 Ethernet controller: Realtek Semiconductor Co., Ltd. RTL8111/8168B PCI Express Gigabit
+>         Ethernet controller (rev 03)
+> 03:00.0 SATA controller: JMicron Technology Corp. JMB362/JMB363 Serial ATA Controller (rev 03)
+> 03:00.1 IDE interface: JMicron Technology Corp. JMB362/JMB363 Serial ATA Controller (rev 03)
+> 06:00.0 VGA compatible controller: nVidia Corporation G86 [GeForce 8500 GT] (rev a1)
+> ```
+> 
+> The first column is a PCI address (in format bus:device.function). This address could be used to
+> identify the device for further operations. For example, to attach a PCI network controller on the
+> system listed above to the second PCI bus in the guest, as device 5, function 0, use the following
+> command:
+> 
+> ```sh
+> VBoxManage modifyvm "VM name" --pciattach 02:00.0@01:05.0
+> ```
+> 
+> To detach same device, use
+> 
+> ```sh
+> VBoxManage modifyvm "VM name" --pcidetach 02:00.0
+> ```
+
+It's clear that the first part of the `02:00.0@01:05.0` address for attachment
+comes from the ethernet controller, `02:00.0 Ethernet controller: Realtek...`
+but the second half `01:05.0` seems to be made with no apparent reasoning behind it
+(just "as device 5, function 0").
+
+The only problem would be if device 5 already existed, then attaching to it would
+presumably fail.
+
+Unhelpfully, macOS doesn't seem to have an equivalent to `lspci`.
+[You can use `ioreg | grep pci`](https://apple.stackexchange.com/questions/234410/)
+but it doesn't give such clear indication of PCI address (as `bus:device.function`),
+or pipe it to `less` and look at the tree below these lines (by searching `/pci` and
+jumping through with `n`).
+
+In the VM output from ioreg I don't see any `5` in the part I suspect is device 
+so I doubt it'll be a problem to use that.
+
+- I do see a `1f` which seems to correspond to a device on the host (a few of them actually,
+  `1b`, `1c`, `1d`, `1f`) so I'm inclined to believe this might be the corresponding part
+  of the address. Linux has no `ioreg` command to compare output from so I'm guesstimating.
+
+This would mean I could use:
+
+```sh
+VBoxManage modifyvm "macOS" --pciattach 00:14.0@01:05.0
+VBoxManage modifyvm "macOS" --pcidetach 00:14.0
+```
+
+and I could run these over SSH from another machine so that temporary detachment of USB controller
+would not interfere with entering these commands (so long as the SSH connection was not interrupted).
+
+Noting that `modifyvm` is not to be used when the VM is running, the full workflow is:
+
+```sh
+VBoxManage modifyvm "macOS" --pciattach 00:14.0@01:05.0
+VBoxManage startvm "macOS"
+VBoxManage controlvm "macOS" poweroff
+VBoxManage modifyvm "macOS" --pcidetach 00:14.0
+```
+
+- Note that `acpipowerbutton` is supposed to be an alternative to `poweroff` but didn't work for me
+
+It turned out the `--pciattach` option had been removed in 6.1 (the current version), so
+I would need to [download 6.0](https://www.virtualbox.org/wiki/Download_Old_Builds_6_0)!
+
+- [Mentioned
+  here](https://www.reddit.com/r/virtualbox/comments/el3u5k/vboxmanage_modifyvm_pci_attach_issue/)
+- In changelog [here](https://www.virtualbox.org/wiki/Changelog):
+
+  > "Linux host: Drop PCI passthrough, > the current code is too incomplete"
+  > "(cannot handle PCIe devices at all), i.e. not useful enough"
+
+You can uninstall the current VirtualBox and install the old build without losing your VMs
+(which live in `~/VirtualBox\ VMs/`)
+
+- For Ubuntu 19.10/20.04-based distros the installer is
+  [here](https://download.virtualbox.org/virtualbox/6.0.24/virtualbox-6.0_6.0.24-139119~Ubuntu~eoan_amd64.deb)
+
+Upon first running the VM, I got an error that the implementation of the USB controller
+was "part of the saved state" and this couldn't be found, so I turned off the USB in the
+VM's settings and it then booted as normal.
+
+- I was prompted to install the extension pack, which must match the version of VirtualBox
+  i.e.
+[this](https://download.virtualbox.org/virtualbox/6.0.24/Oracle_VM_VirtualBox_Extension_Pack-6.0.24.vbox-extpack)
+  - Close VirtualBox and then open the extension pack or else 2 VirtualBox windows will open at once
+
+Unfortunately this damages the VM and puts it back to the starting point, so you must reinstall
+and set the VM up from scratch.
+
+...after reinstalling and setting it up, I then found that the VM would not start with the
+PCI attached, the session aborted: `code NS_ERROR_FAILURE (0x80004005), component SessionMachine,
+interface ISession`
