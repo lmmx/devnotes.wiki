@@ -1,6 +1,13 @@
 **Spoiler**: after some investigation it turns out that PCI passthrough (to pass through
 an entire USB controller) is preferable to per-device passthrough, and this was deprecated
-in v6.1, so I recommend following this guide with v6.0 rather than 6.1 (or whatever latest version)
+in v6.1, so I recommend following this guide with v6.0 rather than 6.1
+(or any later version), however on my machine this also wouldn't work,
+possibly because it requires PCI rather than PCIe. `lspci` shows my machine
+uses PCIe (the "root port" lines) which is ultimately what I expect prevents it working,
+as reported in the changelog. Notes left here in case they help anyone else
+investigate USB controller passthrough on their own machines.
+
+---
 
 After installing the VirtualBox extension pack and guest additions I still couldn't
 get a USB to pass into the VM.
@@ -412,3 +419,46 @@ and set the VM up from scratch.
 ...after reinstalling and setting it up, I then found that the VM would not start with the
 PCI attached, the session aborted: `code NS_ERROR_FAILURE (0x80004005), component SessionMachine,
 interface ISession`
+
+Looking in the logs the specific error was that a "component factory was not found"
+
+```
+Failed to construct 'pciraw'/0!  VERR_SUPDRV_COMPONENT_NOT_FOUND (-3700)
+```
+
+While trying to debug this error I fixed some other potential problems:
+
+- the chipset must be set to ICH9 (in the VM settings: System -> Motherboard)
+- if the option for "Nested VT-x/AMD-V" is greyed out in System -> Processor then
+  enable it with `VBoxManage modifyvm "macOS" --nested-hw-virt on`
+
+---
+
+After further investigation I found [the 6.0.24 User Manual PDF](https://download.virtualbox.org/virtualbox/6.0.24/UserManual.pdf)
+
+Importantly, this has a paragraph that the
+[6.0 webpage
+version](https://docs.oracle.com/en/virtualization/virtualbox/6.0/admin/pcipassthrough.html)
+lacked:
+
+
+> Note:The PCI passthrough functionality depends on a Linux kernel module which is
+> by default blacklisted. If the functionality should be made available to all
+> users of the system, edit `/etc/modprobe.d/blacklist-vboxpci.conf`
+> and comment out the last 2 lines.
+
+This seems to explain the error about a "component factory" (the source code for the errors
+being thrown is [here](https://github.com/evanphx/yoke/blob/master/include/VBox/err.h#L1636))
+
+So comment out the blacklisted lines, attach and start the VM
+
+```sh
+sudo vim /etc/modprobe.d/blacklist-vboxpci.conf
+```
+
+Unfortunately the same error occurred
+
+> 0:00:00.430451 PDM: `Failed to construct 'pciraw'/0! VERR_SUPDRV_COMPONENT_NOT_FOUND (-3700)`
+> The component factory was not found.
+
+
