@@ -35,7 +35,9 @@ sudo apt install git-all xclip tmux parcellite hub
 
 ## Git
 - [[Regenerate SSH keys|Regenerating SSH keys on Linux]]
-  - For GitHub in particular that'd be [this page](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent), the important commands are
+  - For GitHub in particular that'd be
+    [this page](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent),
+    the important commands are
 
     ```sh
     ssh-keygen -t ed25519 -C "youremail@here.com"
