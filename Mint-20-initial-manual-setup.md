@@ -46,6 +46,8 @@ sudo apt install git-all xclip tmux parcellite hub
     xclip -selection clipboard < ~/.ssh/id_ed25519.pub
     ```
 
+  - For macOS this is the same but `cat ~/.ssh/id_ed25519.pub | pbcopy`
+
 - Then paste into GitHub: "New SSH key" named after your new OS (e.g. "Mint20") https://github.com/settings/keys
 
 Also set up your details
