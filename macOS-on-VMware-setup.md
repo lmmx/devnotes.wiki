@@ -1,6 +1,7 @@
 After installing Mojave on the VirtualBox "push button installer",
 you'll get a working macOS VM. Go to the App Store and download
-the Mojave installer as described
+[the Mojave installer](https://itunes.apple.com/us/app/macos-mojave/id1398502828?mt=12)
+as described
 [in this article](https://osxdaily.com/2020/07/20/how-convert-macos-installer-iso/).
 This will put `Install macOS Mojave.app` in the VM's `/Applications/` folder.
 
@@ -10,7 +11,7 @@ Open the terminal and create an ISO image from the `.app`:
 hdiutil create -o /tmp/Mojave -size 8500m -volname Mojave -layout SPUD -fs HFS+J
 hdiutil attach /tmp/Mojave.dmg -noverify -mountpoint /Volumes/Mojave
 sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia --volume /Volumes/Mojave --nointeraction
-hdiutil detach /volumes/Install\ macOS\ Mojave
+hdiutil detach /Volumes/Install\ macOS\ Mojave
 hdiutil convert /tmp/Mojave.dmg -format UDTO -o ~/Desktop/Mojave.cdr
 mv ~/Desktop/Mojave.cdr ~/Desktop/Mojave.iso
 ```
