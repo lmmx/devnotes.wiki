@@ -39,7 +39,7 @@ does not claim to break the licensing agreement?)
 
 - Use 10.14 (Mojave), save as `macOS`
 
-As well as adding the line `smc.version = "0"` to `macOS.vmx`
+As well as adding the line `smc.version = "0"` to `macOS.vmx` (in `~/vmware/macOS/`)
 
 Erase the virtual disk (as default: journaled macOS format) and
 then leave the Utilities tool and click on Install macOS at the main menu.
