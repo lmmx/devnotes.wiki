@@ -41,9 +41,10 @@ does not claim to break the licensing agreement?)
 
 As well as adding the line `smc.version = "0"` to `macOS.vmx` (in `~/vmware/macOS/`)
 
-Erase the virtual disk "VMware Virtual SATA Hard Drive Media" (as default: journaled macOS format) and
-then leave the Utilities tool and click on Install macOS at the main menu.
-
+Erase the virtual disk "VMware Virtual SATA Hard Drive Media" (re-enter this name,
+leave format as default: journaled macOS format) and
+then close [red button top left] the Utilities tool and
+click on Install macOS at the main menu.
 - I suggest at least 70GB total for the VM hard drive (other guides suggest 40GB but
   if you update to Big Sur it needs a spare 20GB and the default Mojave setup
   takes 22GB...), a few hundred GB to be on the safe side if possible (it's not as
