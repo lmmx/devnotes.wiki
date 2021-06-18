@@ -1,3 +1,8 @@
+> Note: for some reason, the workflow below worked for Player
+> but not Workstation (it installed on Workstation but then hung
+> after installation when booted up, after over an hour of the
+> progress bar inching forwards, so I reverted to Player)
+
 After installing Mojave on the VirtualBox "push button installer",
 you'll get a working macOS VM. Go to the App Store and download
 [the Mojave installer](https://itunes.apple.com/us/app/macos-mojave/id1398502828?mt=12)
