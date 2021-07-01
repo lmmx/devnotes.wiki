@@ -1,6 +1,12 @@
 The source code for Python's zipfile module is
 [here](https://github.com/python/cpython/blob/3.7/Lib/zipfile.py)
 
+The best description is the one Python's zipfile module links to,
+[the APPNOTE.TXT](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
+which I also backed up to
+[a GitHub Gist](https://gist.github.com/lmmx/114deec9787ffb4e2ad35f55f63d48a1)
+for posterity. The section on the general format is as follows:
+
 > 4.3 General Format of a .ZIP file
 > ---------------------------------
 > 
@@ -131,8 +137,6 @@ More concisely:
 Next in `zipfile.py` there is a list of the index for each entry in the central directory struct
 which I'll accompany below by the description/title/section from
 [the APPNOTE.TXT](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
-which I also backed up to
-[a GitHub Gist](https://gist.github.com/lmmx/114deec9787ffb4e2ad35f55f63d48a1) for posterity.
 
 ---
 
