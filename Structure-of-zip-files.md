@@ -224,9 +224,70 @@ you can search for `80,75` to identify:
   - one End Of Central Directory Record signature
   - followed by 18 bytes: 0 0 0 0 3 0 3 0 220 0 0 0 167 70 0 0 0 0
 
+The first time `zipfile` closes a zip file (upon reading, upon initialising the class and
+[calling](https://github.com/python/cpython/blob/67e394562d67cbcd0ac8114e5439494e7645b8f5/Lib/zipfile.py#L1257)
+`self._RealGetContents`) it
+[sets](https://github.com/python/cpython/blob/67e394562d67cbcd0ac8114e5439494e7645b8f5/Lib/zipfile.py#L1167)
+the value of `start_dir` to the current offset position of the file cursor
 
-Somewhere near the end (from what I've seen, somewhere from 240-260 bytes away)
-of a zip file there is a "central directory". This can be read to determine the
+If you create a file from a zip file:
+
+```py
+import io
+import zipfile
+
+with open("example.zip", "rb") as f:
+    b = f.read()
+
+z = zipfile.ZipFile(io.BytesIO(b))
+```
+
+...You will see that `z.fp` is preserved (a `BytesIO` object storing the bytes passed in over STDIN),
+and the value of `z.fp.tell()` is a few behind `z.start_dir`. In fact, this is the same value you'll
+find if you call `zipfile._EndRecData(z.fp)` as the docstring on that function explains:
+
+```py
+def _EndRecData(fpin):
+    """Return data from the "End of Central Directory" record, or None.
+    The data is a list of the nine items in the ZIP "End of central dir"
+    record followed by a tenth item, the file seek offset of this record."""
+```
+
+If I run that on my example file:
+
+```py
+>>> zipfile._EndRecData(z.fp)
+[b'PK\x05\x06', 0, 0, 3, 3, 291, 5640033, 0, b'', 5640324]
+>>> z.fp.tell()
+5640324
+>>> z.start_dir
+5640033
+```
+
+So we can see that the End Of Central Directory record stretches from byte position
+5640033 (`start_dir`) to 5640324 ("the file seek offset of this [End Of Central Directory]
+record"), so it stretches over 292 bytes [inclusive of start and end positions].
+
+If I use a Python `.conda` archive from `conda-forge`, `decorator-4.3.2-py37_0.conda`
+I get
+
+```py
+>>> z.start_dir
+18087
+>>> z.fp.tell()
+18307
+```
+
+So here the End Of Central Directory record stretches over 221 bytes [inclusive of start
+and end positions].
+
+From what I've seen from inspecting various `.conda` zip files from the `conda-forge`
+repository, the `start_dir` is usually somewhere from 240-260 bytes away.
+
+- It's important to note that though these positions vary, the size of the "End Of Central
+  Directory" structure is constant: it is `zipfile.sizeEndCentDir` = 22 bytes.
+
+This "End Of Central Directory Record" can be read to determine the
 positions of the individual files within the zip, and an example of code that
 does that is [here](https://github.com/uktrade/stream-unzip/blob/main/stream_unzip.py)
 ([async port
