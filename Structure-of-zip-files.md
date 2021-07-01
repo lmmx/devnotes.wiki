@@ -325,6 +325,7 @@ _CD_COMPRESS_TYPE = 6
 
 ```py
 _CD_TIME = 7
+_CD_DATE = 8
 ```
 
 > 4.4.6 date and time fields: (2 bytes each)
@@ -341,7 +342,6 @@ _CD_TIME = 7
 
 
 ```py
-_CD_DATE = 8
 _CD_CRC = 9
 ```
 
