@@ -81,6 +81,8 @@ which I'll accompany below by the description/title/section from
 which I also backed up to
 [a GitHub Gist](https://gist.github.com/lmmx/114deec9787ffb4e2ad35f55f63d48a1) for posterity.
 
+---
+
 <details><summary>Click to show details of central directory structure</summary>
 
 <p>
@@ -577,6 +579,8 @@ list continues:
 </p>
 
 </details>
+
+---
 
 This struct is read in during the `_RealGetContents` method. To see how it
 works, grab a copy of the [self-contained] zipfile module and throw a breakpoint
