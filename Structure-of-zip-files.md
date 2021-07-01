@@ -24,7 +24,7 @@ here](https://github.com/tropicoo/youtube-dl-ffmpeg-updater-win/blob/master/core
   equivalent to `b'PK\x01\x02'`
   - [line 101](https://github.com/python/cpython/blob/3.9/Lib/zipfile.py#L97)
     of Python's `zipfile.py` gives `stringCentralDir = b"PK\001\002"`
-- `local_file_header_signature = b'\x50\x4b\x03\x04'` (or b'PK\x03\x04')
+- `local_file_header_signature = b'\x50\x4b\x03\x04'` (or `b'PK\x03\x04'`)
 - Note that the central directory is not read, but `pass`ed on (this script
   just extracts files and doesn't try to be selective using the central directory)
 
