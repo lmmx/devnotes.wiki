@@ -60,6 +60,85 @@ for posterity. The section on the general format is as follows:
 >       [zip64 end of central directory locator] 
 >       [end of central directory record]
 
+A brief run-down of the byte sizes of the fields involved:
+
+>    4.3.12  Central directory structure:
+>
+>      [central directory header 1]
+>      .
+>      .
+>      . 
+>      [central directory header n]
+>      [digital signature] 
+>
+>      File header:
+>
+>        central file header signature   4 bytes  (0x02014b50)
+>        version made by                 2 bytes
+>        version needed to extract       2 bytes
+>        general purpose bit flag        2 bytes
+>        compression method              2 bytes
+>        last mod file time              2 bytes
+>        last mod file date              2 bytes
+>        crc-32                          4 bytes
+>        compressed size                 4 bytes
+>        uncompressed size               4 bytes
+>        file name length                2 bytes
+>        extra field length              2 bytes
+>        file comment length             2 bytes
+>        disk number start               2 bytes
+>        internal file attributes        2 bytes
+>        external file attributes        4 bytes
+>        relative offset of local header 4 bytes
+>
+>        file name (variable size)
+>        extra field (variable size)
+>        file comment (variable size)
+>
+>   4.3.13 Digital signature:
+>
+>        header signature                4 bytes  (0x05054b50)
+>        size of data                    2 bytes
+>        signature data (variable size)
+>
+>      With the introduction of the Central Directory Encryption 
+>      feature in version 6.2 of this specification, the Central 
+>      Directory Structure MAY be stored both compressed and encrypted. 
+>      Although not required, it is assumed when encrypting the
+>      Central Directory Structure, that it will be compressed
+>      for greater storage efficiency.  Information on the
+>      Central Directory Encryption feature can be found in the section
+>      describing the Strong Encryption Specification. The Digital 
+>      Signature record will be neither compressed nor encrypted.
+>
+>   4.3.14  Zip64 end of central directory record
+>
+>        zip64 end of central dir 
+>        signature                       4 bytes  (0x06064b50)
+>        size of zip64 end of central
+>        directory record                8 bytes
+>        version made by                 2 bytes
+>        version needed to extract       2 bytes
+>        number of this disk             4 bytes
+>        number of the disk with the 
+>        start of the central directory  4 bytes
+>        total number of entries in the
+>        central directory on this disk  8 bytes
+>        total number of entries in the
+>        central directory               8 bytes
+>        size of the central directory   8 bytes
+>        offset of start of central
+>        directory with respect to
+>        the starting disk number        8 bytes
+>        zip64 extensible data sector    (variable size)
+>
+>      4.3.14.1 The value stored into the "size of zip64 end of central
+>      directory record" SHOULD be the size of the remaining
+>      record and SHOULD NOT include the leading 12 bytes.
+>  
+>      Size = SizeOfFixedFields + SizeOfVariableData - 12.
+
+
 Somewhere near the end (from what I've seen, somewhere from 240-260 bytes away)
 of a zip file there is a "central directory". This can be read to determine the
 positions of the individual files within the zip, and an example of code that
@@ -654,6 +733,12 @@ Equally important is the 'end of central directory' structure,
 
 ```py
 _ECD_SIGNATURE = 0
+```
+
+The signature of the 'end of central directory' record.
+This is always `b"\x50\x4b\x01\x02"`
+
+```py
 _ECD_DISK_NUMBER = 1
 _ECD_DISK_START = 2
 _ECD_ENTRIES_THIS_DISK = 3
