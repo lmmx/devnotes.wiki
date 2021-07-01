@@ -81,12 +81,16 @@ which I'll accompany below by the description/title/section from
 which I also backed up to
 [a GitHub Gist](https://gist.github.com/lmmx/114deec9787ffb4e2ad35f55f63d48a1) for posterity.
 
+<details><summary>Click to show details of central directory structure</summary>
+
+<p>
+
 ```py
 # indexes of entries in the central directory structure
 _CD_SIGNATURE = 0
 ```
 
-> 
+The signature of the central directory. This is always `b"\x50\x4b\x01\x02"`
 
 ```py
 _CD_CREATE_VERSION = 1
@@ -570,3 +574,13 @@ list continues:
 >   Existing extra fields are defined in the section
 >   Extensible data fields that follows.
 
+</p>
+
+</details>
+
+This struct is read in during the `_RealGetContents` method. To see how it
+works, grab a copy of the [self-contained] zipfile module and throw a breakpoint
+in there, then inspect the variables involved. You'll see that `fp` is a
+`io.BytesIO` object much like you get when calling `io.BytesIO` on a byte stream
+from a GET request or read from file, and each time some bytes are `read()` in,
+the offset (given by the `tell()` method) advances accordingly.
