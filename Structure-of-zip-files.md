@@ -60,83 +60,169 @@ for posterity. The section on the general format is as follows:
 >       [zip64 end of central directory locator] 
 >       [end of central directory record]
 
-A brief run-down of the byte sizes of the fields involved:
+The first of the sections is "local file header" then the encryption header
+then the file data then a data descriptor, and this repeats for all the files
+compressed by the archive.
 
->    4.3.12  Central directory structure:
+Here are the details of the local file header, which begins the file:
+
+> 4.3.7  Local file header:
 >
->      [central directory header 1]
->      .
->      .
->      . 
->      [central directory header n]
->      [digital signature] 
+>    local file header signature     4 bytes  (0x04034b50)
+>    version needed to extract       2 bytes
+>    general purpose bit flag        2 bytes
+>    compression method              2 bytes
+>    last mod file time              2 bytes
+>    last mod file date              2 bytes
+>    crc-32                          4 bytes
+>    compressed size                 4 bytes
+>    uncompressed size               4 bytes
+>    file name length                2 bytes
+>    extra field length              2 bytes
 >
->      File header:
+>    file name (variable size)
+>    extra field (variable size)
+
+After these comes the central directory:
+
+>  4.3.12  Central directory structure:
 >
->        central file header signature   4 bytes  (0x02014b50)
->        version made by                 2 bytes
->        version needed to extract       2 bytes
->        general purpose bit flag        2 bytes
->        compression method              2 bytes
->        last mod file time              2 bytes
->        last mod file date              2 bytes
->        crc-32                          4 bytes
->        compressed size                 4 bytes
->        uncompressed size               4 bytes
->        file name length                2 bytes
->        extra field length              2 bytes
->        file comment length             2 bytes
->        disk number start               2 bytes
->        internal file attributes        2 bytes
->        external file attributes        4 bytes
->        relative offset of local header 4 bytes
+>    [central directory header 1]
+>    .
+>    .
+>    . 
+>    [central directory header n]
+>    [digital signature] 
 >
->        file name (variable size)
->        extra field (variable size)
->        file comment (variable size)
+>    File header:
 >
->   4.3.13 Digital signature:
+>      central file header signature   4 bytes  (0x02014b50)
+>      version made by                 2 bytes
+>      version needed to extract       2 bytes
+>      general purpose bit flag        2 bytes
+>      compression method              2 bytes
+>      last mod file time              2 bytes
+>      last mod file date              2 bytes
+>      crc-32                          4 bytes
+>      compressed size                 4 bytes
+>      uncompressed size               4 bytes
+>      file name length                2 bytes
+>      extra field length              2 bytes
+>      file comment length             2 bytes
+>      disk number start               2 bytes
+>      internal file attributes        2 bytes
+>      external file attributes        4 bytes
+>      relative offset of local header 4 bytes
 >
->        header signature                4 bytes  (0x05054b50)
->        size of data                    2 bytes
->        signature data (variable size)
+>      file name (variable size)
+>      extra field (variable size)
+>      file comment (variable size)
 >
->      With the introduction of the Central Directory Encryption 
->      feature in version 6.2 of this specification, the Central 
->      Directory Structure MAY be stored both compressed and encrypted. 
->      Although not required, it is assumed when encrypting the
->      Central Directory Structure, that it will be compressed
->      for greater storage efficiency.  Information on the
->      Central Directory Encryption feature can be found in the section
->      describing the Strong Encryption Specification. The Digital 
->      Signature record will be neither compressed nor encrypted.
+> 4.3.13 Digital signature:
 >
->   4.3.14  Zip64 end of central directory record
+>      header signature                4 bytes  (0x05054b50)
+>      size of data                    2 bytes
+>      signature data (variable size)
 >
->        zip64 end of central dir 
->        signature                       4 bytes  (0x06064b50)
->        size of zip64 end of central
->        directory record                8 bytes
->        version made by                 2 bytes
->        version needed to extract       2 bytes
->        number of this disk             4 bytes
->        number of the disk with the 
->        start of the central directory  4 bytes
->        total number of entries in the
->        central directory on this disk  8 bytes
->        total number of entries in the
->        central directory               8 bytes
->        size of the central directory   8 bytes
->        offset of start of central
->        directory with respect to
->        the starting disk number        8 bytes
->        zip64 extensible data sector    (variable size)
+>    With the introduction of the Central Directory Encryption 
+>    feature in version 6.2 of this specification, the Central 
+>    Directory Structure MAY be stored both compressed and encrypted. 
+>    Although not required, it is assumed when encrypting the
+>    Central Directory Structure, that it will be compressed
+>    for greater storage efficiency.  Information on the
+>    Central Directory Encryption feature can be found in the section
+>    describing the Strong Encryption Specification. The Digital 
+>    Signature record will be neither compressed nor encrypted.
 >
->      4.3.14.1 The value stored into the "size of zip64 end of central
->      directory record" SHOULD be the size of the remaining
->      record and SHOULD NOT include the leading 12 bytes.
->  
->      Size = SizeOfFixedFields + SizeOfVariableData - 12.
+> 4.3.14  Zip64 end of central directory record
+>
+>      zip64 end of central dir 
+>      signature                       4 bytes  (0x06064b50)
+>      size of zip64 end of central
+>      directory record                8 bytes
+>      version made by                 2 bytes
+>      version needed to extract       2 bytes
+>      number of this disk             4 bytes
+>      number of the disk with the 
+>      start of the central directory  4 bytes
+>      total number of entries in the
+>      central directory on this disk  8 bytes
+>      total number of entries in the
+>      central directory               8 bytes
+>      size of the central directory   8 bytes
+>      offset of start of central
+>      directory with respect to
+>      the starting disk number        8 bytes
+>      zip64 extensible data sector    (variable size)
+>
+>    4.3.14.1 The value stored into the "size of zip64 end of central
+>    directory record" SHOULD be the size of the remaining
+>    record and SHOULD NOT include the leading 12 bytes.
+>
+>    Size = SizeOfFixedFields + SizeOfVariableData - 12.
+
+...
+
+> 4.3.15 Zip64 end of central directory locator
+>
+>    zip64 end of central dir locator 
+>    signature                       4 bytes  (0x07064b50)
+>    number of the disk with the
+>    start of the zip64 end of 
+>    central directory               4 bytes
+>    relative offset of the zip64
+>    end of central directory record 8 bytes
+>    total number of disks           4 bytes
+>      
+> 4.3.16  End of central directory record:
+>
+>    end of central dir signature    4 bytes  (0x06054b50)
+>    number of this disk             2 bytes
+>    number of the disk with the
+>    start of the central directory  2 bytes
+>    total number of entries in the
+>    central directory on this disk  2 bytes
+>    total number of entries in
+>    the central directory           2 bytes
+>    size of the central directory   4 bytes
+>    offset of start of central
+>    directory with respect to
+>    the starting disk number        4 bytes
+>    .ZIP file comment length        2 bytes
+>    .ZIP file comment       (variable size)
+
+The most important part to grasp is this section of the overall structure:
+
+>       [central directory header 1]
+>       ...
+>       [central directory header n]
+>       [zip64 end of central directory record]
+>       [zip64 end of central directory locator]
+>       [end of central directory record]
+
+So that's:
+
+- Local File Headers marked by `0x04034b50` (zipfile.stringFileHeader` = `b"PK\003\004"`)
+- Central Directory Headers marked by `0x02014b50` (`zipfile.stringCentralDir` = `b"PK\001\002"`)
+  - to clarify, this signature is at the start of the 'Digital Signature' [which contains further data]
+  - the 'Digital Signature' is the final part of the 'Central Directory'
+- the Central Directory Record finishes with `0x05054b50` (not declared in `zipfile` but = `b"PK\x05\x05"`)
+  - to clarify, this signature is at the end of the 'CDR'
+- the Zip64 End Of Central Directory Record is marked by `0x06064b50` (`stringEndArchive64` = `b"PK\x06\x06"`)
+  - to clarify, this signature is at the start of the 'Z64EOCDR'
+
+Opening a file (e.g. a `.conda` zip file such as
+[`https://repo.anaconda.com/pkgs/main/linux-64/decorator-4.1.2-py36hd076ac8_0.conda`](https://repo.anaconda.com/pkgs/main/linux-64/decorator-4.1.2-py36hd076ac8_0.conda))
+with mode `rb` in Python, then looking through the bytes (printing them as integers not characters)
+you can search for `80,75` to identify:
+
+- P K 3 4 (three times in a row, the first immediately at the start)
+  - three Local File Header signatures
+- P K 1 2 (three times in a row)
+  - three Central Directory Header signatures
+- P K 5 6
+  - one End Of Central Directory Record signature
+  - followed by 18 bytes: 0 0 0 0 3 0 3 0 220 0 0 0 167 70 0 0 0 0
 
 
 Somewhere near the end (from what I've seen, somewhere from 240-260 bytes away)
