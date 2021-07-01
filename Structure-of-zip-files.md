@@ -1,6 +1,59 @@
 The source code for Python's zipfile module is
 [here](https://github.com/python/cpython/blob/3.7/Lib/zipfile.py)
 
+> 4.3 General Format of a .ZIP file
+> ---------------------------------
+> 
+>    4.3.1 A ZIP file MUST contain an "end of central directory record". A ZIP 
+>    file containing only an "end of central directory record" is considered an 
+>    empty ZIP file.  Files MAY be added or replaced within a ZIP file, or deleted. 
+>    A ZIP file MUST have only one "end of central directory record".  Other 
+>    records defined in this specification MAY be used as needed to support 
+>    storage requirements for individual ZIP files.
+> 
+>    4.3.2 Each file placed into a ZIP file MUST be preceded by  a "local 
+>    file header" record for that file.  Each "local file header" MUST be 
+>    accompanied by a corresponding "central directory header" record within 
+>    the central directory section of the ZIP file.
+> 
+>    4.3.3 Files MAY be stored in arbitrary order within a ZIP file.  A ZIP 
+>    file MAY span multiple volumes or it MAY be split into user-defined 
+>    segment sizes. All values MUST be stored in little-endian byte order unless 
+>    otherwise specified in this document for a specific data element. 
+> 
+>    4.3.4 Compression MUST NOT be applied to a "local file header", an "encryption
+>    header", or an "end of central directory record".  Individual "central 
+>    directory records" MUST NOT be compressed, but the aggregate of all central
+>    directory records MAY be compressed.    
+> 
+>    4.3.5 File data MAY be followed by a "data descriptor" for the file.  Data 
+>    descriptors are used to facilitate ZIP file streaming.  
+> 
+>  
+>    4.3.6 Overall .ZIP file format:
+> 
+>       [local file header 1]
+>       [encryption header 1]
+>       [file data 1]
+>       [data descriptor 1]
+>       . 
+>       .
+>       .
+>       [local file header n]
+>       [encryption header n]
+>       [file data n]
+>       [data descriptor n]
+>       [archive decryption header] 
+>       [archive extra data record] 
+>       [central directory header 1]
+>       .
+>       .
+>       .
+>       [central directory header n]
+>       [zip64 end of central directory record]
+>       [zip64 end of central directory locator] 
+>       [end of central directory record]
+
 Somewhere near the end (from what I've seen, somewhere from 240-260 bytes away)
 of a zip file there is a "central directory". This can be read to determine the
 positions of the individual files within the zip, and an example of code that
@@ -588,3 +641,28 @@ in there, then inspect the variables involved. You'll see that `fp` is a
 `io.BytesIO` object much like you get when calling `io.BytesIO` on a byte stream
 from a GET request or read from file, and each time some bytes are `read()` in,
 the offset (given by the `tell()` method) advances accordingly.
+
+Equally important is the 'end of central directory' structure,
+
+<details><summary>Click to show details of end of central directory structure</summary>
+
+<p>
+
+```py
+_ECD_SIGNATURE = 0
+_ECD_DISK_NUMBER = 1
+_ECD_DISK_START = 2
+_ECD_ENTRIES_THIS_DISK = 3
+_ECD_ENTRIES_TOTAL = 4
+_ECD_SIZE = 5
+_ECD_OFFSET = 6
+_ECD_COMMENT_SIZE = 7
+# These last two indices are not part of the structure as defined in the
+# spec, but they are used internally by this module as a convenience
+_ECD_COMMENT = 8
+_ECD_LOCATION = 9
+```
+
+</p>
+
+</details>
