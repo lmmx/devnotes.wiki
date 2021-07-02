@@ -284,8 +284,13 @@ and end positions].
 From what I've seen from inspecting various `.conda` zip files from the `conda-forge`
 repository, the `start_dir` is usually somewhere from 240-260 bytes away.
 
-- It's important to note that though these positions vary, the size of the "End Of Central
-  Directory" structure is constant: it is `zipfile.sizeEndCentDir` = 22 bytes.
+It's important to note that though these positions vary, the size of the "End Of Central
+Directory" structure is constant: it is `zipfile.sizeEndCentDir` = 22 bytes. This allows
+the following:
+
+```py
+
+```
 
 This "End Of Central Directory Record" can be read to determine the
 positions of the individual files within the zip, and an example of code that
