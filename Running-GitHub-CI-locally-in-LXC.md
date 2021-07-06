@@ -110,113 +110,9 @@ sudo act
 - Note: I selected the default option "Medium" on the first run,
   no other configuration was required after this
 
-This gave me various errors (click the block below to show them)
+This gave me various errors
 
-<details><summary>Click to show errors when running act to reproduce CI locally</summary>
-
-<p>
-
-```
-ubuntu@ubu20ci:~/range-streams$ sudo act                                                                                                                                                                                                                                                                                                                                                                                                                                                      
-? Please choose the default image you want to use with act:                                                                                                                                                                                                                                                                                                                                                                                                                                   
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
-  - Large size image: +20GB Docker image, includes almost all tools used on GitHub Actions (IMPORTANT: currently only ubuntu-18.04 platform is available)                                                                                                                                                                                                                                                                                                                                     
-  - Medium size image: ~500MB, includes only necessary tools to bootstrap actions and aims to be compatible with all actions                                                                                                                                                                                                                                                                                                                                                                  
-  - Micro size image: <200MB, contains only NodeJS required to bootstrap actions, doesn't work with all actions                                                                                                                                                                                                                                                                                                                                                                               
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
-Default image and other options can be changed manually in ~/.actrc (please refer to https://github.com/nektos/act#configuration for additional information about file structure) Medium                                                                                                                                                                                                                                                                                                      
-[CI/Build & verify package] 🚀  Start image=catthehacker/ubuntu:act-20.04                                                                                                                                                                                                                                                                                                                                                                                                                     
-[CI/Python 3.8-1          ] 🧪  Matrix: map[python-version:3.8]                                                                                                                                                                                                      
-[CI/Python 3.8-1          ] 🚀  Start image=catthehacker/ubuntu:act-20.04
-[CI/Python 3.9-2          ] 🧪  Matrix: map[python-version:3.9]
-[CI/Python 3.9-2          ] 🚀  Start image=catthehacker/ubuntu:act-20.04
-[CI/Verify dev env        ] 🧪  Matrix: map[os:ubuntu-20.04]
-[CI/Verify dev env        ] 🚀  Start image=catthehacker/ubuntu:act-20.04
-                                                       
-[CI/Python 3.9-2          ]   🐳  docker run image=catthehacker/ubuntu:act-20.04 platform= entrypoint=["/usr/bin/tail" "-f" "/dev/null"] cmd=[]
-[CI/Verify dev env        ]   🐳  docker run image=catthehacker/ubuntu:act-20.04 platform= entrypoint=["/usr/bin/tail" "-f" "/dev/null"] cmd=[]
-[CI/Python 3.8-1          ]   🐳  docker run image=catthehacker/ubuntu:act-20.04 platform= entrypoint=["/usr/bin/tail" "-f" "/dev/null"] cmd=[]
-[CI/Build & verify package]   🐳  docker run image=catthehacker/ubuntu:act-20.04 platform= entrypoint=["/usr/bin/tail" "-f" "/dev/null"] cmd=[]
-[CI/Verify dev env        ]   🐳  docker exec cmd=[mkdir -m 0777 -p /var/run/act] user=root
-[CI/Python 3.9-2          ]   🐳  docker exec cmd=[mkdir -m 0777 -p /var/run/act] user=root
-[CI/Python 3.8-1          ]   🐳  docker exec cmd=[mkdir -m 0777 -p /var/run/act] user=root
-[CI/Build & verify package]   🐳  docker exec cmd=[mkdir -m 0777 -p /var/run/act] user=root
-[CI/Build & verify package]   🐳  docker cp src=/home/ubuntu/range-streams/. dst=/home/ubuntu/range-streams
-[CI/Build & verify package]   🐳  docker exec cmd=[mkdir -p /home/ubuntu/range-streams] user=
-[CI/Verify dev env        ]   🐳  docker cp src=/home/ubuntu/range-streams/. dst=/home/ubuntu/range-streams                                                                                                                                    
-[CI/Verify dev env        ]   🐳  docker exec cmd=[mkdir -p /home/ubuntu/range-streams] user=                                                                                                                                                  
-[CI/Python 3.8-1          ]   🐳  docker cp src=/home/ubuntu/range-streams/. dst=/home/ubuntu/range-streams                                                                                                                                    
-[CI/Python 3.8-1          ]   🐳  docker exec cmd=[mkdir -p /home/ubuntu/range-streams] user=                                                                                                                                                  
-[CI/Python 3.9-2          ]   🐳  docker cp src=/home/ubuntu/range-streams/. dst=/home/ubuntu/range-streams                                                                                                                                    
-[CI/Python 3.9-2          ]   🐳  docker exec cmd=[mkdir -p /home/ubuntu/range-streams] user=                                                                                                                                                  
-[CI/Verify dev env        ] ⭐  Run actions/checkout@v2                                                                
-[CI/Verify dev env        ]   ✅  Success - actions/checkout@v2                                                        
-[CI/Build & verify package] ⭐  Run Check out range-streams                                                            
-[CI/Build & verify package]   ✅  Success - Check out range-streams                                                                                                                                                                            
-[CI/Python 3.9-2          ] ⭐  Run actions/checkout@v2                                                                
-[CI/Python 3.9-2          ]   ✅  Success - actions/checkout@v2                                                        
-[CI/Python 3.8-1          ] ⭐  Run actions/checkout@v2                                                                
-[CI/Python 3.8-1          ]   ✅  Success - actions/checkout@v2                                                        
-[CI/Build & verify package] ⭐  Run Setup conda                                                                        
-[CI/Python 3.9-2          ] ⭐  Run Setup conda                                                                        
-[CI/Verify dev env        ] ⭐  Run Setup conda                                                                        
-INFO[0089]   ☁  git clone 'https://github.com/s-weigand/setup-conda' # ref=v1                                                                                                                                                                  
-INFO[0089]   ☁  git clone 'https://github.com/s-weigand/setup-conda' # ref=v1                                                                                                                                                                  
-INFO[0089]   ☁  git clone 'https://github.com/s-weigand/setup-conda' # ref=v1                                                                                                                                                                  
-[CI/Python 3.8-1          ] ⭐  Run Setup conda                                                                        
-INFO[0089]   ☁  git clone 'https://github.com/s-weigand/setup-conda' # ref=v1                                                                                                                                                                  
-[CI/Build & verify package]   🐳  docker cp src=/root/.cache/act/s-weigand-setup-conda@v1/ dst=/var/run/act/actions/s-weigand-setup-conda@v1/                                                                                                                                                                                                                                                                                                                                                 
-[CI/Build & verify package]   🐳  docker exec cmd=[mkdir -p /var/run/act/actions/s-weigand-setup-conda@v1/] user=                                                                                                                              
-[CI/Build & verify package]   🐳  docker exec cmd=[node /var/run/act/actions/s-weigand-setup-conda@v1/dist/index.js] user=                                                                                                                     
-[CI/Build & verify package]   ❓  ::group::Getting original pythonLocation                                                                                                                                                                     
-| [command]/usr/bin/which python                                                                                       
-| /usr/local/bin/python                                                                                                
-[CI/Build & verify package]   ❓  ::endgroup::                                                                         
-[CI/Build & verify package]   ❓  ::group::Adding conda path to PATH                                                                                                                                                                           
-| undefined                                                                                                            
-[CI/Build & verify package]   ❗  ::error::The "path" argument must be of type string. Received undefined                                                                                                                                      
-[CI/Build & verify package]   ❌  Failure - Setup conda                                                                
-[CI/Python 3.9-2          ]   🐳  docker cp src=/root/.cache/act/s-weigand-setup-conda@v1/ dst=/var/run/act/actions/s-weigand-setup-conda@v1/                                                                                                                                                                                                                                                                                                                                                 
-[CI/Python 3.9-2          ]   🐳  docker exec cmd=[mkdir -p /var/run/act/actions/s-weigand-setup-conda@v1/] user=                                                                                                                              
-[CI/Python 3.9-2          ]   🐳  docker exec cmd=[node /var/run/act/actions/s-weigand-setup-conda@v1/dist/index.js] user=                                                                                                                     
-[CI/Python 3.9-2          ]   ❓  ::group::Getting original pythonLocation                                                                                                                                                                     
-| [command]/usr/bin/which python                                                                                       
-| /usr/local/bin/python                                                                                                
-[CI/Python 3.9-2          ]   ❓  ::endgroup::                                                                         
-[CI/Python 3.9-2          ]   ❓  ::group::Adding conda path to PATH                                                                                                                                                                           
-| undefined                                                                                                            
-[CI/Python 3.9-2          ]   ❗  ::error::The "path" argument must be of type string. Received undefined                                                                                                                                      
-[CI/Python 3.9-2          ]   ❌  Failure - Setup conda                                                                
-[CI/Verify dev env        ]   🐳  docker cp src=/root/.cache/act/s-weigand-setup-conda@v1/ dst=/var/run/act/actions/s-weigand-setup-conda@v1/                                                                                                                                                                                                                                                                                                                                                 
-[CI/Verify dev env        ]   🐳  docker exec cmd=[mkdir -p /var/run/act/actions/s-weigand-setup-conda@v1/] user=                                                                                                                              
-[CI/Verify dev env        ]   🐳  docker exec cmd=[node /var/run/act/actions/s-weigand-setup-conda@v1/dist/index.js] user=                                                                                                                     
-[CI/Verify dev env        ]   ❓  ::group::Getting original pythonLocation                                                                                                                                                                     
-| [command]/usr/bin/which python                                                                                       
-| /usr/local/bin/python                                                                                                
-[CI/Verify dev env        ]   ❓  ::endgroup::                                                                         
-[CI/Verify dev env        ]   ❓  ::group::Adding conda path to PATH                                                                                                                                                                           
-| undefined                                                                                                            
-[CI/Verify dev env        ]   ❗  ::error::The "path" argument must be of type string. Received undefined                                                                                                                                      
-[CI/Verify dev env        ]   ❌  Failure - Setup conda                                                                
-[CI/Python 3.8-1          ]   🐳  docker cp src=/root/.cache/act/s-weigand-setup-conda@v1/ dst=/var/run/act/actions/s-weigand-setup-conda@v1/                                                                                                                                                                                                                                                                                                                                                 
-[CI/Python 3.8-1          ]   🐳  docker exec cmd=[mkdir -p /var/run/act/actions/s-weigand-setup-conda@v1/] user=                                                                                                                              
-[CI/Python 3.8-1          ]   🐳  docker exec cmd=[node /var/run/act/actions/s-weigand-setup-conda@v1/dist/index.js] user=                                                                                                                     
-[CI/Python 3.8-1          ]   ❓  ::group::Getting original pythonLocation                                                                                                                                                                     
-| [command]/usr/bin/which python                                                                                       
-| /usr/local/bin/python                                                                                                
-[CI/Python 3.8-1          ]   ❓  ::endgroup::                                                                         
-[CI/Python 3.8-1          ]   ❓  ::group::Adding conda path to PATH                                                                                                                                                                           
-| undefined                                                                                                            
-[CI/Python 3.8-1          ]   ❗  ::error::The "path" argument must be of type string. Received undefined                                                                                                                                      
-[CI/Python 3.8-1          ]   ❌  Failure - Setup conda                                                                
-Error: exit with `FAILURE`: 1  
-```
-
-</p>
-
-</details>
-
-The important error in the above was the repeated one across the different jobs (here's the first of them):
+The important error was the repeated one across the different jobs (here's the first of them):
 
 ```
 [CI/Build & verify package]   ❓  ::group::Adding conda path to PATH                                                                                                                                                                           
@@ -303,7 +199,7 @@ it needs to run in the Docker containers (within that LXC container!). So there 
 within the Action itself, which I can control with another environment variable.
 
 ```sh
-sudo act --env CONDA=$CONDA INSTALL_MINICONDA=$CONDA
+sudo act --env CONDA=$CONDA --env INSTALL_MINICONDA=$CONDA
 ```
 
 This is going to be the "gate" to a pre-`setup-miniconda` Action (so the Action can find the
@@ -348,4 +244,28 @@ MINICONDA_SH="Miniconda3-latest-Linux-x86_64.sh"
 sudo bash $MINICONDA_SH -b -p $CONDA
 rm $MINICONDA_SH # Clean up after installing
 $CONDA/bin/conda init
+```
+
+Rolling back again:
+
+```sh
+lxc stop ubu20ci
+lxc restore ubu20ci dockerubu20ci
+lxc start ubu20ci
+lxc exec ubu20ci -- sudo --user ubuntu --login
+```
+
+Then reinstall the `act` tool and invoke it on a copy of the new repo
+
+```sh
+export CONDA=/usr/share/miniconda
+curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
+
+sudo apt-get install -y git
+GIT_URL="https://github.com/lmmx/range-streams" # SSH will not work without key setup
+REPO_NAME="range-streams"
+
+git clone "$GIT_URL"
+cd "$REPO_NAME"
+sudo act --env CONDA=$CONDA --env INSTALL_MINICONDA=$CONDA
 ```
