@@ -1,4 +1,26 @@
-To debug your CI locally, it can help to containerise. Here's a quick guide.
+To debug your CI locally, it can help to containerise.
+
+When you run an environment (usually for tests and builds) on a GitHub Actions
+CI, to check the effect of a change in some code (either the code being tested/built
+itself or the Action YAML that runs said code on a "runner" in the cloud) you
+need to push changes to GitHub (remote) and sit and watch the logs.
+
+The alternative is to recreate that runner on your local machine,
+and rather than push changes, just test them out and then find what works
+without waiting for the web-based relay race to take place.
+
+Basically, it means faster iteration, so it's worth the hassle of setting up.
+It was undeniably a hassle, so here are my notes on getting it working.
+
+To keep everything nicely self-contained, I chose to put the `act` tool in `lxc`
+(the Linux Containers tool), which means there are two layers of containerisation
+at play: the entire testing setup goes in LXC, and within the LXC container each
+CI job spawns Docker containers. If anything goes wrong, you can just tear down
+the entire `lxc` container, or roll it back, and you know you're starting with a
+clean 'guest' environment (unlike if you just started on your 'host' machine),
+whose environment variables etc. are more predictable.
+
+---
 
 ```sh
 lxc launch images:ubuntu/20.04/cloud ubu20ci
@@ -226,3 +248,6 @@ git clone "$GIT_URL"
 cd "$REPO_NAME"
 sudo act --env CONDA=$CONDA --env INSTALL_MINICONDA=$CONDA
 ```
+
+With this, given the right Actions YAML in the `.github/workflows/` directory,
+the environment will recreate what takes place on the runner.
