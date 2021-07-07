@@ -20,6 +20,15 @@ the entire `lxc` container, or roll it back, and you know you're starting with a
 clean 'guest' environment (unlike if you just started on your 'host' machine),
 whose environment variables etc. are more predictable.
 
+- Note: the benefit of doing this is solely for iterating on the YAML config
+  for GitHub Actions, stored in `.github/workflows/` in your repo. It's an essential
+  part of the routine here that the containers themselves, which are spawned by
+  this GitHub Actions YAML config, first pull in a fresh copy of the repo using git.
+  - To be clear: the purpose of using `act` is not to iterate on your code base (any
+    edits to which in the repo that aren't pushed to GitHub will not be run in the
+    Docker containers in the "local runner"), but to iterate on the Actions YAML config
+    (which is the only part of the repo that `act` uses).
+
 ---
 
 ```sh
