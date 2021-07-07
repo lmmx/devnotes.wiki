@@ -228,9 +228,10 @@ wget $MINICONDA_URL
 MINICONDA_SH="Miniconda3-latest-Linux-x86_64.sh"
 sudo bash $MINICONDA_SH -b -p $CONDA
 rm $MINICONDA_SH # Clean up after installing
-$CONDA/bin/conda init
 ```
 
+- Note the `conda init` is handled automatically (as long as you change the default
+  shell, see below)
 - Note: I got inspiration for this approach from
   [scikit-image](https://github.com/scikit-image/scikit-image/blob/main/tools/github/before_install.sh)
 
@@ -251,6 +252,34 @@ sudo act --env CONDA=$CONDA --env INSTALL_MINICONDA=$CONDA
 
 With this, given the right Actions YAML in the `.github/workflows/` directory,
 the environment will recreate what takes place on the runner.
+
+## Activating the environment
+
+The installed conda environment
+[will not activate properly](https://github.com/conda-incubator/setup-miniconda/issues/179#issuecomment-860683482)
+by default, since the shell used in GitHub Actions is `bash --noprofile`.
+
+> Bash shells do not use `~/.profile` or `~/.bashrc` so these shells need to be
+> explicitely declared as `shell: bash -l {0}` on steps that need to be properly
+> activated (or use a default shell). This is because bash shells are executed
+> with `bash --noprofile --norc -eo pipefail {0}` thus ignoring updated on bash
+> profile files made by `conda init bash`. See
+> [Github Actions Documentation](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/workflow-syntax-for-github-actions#using-a-specific-shell)
+> and
+> [thread](https://github.community/t5/GitHub-Actions/How-to-share-shell-profile-between-steps-or-how-to-use-nvm-rvm/td-p/33185).
+
+Instead, you want to change the default shell to `bash -l {0}`, which will
+avoid specifying it in every job.
+
+- See [the docs](https://github.com/conda-incubator/setup-miniconda#use-a-default-shell)
+
+The following should be added to the job(s) that you want to use miniconda:
+
+```yaml
+    defaults:
+      run:
+        shell: bash -l {0}
+```
 
 ## Further act tips
 
