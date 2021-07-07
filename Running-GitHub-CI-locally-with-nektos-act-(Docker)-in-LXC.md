@@ -120,9 +120,12 @@ curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
 Now the LXC container is all set up, you can put your repo in:
 
 ```sh
-sudo apt-get install -y git
-GIT_URL="https://github.com/lmmx/range-streams" # SSH will not work without key setup
+# change to your info
+USER_NAME="lmmx"
 REPO_NAME="range-streams"
+
+sudo apt-get install -y git
+GIT_URL="https://github.com/$USER_NAME/$REPO_NAME" # SSH will not work without key setup
 
 git clone "$GIT_URL"
 cd "$REPO_NAME"
@@ -241,9 +244,12 @@ In all, the approach after setting up Docker was:
 export CONDA=/usr/share/miniconda
 curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
 
-sudo apt-get install -y git
-GIT_URL="https://github.com/lmmx/range-streams" # SSH will not work without key setup
+# change to your info
+USER_NAME="lmmx"
 REPO_NAME="range-streams"
+
+sudo apt-get install -y git
+GIT_URL="https://github.com/$USER_NAME/$REPO_NAME" # SSH will not work without key setup
 
 git clone "$GIT_URL"
 cd "$REPO_NAME"
