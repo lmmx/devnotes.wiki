@@ -288,3 +288,8 @@ let me focus on just the dev packaging, but you may also have "tests".
 
 - Hint: the titles are the first layer of indented entries below the "jobs:" level
   in the workflow YAML file.
+
+## See also
+
+- [Python in GitHub Actions](https://hynek.me/articles/python-github-actions/)
+  by Hynek Schlawack (2020)
