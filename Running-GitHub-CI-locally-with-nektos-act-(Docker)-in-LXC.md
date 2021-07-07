@@ -251,3 +251,11 @@ sudo act --env CONDA=$CONDA --env INSTALL_MINICONDA=$CONDA
 
 With this, given the right Actions YAML in the `.github/workflows/` directory,
 the environment will recreate what takes place on the runner.
+
+## Further act tips
+
+To run a particular job, add the `-j` flag, e.g. for me `-j "install-dev"`
+let me focus on just the dev packaging, but you may also have "tests".
+
+- Hint: the titles are the first layer of indented entries below the "jobs:" level
+  in the workflow YAML file.
