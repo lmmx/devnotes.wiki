@@ -110,17 +110,8 @@ sudo act
 - Note: I selected the default option "Medium" on the first run,
   no other configuration was required after this
 
-This gave me various errors
-
-The important error was the repeated one across the different jobs (here's the first of them):
-
-```
-[CI/Build & verify package]   ❓  ::group::Adding conda path to PATH                                                                                                                                                                           
-| undefined                                                                                                            
-[CI/Build & verify package]   ❗  ::error::The "path" argument must be of type string. Received undefined                                                                                                                                      
-```
-
-This has been [reported already](https://github.com/s-weigand/setup-conda/issues/42) in the bug tracker,
+This gave me various errors, which [leads back to](https://github.com/s-weigand/setup-conda/issues/42)
+the following advice:
 
 > This action was written to run on the default Github containers which already have conda installed,
 > and it uses this installation + the
@@ -133,79 +124,50 @@ This has been [reported already](https://github.com/s-weigand/setup-conda/issues
 > You might want to use [setup-miniconda](https://github.com/conda-incubator/setup-miniconda)
 > with `miniconda-version: "latest"` instead since this will download and install miniconda in your container.
 
-So I can either put miniconda in the Action or just put miniconda in the local `lxc` container before running
-`act`. I'll do the latter. The `setup-miniconda` docs note:
+You need to put miniconda in the Action, since it doesn't exist in the Docker image that `act` is running.
+The alternative being suggested above, `setup-miniconda`, despite the name doesn't actually install
+miniconda, only finds one on the system and uses it.
+
+Since the Docker container being used locally to mimic the GitHub Actions runner's environment
+doesn't come with `miniconda`, you'll need to install miniconda in it "manually" (automated in
+code of course).
+
+- Note: your Docker container doesn't see the LXC container, so installing conda there makes no
+  difference
+
+The `setup-miniconda` docs note:
 
 > This action sets up a Miniconda installation to use the Conda package and environment manager by
 > either locating the Miniconda installation bundled with the available runners or by installing a
 > specific Miniconda3 version. By default this action will also create a test environment.
+
+Despite this claim, I never spotted the docs on how to "install a specific Miniconda3 version"
+([let me know](https://github.com/lmmx/devnotes/issues) if you did!) and just installed it
+with the standard Linux installer script.
 
 - Here's the
   [list](https://github.com/actions/virtual-environments/blob/main/images/linux/Ubuntu2004-README.md)
   of pre-installed software on the 20.04 runner image
   ([via](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners)
 
+The aforementioned list of pre-installed software for the Actions runners lists:
+- Miniconda 4.9.2
+- Python 3.8
+  - this is marked "latest" while 3.9 is marked "3.9" on the
+    [download page](https://docs.conda.io/en/latest/miniconda.html#linux-installers)
 
-and once again clone the repo
+To specify the path to the installation directory will require setting the `CONDA`
+environment variable, and passing it through in the `--env` flag (this can be passed
+multiple times to create a `stringArray`, i.e. list of strings). The code underneath
+this process is
+[TypeScript](https://github.com/conda-incubator/setup-miniconda/blob/master/src/setup.ts)
+(NodeJS with types)
 
-```sh
-sudo apt-get install -y git
-GIT_URL="https://github.com/lmmx/range-streams" # SSH will not work without key setup
-REPO_NAME="range-streams"
+`-env INSTALL_MINICONDA=$CONDA` is going to be the "gate" to a pre-`setup-miniconda`
+step (so the Action can find the miniconda installation), which I've called "Install miniconda".
 
-git clone "$GIT_URL"
-cd "$REPO_NAME"
-sudo act
-```
-
-and once again I got a failure, but this time it made an attempt to find a miniconda base
-environment (but failed to acquire one). I was expecting the Action to install one itself
-in the event of not finding one, but it just errors out. Installing it is simple though.
-
-The aforementioned list of pre-installed software for the Actions runners mention that the
-Miniconda version is 4.9.2 and the Python version is 3.8 (which is marked "latest" while
-3.9 is marked "3.9").
-
-- See the [download page](https://docs.conda.io/en/latest/miniconda.html#linux-installers)
-
-In the `ubu20ci` container still, install miniconda:
-
-```sh
-sudo apt install -y wget
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-export CONDA=/usr/share/miniconda
-sudo bash Miniconda3-latest-Linux-x86_64.sh -b -p $CONDA
-$CONDA/bin/conda init
-echo "export CONDA=$CONDA" >> .bashrc
-echo "curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash" >> .bashrc
-```
-
-- The `act` does not persist across sessions, so just put it in the `.bashrc`?
-
-Then exit and re-enter the container so the changes to the shell profile take effect
-
-- It asks you to "close and re-open your current shell", you can just
-  <kbd>Ctrl</kbd>+<kbd>D</kbd> out of the shell and re-run
-  `lxc exec ubu20ci -- sudo --user ubuntu --login`
-
-To get the `CONDA` environment variable in the environment you need to pass in the `--env` flag too
-
-```sh
-sudo act --env CONDA=$CONDA
-```
-
-The underlying problem here is that I've installed (mini)conda into the LXC container, and of course
-it needs to run in the Docker containers (within that LXC container!). So there needs to be a step
-within the Action itself, which I can control with another environment variable.
-
-```sh
-sudo act --env CONDA=$CONDA --env INSTALL_MINICONDA=$CONDA
-```
-
-This is going to be the "gate" to a pre-`setup-miniconda` Action (so the Action can find the
-miniconda installation), which I'll call "Install miniconda".
-
-It goes in the YAML between these two entries:
+It goes in the YAML between the `actions/checkout@v2` and `conda-incubator/setup-miniconda@v2`
+tasks:
 
 ```yaml
       - uses: "actions/checkout@v2"
@@ -213,7 +175,7 @@ It goes in the YAML between these two entries:
         uses: "conda-incubator/setup-miniconda@v2"
 ```
 
-...making them:
+⇣
 
 ```yaml
       - uses: "actions/checkout@v2"
@@ -224,15 +186,16 @@ It goes in the YAML between these two entries:
         uses: "conda-incubator/setup-miniconda@v2"
 ```
 
-such that calling the script at `tools/github/install_miniconda.sh` will download miniconda
-when the `INSTALL_MINICONDA` environment variable is passed in to `act` with `--env`.
+The `! -z` means "is not empty", i.e. it checks if the `INSTALL_MINICONDA` environment variable
+was set (which will be done by the `act --env` flag and will not be set in the GitHub runner).
 
-The `install_miniconda.sh` script is the following:
+If it is set, it'll call the script at `tools/github/install_miniconda.sh` and downloads miniconda.
+
+The [`install_miniconda.sh`](https://github.com/lmmx/range-streams/blob/master/tools/github/install_miniconda.sh)
+script is the following:
 
 ```sh
 #!/usr/bin/env bash
-set -ex
-
 if [[ -z $CONDA ]]; then
   echo "Error: no CONDA environment variable is set" 1>&2
   exit 5
@@ -246,16 +209,10 @@ rm $MINICONDA_SH # Clean up after installing
 $CONDA/bin/conda init
 ```
 
-Rolling back again:
+- Note: I got inspiration for this approach from
+  [scikit-image](https://github.com/scikit-image/scikit-image/blob/main/tools/github/before_install.sh)
 
-```sh
-lxc stop ubu20ci
-lxc restore ubu20ci dockerubu20ci
-lxc start ubu20ci
-lxc exec ubu20ci -- sudo --user ubuntu --login
-```
-
-Then reinstall the `act` tool and invoke it on a copy of the new repo
+In all, the approach after setting up Docker was:
 
 ```sh
 export CONDA=/usr/share/miniconda
