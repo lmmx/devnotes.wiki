@@ -8,10 +8,42 @@ After burning a live USB onto a flash drive, I booted and found the keyboard was
 
 ```sh
 xinput list
+```
+
+This lists the input devices, and in my case the keyboard (“AT Translated Set 2 keyboard”) was id number 12, meaning I could enable it with:
+
+```sh
 xinput --set-prop 12 "Device Enabled" 1
 ```
 
-where 12 was the id given for the keyboard (“AT Translated Set 2 keyboard”)
+---
+
+## What to do if the keyboard isn't in the `xinput list`
+
+After exiting and re-entering the live USB, I found the keyboard was no longer in the input list.
+
+As [mentioned in this question](https://askubuntu.com/q/1352604/266014) it takes 10 minutes or so (in which time I tried pressing buttons like Alt + Tab, Enter, etc.) before the keyboard shows in the list. This indeed showed up in the `dmesg` output
+
+Various approaches put forward [here](https://askubuntu.com/questions/916465/ubuntu-17-04-keyboard-not-responding-after-suspend)
+and [here](https://askubuntu.com/questions/1352604/ubuntu-20-04-keyboard-not-working-on-lenovo-yoga-slim-7i-pro) include:
+
+```sh
+GRUB_CMDLINE_LINUX_DEFAULT="i8042.direct i8042.dumbkbd"
+```
+
+[One answer](https://askubuntu.com/a/1002321/266014) says that LED functionality can be preserved by:
+
+```
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash i8042.reset"
+```
+
+[Elsewhere](https://askubuntu.com/a/940323/266014) it's proposed to check compatibility with `dmesg | grep i8042`, which gives me a few lines including one saying
+
+```
+PS/2 appears to have AUX port disabled, if this is incorrect please boot with i8042.nopnp
+```
+
+---
 
 The keyboard worked but the trackpad ("Glass sense touchpad") did not, only the touch screen. [This](https://forums.linuxmint.com/viewtopic.php?t=287641) suggested editing the grub file (`sudo xed /etc/default/grub`)
 
