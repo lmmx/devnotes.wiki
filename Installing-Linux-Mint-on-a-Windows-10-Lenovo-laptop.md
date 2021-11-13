@@ -77,3 +77,38 @@ During the installation I chose not to install 3rd party multimedia codecs (the 
 
 Once restarted, I got the grub menu showing the Windows boot manager as a separate entry to Linux Mint, so the installation was successful.
 
+---
+
+## Graphics
+
+The next problem was the persistent 'Check your video drivers' message
+
+> Your system is currently running without video hardware acceleration. You may experience poor performance and high CPU usage.
+
+Searching the web for "Intel Corporation Device 9a49 linux driver" (the result of `lspci -k | grep -EA3 'VGA|3D|Display'` as suggested on [Intel's site](https://www.intel.com/content/www/us/en/support/articles/000005520/graphics.html)) brought me to [this](https://askubuntu.com/questions/1299067/ubuntu-20-04-no-driver-loaded-for-intel-iris-xe-graphics) similar sounding problem with a different laptop model:
+
+> I set up a dual-booted Ubuntu 20.04 for Asus ZenBook UX393EA, which has an integrated graphics card 'Intel(R) Iris(R) Xe Graphics'. However I find llvmpipe (LLVM 11.0.0, 256 bits) is used but not the integrated graphics card.
+> 
+> I believe some other issues are due to this, such as:
+>
+> - xrandr failed to get size of gamma for output default
+> - the screen resolution can only be set to one value
+> - no control bar for screen brightness
+
+I didn't try xrandr but the other 2 symptoms matched my experience. This person's diagnostic output also contained the 9a49 label, indicating some shared graphics component with my laptop.
+
+Sure enough I grepped my `dmesg` log and found I had the following error, as this other person reported:
+
+```
+ louis@louis-Yoga-Slim-9-14ITL5:~$ dmesg | grep 9a49
+[    0.657661] pci 0000:00:02.0: [8086:9a49] type 00 class 0x030000
+[    1.364464] [drm] Your graphics device 9a49 is not properly supported by the driver in this
+               kernel version. To force driver probe anyway, use i915.force_probe=9a49
+               module parameter or CONFIG_DRM_I915_FORCE_PROBE=9a49 configuration option,
+```
+
+This is apparently as the hardware is too new for the current kernel of Ubuntu 20.04, and the fix is to use 20.10, via the [OEMKernel package](https://wiki.ubuntu.com/Kernel/OEMKernel)
+
+```sh
+sudo apt install linux-oem-20.04 && sudo reboot 0
+```
