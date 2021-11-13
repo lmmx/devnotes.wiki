@@ -19,4 +19,4 @@ done
 
 This script allows for the possibility that the other monitor may have changed its name (when I unplugged it, it went from DP-2 to DP-3).
 
-The guide suggests to add it to _Startup Applications_ and name it 'Displays'.
+The guide suggests to add it to _Startup Applications_ and name it 'Displays'. The 'custom command' is just the location of the (`chmod`'d executable) script, and I also left a comment that it scales the displays.
