@@ -148,4 +148,6 @@ When I entered the live USB, I immediately saw the screen glitches, which was:
 - Bad because it didn't resolve them
 - Good because it showed that this 'Edge' version was equivalent to what I'd just done, but it doesn't have an awkward OEM kernel installed and Intel PPA added to its apt repository source list to get to that point (i.e. it actually simplifies the previous process)
 
-I went through the installation again, simply selecting "Erase Linux Mint 20.2 and reinstall"
+I went through the installation again, simply selecting "Erase Linux Mint 20.2 and reinstall".
+
+I also noticed that the keyboard started to work without me changing any grub flags, and when I looked at the `dmesg | grep eyboard` output it showed the timestamp was 0.98 (which I think is seconds since system start). So this is a great improvement, worth installing for.
