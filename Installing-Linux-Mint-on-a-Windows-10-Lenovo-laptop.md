@@ -112,3 +112,23 @@ This is apparently as the hardware is too new for the current kernel of Ubuntu 2
 ```sh
 sudo apt install linux-oem-20.04 && sudo reboot 0
 ```
+
+Upon restarting, the scale became 2x (still on 'automatic') and I could change to fractional scaling at 150% etc. (but chose not to, as it looked blurry). The screen space was much smaller, but for a 14" screen I feel this is more appropriate.
+
+There were horizontal lines 'glitching' on the screen when scrolling, suggestive of software rather than hardware-based graphics acceleration.
+
+The answer also mentions at the end:
+
+> This should do the job, but if it doesn't make sure that you have the packages as mentioned here -> https://dgpu-docs.intel.com/installation-guides/ubuntu/ubuntu-focal.html
+
+This page is a guide for "general purpose GPU (GPGPU) capabilities for Linux\*-based operating system distributions" and the instructions are:
+
+```sh
+sudo apt-get install -y gpg-agent wget
+wget -qO - https://repositories.intel.com/graphics/intel-graphics.key | sudo apt-key add -
+sudo apt-add-repository 'deb [arch=amd64] https://repositories.intel.com/graphics/ubuntu focal main'
+sudo apt-get update
+sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero intel-media-va-driver-non-free libmfx1
+```
+
+and again `sudo reboot 0` to restart.
