@@ -132,3 +132,13 @@ sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero intel-medi
 ```
 
 and again `sudo reboot 0` to restart.
+
+The problem remained, and searching came up with the name "screen tearing" for this glitch.
+
+[This article](https://www.maketecheasier.com/get-rid-screen-tearing-linux/) proposed a couple of fixes, one of which caused Linux to go into 'Fallback mode' (presumably an invalid config file), and the other simpler one:
+
+```conf
+Option "TearFree" "true"
+```
+
+also didn't work.
