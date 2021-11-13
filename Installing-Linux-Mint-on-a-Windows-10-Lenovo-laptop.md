@@ -136,3 +136,7 @@ and again `sudo reboot 0` to restart.
 The problem remained, and searching came up with the name "screen tearing" for this glitch.
 
 [This article](https://www.maketecheasier.com/get-rid-screen-tearing-linux/) proposed a couple of fixes, one of which caused Linux to go into 'Fallback mode' (presumably an invalid config file), and the other simpler one for GNOME crashed the GUI entirely, forcing me to delete the config file in a tty session.
+
+At this point I noticed Linux Mint has a new 'Edge' option, which [a commenter](https://www.reddit.com/r/linuxmint/comments/qajiae/comment/hh3ayg8/) described as equivalent to what I just did manually:
+
+> If you install regular and then update kernel to latest, that's the same end result as Edge. If you need the latest for things to work, you need to use Edge.
