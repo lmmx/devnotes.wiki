@@ -22,7 +22,9 @@ xinput --set-prop 12 "Device Enabled" 1
 
 After exiting and re-entering the live USB, I found the keyboard was no longer in the input list.
 
-As [mentioned in this question](https://askubuntu.com/q/1352604/266014) it takes 10 minutes or so (in which time I tried pressing buttons like Alt + Tab, Enter, etc.) before the keyboard shows in the list. This indeed showed up in the `dmesg` output
+As [mentioned in this question](https://askubuntu.com/q/1352604/266014) it takes 10 minutes or so (in which time I tried pressing buttons like Alt + Tab, Enter, etc.) before the keyboard shows in the list. This indeed showed up in the `dmesg` output.
+
+In fact, the keyboard was enabled at this point, and I didn't need to use the `xinput --set-prop` command!
 
 Various approaches put forward [here](https://askubuntu.com/questions/916465/ubuntu-17-04-keyboard-not-responding-after-suspend)
 and [here](https://askubuntu.com/questions/1352604/ubuntu-20-04-keyboard-not-working-on-lenovo-yoga-slim-7i-pro) include:
