@@ -137,6 +137,15 @@ The problem remained, and searching came up with the name "screen tearing" for t
 
 [This article](https://www.maketecheasier.com/get-rid-screen-tearing-linux/) proposed a couple of fixes, one of which caused Linux to go into 'Fallback mode' (presumably an invalid config file), and the other simpler one for GNOME crashed the GUI entirely, forcing me to delete the config file in a tty session.
 
+## Linux Mint Cinnamon (Edge)
+
 At this point I noticed Linux Mint has a new 'Edge' option, which [a commenter](https://www.reddit.com/r/linuxmint/comments/qajiae/comment/hh3ayg8/) described as equivalent to what I just did manually:
 
 > If you install regular and then update kernel to latest, that's the same end result as Edge. If you need the latest for things to work, you need to use Edge.
+
+When I entered the live USB, I immediately saw the screen glitches, which was:
+
+- Bad because it didn't resolve them
+- Good because it showed that this 'Edge' version was equivalent to what I'd just done, but it doesn't have an awkward OEM kernel installed and Intel PPA added to its apt repository source list to get to that point (i.e. it actually simplifies the previous process)
+
+I went through the installation again, simply selecting "Erase Linux Mint 20.2 and reinstall"
