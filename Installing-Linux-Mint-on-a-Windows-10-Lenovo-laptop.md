@@ -146,7 +146,7 @@ At this point I noticed Linux Mint has a new 'Edge' option, which [a commenter](
 When I entered the live USB, I immediately saw the screen glitches, which was:
 
 - Bad because it didn't resolve them
-  - also the keyboard layout was buggy (the `|` was now a `>` but so was `>`...)
+  - the keyboard was buggy (`|` was now `>` but so was `>`...) as the layout had defaulted to US (easily fixed)
 - Good because it showed that this 'Edge' version was equivalent to what I'd just done, but it doesn't have an awkward OEM kernel installed and Intel PPA added to its apt repository source list to get to that point (i.e. it actually simplifies the previous process)
   - also the built-in keyboard began to work, without me changing any grub flags. `dmesg | grep eyboard` showed a timestamp of 0.98 (seconds since system start). Great improvement, worth installing for.
 
