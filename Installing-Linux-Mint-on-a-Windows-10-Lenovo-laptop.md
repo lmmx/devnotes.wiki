@@ -151,3 +151,7 @@ When I entered the live USB, I immediately saw the screen glitches, which was:
   - also the built-in keyboard began to work, without me changing any grub flags. `dmesg | grep eyboard` showed a timestamp of 0.98 (seconds since system start). Great improvement, worth installing for.
 
 I went through the installation again, simply selecting "Erase Linux Mint 20.2 and reinstall".
+
+Oddly, the screen glitches would only happen on the built-in laptop screen, and not on an external monitor **and would go away on the laptop screen when an external monitor was connected**.
+
+Unfortunately, the laptop screen also froze/crashed entirely when I unplugged the external monitor once, suggesting the integrated GPU cannot drive two 4K screens on Cinnamon, and on which basis I decided to use a different distro (MATE or XFCE versions of Mint).
