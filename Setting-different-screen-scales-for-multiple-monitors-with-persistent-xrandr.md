@@ -1,4 +1,4 @@
-I recently got a laptop with a 4K screen, and while this is very nice, it's too small to use at 1x resolution, and I prefer 2x 'HiDPI' which Linux Mint now supports.
+I recently got a laptop with a 14" high-resolution screen, which is nice but is too small to use at 1x resolution. I prefer 2x 'HiDPI' which Linux Mint now supports.
 
 My external monitor is much bigger than the laptop screen, so it's appropriate to *not* scale that screen up: it looks too zoomed in when you do. By default, Linux Mint's Display manager will only set a single scale. As of 20.2, fractional scaling is enabled, which means you can modify these values pretty freely.
 
@@ -17,6 +17,6 @@ for MN in $MONITOR_NAMES; do
 done
 ```
 
-This script allows for the possibility that the other monitor may have changed its name (when I unplugged it, it went from DP-2 to DP-3).
+This script allows for the possibility that the other monitor may have changed its name (when I unplugged it, it went from DP-2 to DP-3) whereas the built-in screen will always be eDP-1 (they are both the same pixel resolution otherwise you could select based on that).
 
 The guide suggests to add it to _Startup Applications_ and name it 'Displays'. The 'custom command' is just the location of the (`chmod`'d executable) script, and I also left a comment that it scales the displays.
