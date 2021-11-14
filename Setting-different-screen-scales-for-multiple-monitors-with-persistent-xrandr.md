@@ -1,4 +1,4 @@
-I recently got a laptop with a 14" high-resolution screen, which is nice but is too small to use at 1x resolution. I prefer 2x 'HiDPI' which Linux Mint now supports.
+I recently got a laptop with a 14" high-resolution screen, which I find too small to read at 1x. I prefer 2x 'HiDPI' which Linux Mint now supports.
 
 My external monitor is much bigger than the laptop screen, so it's appropriate to *not* scale that screen up: it looks too zoomed in when you do. By default, Linux Mint's Display manager will only set a single scale. As of 20.2, fractional scaling is enabled, which means you can modify these values pretty freely.
 
