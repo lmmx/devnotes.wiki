@@ -155,3 +155,15 @@ I went through the installation again, simply selecting "Erase Linux Mint 20.2 a
 Oddly, the screen glitches would only happen on the built-in laptop screen, and not on an external monitor **and would go away on the laptop screen when an external monitor was connected**.
 
 Unfortunately, the laptop screen also froze/crashed entirely when I unplugged the external monitor once, suggesting the integrated GPU cannot drive two 4K screens on Cinnamon, and on which basis I decided to use a different distro (MATE or XFCE versions of Mint).
+
+I was about to consider alternative distros but the Windows 10 UEFI would not recognise the live USBs made in Mint for some of them, so I revisited the `dmesg` logs and searched the following error:
+
+```
+[   28.672306] i915 0000:00:02.0: [drm] *ERROR* CPU pipe A FIFO underrun
+```
+
+...which led to [this bug report in Fedora](https://bugzilla.redhat.com/show_bug.cgi?id=1943142) suggesting in fact it's a Linux kernel-wide problem, and is simply due to the refresh rate being too high (it is 60Hz while my external is only 30Hz).
+
+I then simply adjusted the xrandr rate parameter (see: [[Setting different screen scales for multiple monitors with persistent xrandr]]) and the flickering went away. In the display settings, I could only change it between 48 and 60, not to 30, and 48 did not prevent the flickering.
+
+I also reinstalled the Intel graphics packages mentioned earlier and apt upgrade/updated but this had no effect (but can't hurt stability).
