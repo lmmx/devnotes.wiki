@@ -36,3 +36,5 @@ The solution is to install the package manually
   ```
 
 Now `nvtop` will be available on the command line!
+
+- Note: for integrated Intel GPUs, `sudo apt install intel-gpu-tools` and then `sudo intel_gpu_top` will show GPU usage
