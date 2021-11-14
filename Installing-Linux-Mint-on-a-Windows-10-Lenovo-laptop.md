@@ -164,6 +164,6 @@ I was about to consider alternative distros but the Windows 10 UEFI would not re
 
 ...which led to [this bug report in Fedora](https://bugzilla.redhat.com/show_bug.cgi?id=1943142) suggesting in fact it's a Linux kernel-wide problem, and is simply due to the refresh rate being too high (it is 60Hz while my external is only 30Hz).
 
-I then simply adjusted the xrandr rate parameter (see: [[Setting different screen scales for multiple monitors with persistent xrandr]]) and the flickering went away. In the display settings, I could only change it between 48 and 60, not to 30, and 48 did not prevent the flickering.
+I then simply adjusted the xrandr rate parameter to 30 (see: [[Setting different screen scales for multiple monitors with persistent xrandr]]) and the flickering went away. In the display settings, I could only change it between 48 and 60, not to 30, and 48 did not prevent the flickering.
 
 I also reinstalled the Intel graphics packages mentioned earlier and apt upgrade/updated but this had no effect (but can't hurt stability).
