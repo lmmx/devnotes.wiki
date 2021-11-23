@@ -1,0 +1,16 @@
+An example of extracting MP4 atoms is in
+[this 2017 blog post](https://thomasguymer.co.uk/blog/2017/2017-02-18/)
+which contains
+[sample code](https://github.com/Guymer/PyGuymer3/blob/c2e2788a8b65854fa1e84d6ba5017fb2544fc195/pyguymer3/media/print_MP4_atoms.py)
+for struct unpacking.
+
+To extract individual frames efficiently, it may suffice to use random access to
+the frames, pulled from the remote file via HTTP partial content range requests,
+so as to recreate the file with a subset of the frames (i.e. a `mdat` chunk
+with a subset of the constituent frames).
+
+[This page](https://www.ramugedia.com/mp4-container) mentions 'GOP'
+([Group of pictures](https://en.wikipedia.org/wiki/Group_of_pictures)) among the
+'cons' of the format in a way that sounds like perhaps this would corrupt a file.
+However if it worked, then you'd have a much smaller MP4 file which may fit
+within the 512 MB limit of an AWS Lambda's `/tmp` (as well as being faster).
