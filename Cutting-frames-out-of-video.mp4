@@ -14,3 +14,6 @@ with a subset of the constituent frames).
 'cons' of the format in a way that sounds like perhaps this would corrupt a file.
 However if it worked, then you'd have a much smaller MP4 file which may fit
 within the 512 MB limit of an AWS Lambda's `/tmp` (as well as being faster).
+
+You could then extract the frames with `vframes` parameter of the number of frames and
+a framerate (`-r`) of `1/1` (i.e. every frame).
