@@ -18,4 +18,4 @@
     of `com.amazon.redshift.jdbc.Driver` so I changed it to add the missing 'jdbc' part.
   - The 'sample' URL of `jdbc:redshift://endpoint:port/database` seemed to match the one
     [described here](https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-build-connection-url.html)
-    so I left it as is
+    so I filled it in with endpoint `127.0.0.1` [and the rest were private credentials]
