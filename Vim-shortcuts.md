@@ -1,0 +1,1 @@
+- `I` is equivalent to `^` + `i`
