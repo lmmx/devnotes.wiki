@@ -1,3 +1,5 @@
+- [Official guide to installing Docker Engine](https://docs.docker.com/engine/install/#server).
+
 The following guide is for me, on Linux Mint (Ubuntu base distro).
 
 First remove old versions
