@@ -1,6 +1,6 @@
 ## Table of contents
 
-- [Links](#links)
+- [Background links](#background-links)
 - [Requirements](#requirements)
 - [Deploying an example backend](#deploying-an-example-backend)
   - [Compose specification](#compose-specification)
@@ -10,8 +10,9 @@
   - [Testing the service](#testing-the-service)
 - [Backend specification](#backend-specification)
 - [Detectron2 example](#detectron2-example)
+- [Huggingface Transformers backends](#huggingface-transformers-backends)
 
-## Links
+## Background links
 
 - [labelstud.io](https://labelstud.io/)
 - [label-studio-ml-backend](https://github.com/heartexlabs/label-studio-ml-backend)
@@ -280,26 +281,9 @@ plain POST request:
 ```sh
 curl --header "Content-Type: application/json" --request POST --data '{}' http://localhost:9090/predict
 ```
-⇣
-```
-{
-  "detail": "ValueError: Model is not loaded for type: run setup() before using predict()",
-  "request": {},
-  "result": {
-    "traceback": "Traceback (most recent call last):\n  File
-\"/usr/local/lib/python3.8/site-packages/label_studio_ml/exceptions.py\", line 39, in exception_f\n
-return f(*args, **kwargs)\n  File \"/usr/local/lib/python3.8/site-packages/label_studio_ml/api.py\",
-line 32, in _predict\n    predictions, model = _manager.predict(tasks, project, label_config,
-force_reload, try_fetch, **params)\n  File
-\"/usr/local/lib/python3.8/site-packages/label_studio_ml/model.py\", line 568, in predict\n    raise
-ValueError(f'Model is not loaded for {cls.__class__.__name__}: run setup() before using
-predict()')\nValueError: Model is not loaded for type: run setup() before using predict()\n"
-  },
-  "status": 500
-}
-```
 
-We hit an exception in the `LabelStudioMLManager.predict` class method which receives the empty data:
+We hit an exception in the `LabelStudioMLManager.predict` class method which receives the empty data
+and get told the model is not loaded:
 
 ```py
     @classmethod
@@ -332,33 +316,15 @@ I don't want a text classifier like this though, I want a bounding box predictor
 This one doesn't tick all the boxes for my needs, which are:
 
 - [ ] A HuggingFace model (the text classifier indeed uses HuggingFace `transformers.AutoTokenizer` and
-  `transformers.AutoModelForCausalLM`).
-- [ ] An image model (not too complicated: similar to a language model, it'll use a `tokenizer`/`processor` and a `model`)
+  `transformers.AutoModelForCausalLM`). These will be useful for figuring out what to put in the
+  `predict` method of the model class in my ML backend.
+- [ ] An image model (not too complicated: similar to a language model, it'll use a `tokenizer`/`processor` and a `model`).
+  This will be useful for figuring out how to pass the image data into the model (which has some
+  requirements that get validated in the model's `__init__` method).
 
-If I could find another object detection labelling studio backend (spoiler: I have), then I'd be
-able to look at the assertions made in its equivalent of the `simple_text_classifier`'s
+It's clear that of these two, the first priority should be to find another object detection labelling studio backend,
+so I'd be able to look at the assertions made in its equivalent of the `simple_text_classifier`'s
 `SimpleTextClassifier.__init__()` method.
-
-If we hop into the examples directory and search for the `transformers` import statement we can see
-what's been demo'd:
-
-```sh
-grep -r --include \*.py transformers
-```
-⇣
-```
-huggingface/gpt.py:from transformers import AutoTokenizer, AutoModelForCausalLM
-bert/bert_classifier.py:from transformers import BertTokenizer, BertForSequenceClassification
-bert/bert_classifier.py:from transformers import AdamW, get_linear_schedule_with_warmup
-ner/ner.py:from transformers import (
-ner/ner.py:from transformers import AdamW, get_linear_schedule_with_warmup
-electra/electra.py:from transformers import ElectraTokenizerFast, ElectraForSequenceClassification
-electra/electra.py:from transformers import Trainer
-electra/electra.py:from transformers import TrainingArguments
-```
-
-So that's GPT, BERT, and Electra, all (text) language models. The `ner` directory likewise obviously
-contains language models (for named entity recognition: BERT, Roberta, DistilBert, CamemBert).
 
 ## Detectron2 example
 
@@ -476,3 +442,27 @@ which instantiates a module-wide 'registry' of architectures which get recorded 
 ([see search results here](https://github.com/facebookresearch/detectron2/search?q=META_ARCH_REGISTRY)).
 
 The block "type" is passed as the label of predicted classes list (`pred_classes.tolist()`).
+
+## Huggingface Transformers backends
+
+If we hop into the examples directory and search for the `transformers` import statement we can see
+what's been demo'd:
+
+```sh
+grep -r --include \*.py transformers
+```
+⇣
+```
+huggingface/gpt.py:from transformers import AutoTokenizer, AutoModelForCausalLM
+bert/bert_classifier.py:from transformers import BertTokenizer, BertForSequenceClassification
+bert/bert_classifier.py:from transformers import AdamW, get_linear_schedule_with_warmup
+ner/ner.py:from transformers import (
+ner/ner.py:from transformers import AdamW, get_linear_schedule_with_warmup
+electra/electra.py:from transformers import ElectraTokenizerFast, ElectraForSequenceClassification
+electra/electra.py:from transformers import Trainer
+electra/electra.py:from transformers import TrainingArguments
+```
+
+So that's GPT, BERT, and Electra, all (text) language models. The `ner` directory likewise obviously
+contains language models (for named entity recognition: BERT, Roberta, DistilBert, CamemBert).
+
