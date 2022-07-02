@@ -30,7 +30,7 @@ and [Installing Docker Engine](Installing-Docker-Engine)
 
 ## Deploying an example backend
 
-With that out of the way... Let's go!
+To set up the example used in the repo's docs, run the following
 
 ```sh
 git clone https://github.com/heartexlabs/label-studio-ml-backend
@@ -40,13 +40,90 @@ docker compose up
 
 > If you installed via a different route you may have `docker-compose` as the command instead
 
-Note that the terminal output does not include the port number, which is given in the
-`docker-compose.yml` file:
+Here's the project structure:
+
+```sh
+label-studio-ml-backend/label_studio_ml/examples/simple_text_classifier $ tree .
+```
+⇣
+```
+.
+├── data
+│   ├── redis
+│   └── server
+│       └── models
+├── docker-compose.yml
+├── Dockerfile
+├── logs
+├── README.md
+├── requirements.txt
+├── simple_text_classifier.py
+└── _wsgi.py
+
+5 directories, 6 files
+```
+
+There's a `data` directory with a subdirectory for each of the services, `redis` and `server`
+(with a subdirectory `models`), and a `logs` directory.
+
+- In fact these are all created when the service starts: notice they're not checked into the repo
+
+The `docker-compose.yml` [Compose specification](https://docs.docker.com/compose/compose-file/)
+file specifies the service names and where to mount these directories,
+and the port number for the `server` service:
+
+- The `redis` service:
+  - mounts `./data/redis` as `/data`
+  - also names its container and hostname `redis`
+- The `server` service:
+  - mounts `./data/server` as `/data`
+  - mounts `./logs` as `/tmp`
+  - sets environment variables including `MODEL_DIR` as `/data/models` and an API key
+  - [defines a network link](https://docs.docker.com/compose/compose-file/#links) to the container
+    in the `redis` service, thereby determining the order of service startup.
+  - specifies that it `depends_on` the `redis` service, again determining order of service startup
+    and shutdown.
+
 
 ```yml
+version: "3.8"
+
+services:
+  redis:
+    image: redis:alpine
+    container_name: redis
+    hostname: redis
+    volumes:
+      - "./data/redis:/data"
+    expose:
+      - 6379
+  server:
+    container_name: server
+    build: .
+    environment:
+      - MODEL_DIR=/data/models
+      - RQ_QUEUE_NAME=default
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - LABEL_STUDIO_ML_BACKEND_V2=true
+      - LABEL_STUDIO_HOSTNAME=http://localhost:8000
+      - LABEL_STUDIO_API_KEY=d6f8a2622d39e9d89ff0dfef1a80ad877f4ee9e3
     ports:
       - "9090:9090"
+    depends_on:
+      - redis
+    links:
+      - redis
+    volumes:
+      - "./data/server:/data"
+      - "./logs:/tmp"
 ```
+
+- The `LABEL_STUDIO_API_KEY` is specific to this backend
+  (see [grep.app](https://grep.app/search?q=LABEL_STUDIO_API_KEY%3Dd6f8a2622d39e9d89ff0dfef1a80ad877f4ee9e3))
+- The YAML specifies 2 services:
+  - one named `redis` (which is spun up from the `redis:alpine` image and binds the `./data/redis`)
+  - one named `server` (which depends on the one named `redis`)
 
 The
 [README](https://github.com/heartexlabs/label-studio-ml-backend/tree/master/label_studio_ml/examples/simple_text_classifier)
@@ -57,14 +134,12 @@ and indeed it returns some JSON:
 {"model_dir":"/data/models","status":"UP","v2":"true"}
 ```
 
-You can also see fr...
+I don't want a text classifier like this though, I want a bounding box predictor (object detection model).
+This one doesn't tick all the boxes for my needs, which are:
 
-...except I don't want a text classifier (this one is running GPT), I want a bounding box predictor
-(object detection model). At the very least I want:
-
-- A HuggingFace model (the text classifier indeed uses HuggingFace `transformers.AutoTokenizer` and
+- [x] A HuggingFace model (the text classifier indeed uses HuggingFace `transformers.AutoTokenizer` and
   `transformers.AutoModelForCausalLM`).
-- An image model (obviously it's not so far off: both types of model use a `tokenizer`/`processor` and a `model`)
+- [ ] An image model (obviously it's not so far off: both types of model use a `tokenizer`/`processor` and a `model`)
 
 If we hop into the examples directory and search for the `transformers` import statement we can see
 what's been demo'd:
