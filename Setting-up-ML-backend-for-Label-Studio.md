@@ -11,6 +11,7 @@
 - [Backend specification](#backend-specification)
 - [Detectron2 example](#detectron2-example)
 - [Huggingface Transformers backends](#huggingface-transformers-backends)
+  - [BERT backend](#bert-backend)
 
 ## Background links
 
@@ -449,6 +450,9 @@ The block "type" is passed as the label of predicted classes list (`pred_classes
 
 ## Huggingface Transformers backends
 
+I don't just want an image inputs/rectangular labels ML backend though, I specifically want to use
+Huggingface's Transformers library to load my model and then make predictions with it.
+
 If we hop into the examples directory and search for the `transformers` import statement we can see
 what's been demo'd:
 
@@ -470,4 +474,29 @@ electra/electra.py:from transformers import TrainingArguments
 So that's GPT, BERT, and Electra, all (text) language models. The `ner` directory likewise obviously
 contains language models (for named entity recognition: BERT, Roberta, DistilBert, CamemBert).
 
-(To be continued)
+Note from the imported names that `bert` is the first in this list that does classification
+like the `simple_text_classifier` backend we saw above (`BertForSequenceClassification`).
+This seems like a good example to compare to (it should otherwise be similar to `simple_text_classifier`).
+
+### BERT backend
+
+The only difference between the two Docker Compose specs (`bert` and `simple_text_classifier`) is
+that the BERT example does not specify any of the Label Studio-related env. vars:
+
+```sh
+diff simple_text_classifier/docker-compose.yml bert/docker-compose.yml
+```
+⇣
+```
+20,22d19
+<       - LABEL_STUDIO_ML_BACKEND_V2=true
+<       - LABEL_STUDIO_HOSTNAME=http://localhost:8000
+<       - LABEL_STUDIO_API_KEY=d6f8a2622d39e9d89ff0dfef1a80ad877f4ee9e3
+```
+
+I don't particularly get why an API key is optional for particular backends (nor why one is shipped
+with an example). My impression is that it's demo'ing a method of authenticating against your own
+(i.e. localhost) API, in such a way that when you deploy remotely the authentication is already in
+place. In that case, the omission of the API key for the BERT example is perhaps an indication of
+its intended usage locally, or at the least an expectation that you will add authentication yourself
+if you're going to deploy it remotely.
