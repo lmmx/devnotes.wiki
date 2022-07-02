@@ -267,12 +267,64 @@ def _predict():
 ```
 
 Here there is the implicit parameter `request` which is provided by Flask
-to a route when called:
+to a route when called.
 
-It's known as a ['context'](https://flask.palletsprojects.com/en/2.1.x/reqcontext/) in Flask's docs,
-implemented in [werkzeug](https://werkzeug.palletsprojects.com/en/2.1.x/local/) as a _context local_.
-I don't really know much on the implementation details here other than you access the `.json`
-attribute and then you're just working with a regular dict (similar to `locals()`).
+> It's known as a ['context'](https://flask.palletsprojects.com/en/2.1.x/reqcontext/) in Flask's docs,
+> implemented in [werkzeug](https://werkzeug.palletsprojects.com/en/2.1.x/local/) as a _context local_.
+> I don't really know much on the implementation details here other than you access the `.json`
+> attribute and then you're just working with a regular dict (similar to `locals()`).
+
+But how does this all work together? How can we test the `/predict` route? We can't just send a
+plain POST request:
+
+```sh
+curl --header "Content-Type: application/json" --request POST --data '{}' http://localhost:9090/predict
+```
+⇣
+```
+{
+  "detail": "ValueError: Model is not loaded for type: run setup() before using predict()",
+  "request": {},
+  "result": {
+    "traceback": "Traceback (most recent call last):\n  File
+\"/usr/local/lib/python3.8/site-packages/label_studio_ml/exceptions.py\", line 39, in exception_f\n
+return f(*args, **kwargs)\n  File \"/usr/local/lib/python3.8/site-packages/label_studio_ml/api.py\",
+line 32, in _predict\n    predictions, model = _manager.predict(tasks, project, label_config,
+force_reload, try_fetch, **params)\n  File
+\"/usr/local/lib/python3.8/site-packages/label_studio_ml/model.py\", line 568, in predict\n    raise
+ValueError(f'Model is not loaded for {cls.__class__.__name__}: run setup() before using
+predict()')\nValueError: Model is not loaded for type: run setup() before using predict()\n"
+  },
+  "status": 500
+}
+```
+
+We hit an exception in the `LabelStudioMLManager.predict` class method which receives the empty data:
+
+```py
+    @classmethod
+    def predict(
+        cls, tasks, project=None, label_config=None, force_reload=False, try_fetch=True, **kwargs
+    ):
+        if not os.getenv('LABEL_STUDIO_ML_BACKEND_V2', default=LABEL_STUDIO_ML_BACKEND_V2_DEFAULT):
+            if try_fetch:
+                m = cls.fetch(project, label_config, force_reload)
+            else:
+                m = cls.get(project)
+                if not m:
+                    raise FileNotFoundError('No model loaded. Specify "try_fetch=True" option.')
+            predictions = m.model.predict(tasks, **kwargs)
+            return predictions, m
+
+        if not cls._current_model:
+            raise ValueError(f'Model is not loaded for {cls.__class__.__name__}: run setup() before
+using predict()')
+
+        predictions = cls._current_model.model.predict(tasks, **kwargs)
+        return predictions, cls._current_model
+```
+
+In other words, you should [let the UI] set this backend up before trying to decipher the inner workings any deeper.
 
 ## Backend specification
 
