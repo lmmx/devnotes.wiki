@@ -4,6 +4,8 @@
 - [GPT tutorial](https://labelstud.io/tutorials/gpt.html)
 - [Quick start](https://labelstud.io/guide/index.html#Quick-start)
 
+## Requirements
+
 A prerequirement for setting up a ML backend for Label Studio is
 [Docker Compose](https://docs.docker.com/compose/install/),
 which in turn requires
@@ -52,6 +54,8 @@ electra/electra.py:from transformers import TrainingArguments
 
 So that's GPT, BERT, and Electra, all (text) language models. The `ner` directory likewise obviously
 contains language models (for named entity recognition: BERT, Roberta, DistilBert, CamemBert).
+
+## Detectron2 example
 
 I searched for the name of the base class `LabelStudioMLBase` on the code search site grep.app
 ([here](https://grep.app/search?q=labelstudiomlbase)) and indeed I landed on an image model,
