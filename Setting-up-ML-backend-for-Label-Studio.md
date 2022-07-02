@@ -4,6 +4,8 @@
 - [Requirements](#requirements)
 - [Deploying an example backend](#deploying-an-example-backend)
   - [Compose specification](#compose-specification)
+  - [WSGI and model modules](#wsgi-and-model-modules)
+  - [Testing the service](#testing-the-service)
 - [Backend specification](#backend-specification)
 - [Detectron2 example](#detectron2-example)
 
@@ -129,6 +131,8 @@ services:
   - one named `redis` (which is spun up from the `redis:alpine` image and binds the `./data/redis`)
   - one named `server` (which depends on the one named `redis`)
 
+### WSGI and model modules
+
 The obvious question here is how `./data/server/models` got made (see the directory tree above).
 Since `/data/models` is passed in as an environment variable `MODEL_DIR`, it seems obvious that
 either `_wsgi.py` or `simple_text_classifier.py` boots up when the service starts and `touch`es it.
@@ -140,6 +144,7 @@ either `_wsgi.py` or `simple_text_classifier.py` boots up when the service start
   [`label_studio_ml.api.init_app`]();
   or if not being run from the command line, just goes straight to initialising
   the app with the args from the environment but **does not run the app**.
+
   - Note:
     [the app is initialised](https://github.com/heartexlabs/label-studio-ml-backend/blob/da749151ca59b2d60b23cf3b60864592d7df50d7/label_studio_ml/api.py#L16-L19)
     by a module-level singleton [`LabelStudioMLManager`](https://github.com/heartexlabs/label-studio-ml-backend/blob/da749151ca59b2d60b23cf3b60864592d7df50d7/label_studio_ml/model.py#L325)
@@ -147,9 +152,11 @@ either `_wsgi.py` or `simple_text_classifier.py` boots up when the service start
     and the `_server` object returned here as `app` is a Flask app, again a module-level singleton instance.
     Importantly, the `SimpleTextClassifier` class gets bound to the `model_class` of the `LabelStudioMLManager`
     and ends up getting bound inside the `_current_model` attribute (dict)
+
 - `simple_text_classifier.py` is a 161 line module that ensures an API key is set as an env. var,
   then defines the `SimpleTextClassifier` class which subclasses `LabelStudioMLBase` and uses some imported `sklearn` helpers
   (`LogisticRegression`, `TfidfVectorizer`, `make_pipeline`). The class has only a few methods:
+
   - `__init__`:
     - checks `self.parsed_label_config` is [a dict] of length 1 (this comes from the base class),
       and sets `self.name` and `self.info` from its key/value.
@@ -162,6 +169,7 @@ either `_wsgi.py` or `simple_text_classifier.py` boots up when the service start
     - checks that the config's `to_name` and `inputs` are length 1 (i.e. the model has just 1 input), and that the type of the input is "Text"
     - sets `self.to_name` from the config's `to_name`
     - sets `self.value` from the config's first and only `inputs` value
+
   - `reset_model` creates the following simple 2-step model:
     ```py
     self.model = make_pipeline(
@@ -169,6 +177,7 @@ either `_wsgi.py` or `simple_text_classifier.py` boots up when the service start
         LogisticRegression(C=10, verbose=True)
     )
     ```
+
   - `predict` gets the input text from the `data` of each of the `tasks` (passed in as an argument),
     runs `self.predict_proba()` on them, gets `argmax` indices of the predicted labels and scores,
     then zips the labels against the scores in a dict that get listed for all the tasks.
@@ -186,7 +195,9 @@ either `_wsgi.py` or `simple_text_classifier.py` boots up when the service start
         # expand predictions with their scores for all tasks
         predictions.append({'result': result, 'score': score})
     ```
+
   - `_get_annotated_dataset` that takes a `project_id`
+
   - `fit` that takes `annotations` (which gets renamed to `tasks`) and a `workdir` (not used if `MODEL_DIR` env. var. is set),
     builds a list of `input_texts` from accessing `["data"].get(self.value)` of each of the `tasks`,
     calls `reset_model` then `self.model.fit` with the `input_texts` and `output_labels_idx`,
@@ -194,8 +205,9 @@ either `_wsgi.py` or `simple_text_classifier.py` boots up when the service start
     - The optional kwarg `data` can be used to override `annotations` as
       `tasks = _get_annotated_dataset(data["project"]["id"]`.
 
-The
-[README](https://github.com/heartexlabs/label-studio-ml-backend/tree/master/label_studio_ml/examples/simple_text_classifier)
+### Testing the service
+
+The [README](https://github.com/heartexlabs/label-studio-ml-backend/tree/master/label_studio_ml/examples/simple_text_classifier)
 for this backend says to run `curl http://localhost:9090/health` to check the service is running OK,
 and indeed it returns some JSON:
 
