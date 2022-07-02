@@ -555,4 +555,5 @@ The rest:
 - a `load` method, which loads the pretrained model, and overwrites some of the attributes from the
   restored model over attributes defined at `__init__` (namely: `batch_size`, `labels`, `maxlen`).
 - a `not_trained` property, which relies on checking if the `self.tokenizer` attribute has been set
-  (it gets set in the `load` method).
+  (it gets set in the `load` method). This is not particularly worth going through: neural net
+  training loop, with logs, tqdm'd dataloader, `model.train()` call, loss backprop., early stopping.
