@@ -12,6 +12,7 @@
 - [Detectron2 example](#detectron2-example)
 - [Huggingface Transformers backends](#huggingface-transformers-backends)
   - [BERT backend](#bert-backend)
+  - [Custom LayoutLMv3 Huggingface object detection backend](#custom-layoutlmv3-huggingface-object-detection-backend)
 
 ## Background links
 
@@ -401,6 +402,65 @@ class ObjectDetectionAPI(LabelStudioMLBase):
         return {"model_path": None, "classes": None}
 ```
 
+It's pretty clear here that this is a work in progress (i.e. all the commented out code). After
+getting to grips with how Label Studio backends work, I'm fairly certain that the training API isn't operational,
+the prediction service looks like it could be though.
+
+The commented out line `dataset = ImageClassifierDataset(image_urls, image_classes)` caught my
+attention, as it suggests that this was building on prior work. Indeed, searching on
+[grep.app](https://grep.app/search?q=ImageClassifierDataset&case=true) shows that this name comes
+from the `label-studio-ml-backend` repo:
+
+- [`label_studio_ml/examples/pytorch_transfer_learning/pytorch_transfer_learning.py`](https://github.com/heartexlabs/label-studio-ml-backend/blob/master/label_studio_ml/examples/pytorch_transfer_learning/pytorch_transfer_learning.py)
+- [`docs/source/tutorials/pytorch-image-transfer-learning.md`](https://github.com/heartexlabs/label-studio/blob/develop/docs/source/tutorials/pytorch-image-transfer-learning.md)
+
+One thing I like about the code at this link is that it has nicely contained methods.
+(To be covered below: the Huggingface example has quite a messy `fit` method).
+
+It's a pretty simple PyTorch dataset, but I'm not personally going to use URLs for my data,
+so it's not quite aligned to my needs.
+
+I expect I'm going to use something more like [this example](https://github.com/NielsRogge/Transformers-Tutorials/issues/123)
+by Niels Rogge (MLE at Huggingface):
+
+```py
+from torch.utils.data import Dataset
+from PIL import Image
+
+class CustomDataset(Dataset):
+     def __init__(self, root, df, processor):
+          self.root = root
+          self.df = df
+          self.processor = processor
+
+     def __getitem__(self, idx):
+          # get document image + corresponding words and boxes
+          item = self.df.iloc[idx]
+          image = Image.open(self.root + ...).convert('RGB')
+          words = item.words
+          boxes = item.boxes
+
+          # use processor to prepare everything for the model
+          encoding = self.processor(image, words, boxes=boxes)
+
+          return encoding
+```
+
+> This is just a draft, assuming you have a root folder with all your document images, and a Pandas
+> dataframe that contains the words + boxes for each document image.
+> 
+> You can then instantiate the dataset as follows:
+
+```py
+from transformers import LayoutLMv3Processor
+
+processor = LayoutLMv3Processor.from_pretrained("microsoft/layoutlmv3-base")
+
+dataset = CustomDataset(root="path_to_your_root", df="your_dataframe", processor=processor)
+```
+
+Back to the code at hand though! (There's not much to say)
+
 The `result` here would be a good use case for a `typing.TypedDict` as the keys will always be the same.
 
 Note here that `convert_block_to_value(block, image_height, image_width)` returns:
@@ -557,3 +617,7 @@ The rest:
   restored model over attributes defined at `__init__` (namely: `batch_size`, `labels`, `maxlen`).
 - a `not_trained` property, which relies on checking if the `self.tokenizer` attribute has been set
   (it gets set in the `load` method).
+
+### Custom LayoutLMv3 Huggingface object detection backend
+
+(To be continued)
