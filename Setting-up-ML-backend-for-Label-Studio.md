@@ -1,9 +1,9 @@
 ## Table of contents
 
-- [Links](#links)
-- [Requirements](#requirements)
-- [Deploying-an-example-backend](#deploying-an-example-backend)
-- [Detectron2 example](#detectron2-example)
+1. [Links](#links)
+2. [Requirements](#requirements)
+3. [Deploying-an-example-backend](#deploying-an-example-backend)
+4. [Detectron2 example](#detectron2-example)
 
 ## Links
 
