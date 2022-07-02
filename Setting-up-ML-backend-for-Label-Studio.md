@@ -207,7 +207,7 @@ This one doesn't tick all the boxes for my needs, which are:
 
 - [ ] A HuggingFace model (the text classifier indeed uses HuggingFace `transformers.AutoTokenizer` and
   `transformers.AutoModelForCausalLM`).
-- [ ] An image model (obviously it's not so far off: both types of model use a `tokenizer`/`processor` and a `model`)
+- [ ] An image model (not too complicated: similar to a language model, it'll use a `tokenizer`/`processor` and a `model`)
 
 If we hop into the examples directory and search for the `transformers` import statement we can see
 what's been demo'd:
