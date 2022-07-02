@@ -2,7 +2,7 @@
 
 1. [Links](#links)
 2. [Requirements](#requirements)
-3. [Deploying-an-example-backend](#deploying-an-example-backend)
+3. [Deploying an example backend](#deploying-an-example-backend)
 4. [Detectron2 example](#detectron2-example)
 
 ## Links
