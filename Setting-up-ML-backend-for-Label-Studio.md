@@ -1,11 +1,11 @@
 ## Table of contents
 
-1. [Links](#links)
-2. [Requirements](#requirements)
-3. [Deploying an example backend](#deploying-an-example-backend)
-  a. [Compose specification](#compose-specification)
-4. [Backend specification](#backend-specification)
-5. [Detectron2 example](#detectron2-example)
+- [Links](#links)
+- [Requirements](#requirements)
+- [Deploying an example backend](#deploying-an-example-backend)
+  - [Compose specification](#compose-specification)
+- [Backend specification](#backend-specification)
+- [Detectron2 example](#detectron2-example)
 
 ## Links
 
