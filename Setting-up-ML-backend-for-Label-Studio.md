@@ -540,7 +540,14 @@ The rest:
   - The scores and labels are assigned more neatly than in the sklearn model. The predicted label is
     listed directly rather than waiting to zip the argmax index against the score and look up the
     label just before building the result dict.
-- `fit`
+- `fit` has no argument `annotations` but instead `completions, which has the annotations nested
+  inside it. Compare the `simple_text_classifier` vs. `bert_classifier`, they're clearly the same:
+  ```py
+  output_label = annotation['result'][0]['value']['choices'][0]
+  ```
+  ```py
+  output_label = completion['annotations'][0]['result'][0]['value']['choices'][0]
+  ```
 
 ...it also defines
 
