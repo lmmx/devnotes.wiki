@@ -1,3 +1,12 @@
+## Table of contents
+
+- [Links](#links)
+- [Requirements](#requirements)
+- [Deploying-an-example-backend](#deploying-an-example-backend)
+- [Detectron2 example](#detectron2-example)
+
+## Links
+
 - [labelstud.io](https://labelstud.io/)
 - [label-studio-ml-backend](https://github.com/heartexlabs/label-studio-ml-backend)
 - [ML guide](https://labelstud.io/guide/ml.html)
@@ -48,7 +57,7 @@ and indeed it returns some JSON:
 {"model_dir":"/data/models","status":"UP","v2":"true"}
 ```
 
-You can also see fr
+You can also see fr...
 
 ...except I don't want a text classifier (this one is running GPT), I want a bounding box predictor
 (object detection model). At the very least I want:
