@@ -535,8 +535,7 @@ The rest:
     [a `torch.no_grad` block](https://pytorch.org/docs/stable/generated/torch.no_grad.html)
     (which disables the gradient calculation), and then after this block the resulting logits are
     [`detach`ed](https://pytorch.org/docs/stable/generated/torch.Tensor.detach.html) from the graph,
-    and put back on the CPU. My understanding is you detach it so you can't accidentally modify the
-    trained model.
+    and put back on the CPU.
   - The scores and labels are assigned more neatly than in the sklearn model. The predicted label is
     listed directly rather than waiting to zip the argmax index against the score and look up the
     label just before building the result dict.
@@ -548,6 +547,8 @@ The rest:
   ```py
   output_label = completion['annotations'][0]['result'][0]['value']['choices'][0]
   ```
+  After that, there's a ton more that goes on (whereas the sklearn backend's `fit` method abstracted
+  it all away into the sklearn `model.fit` call).
 
 ...it also defines
 
