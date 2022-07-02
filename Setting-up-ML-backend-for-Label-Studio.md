@@ -333,6 +333,8 @@ I searched for the name of the base class `LabelStudioMLBase` on the code search
 _Detectron2_, a well-known semantic segmentation model (which is closer to object detection with
 bboxes, but I expect will be outputting pixel-level masks).
 
+**Edit**: in fact it is giving bboxes: in the code excerpt below, result type is "rectanglelabels".
+
 After some further digging, this turned out to be one of the
 [LayoutParser](https://github.com/Layout-Parser/layout-parser)
 developers'
@@ -395,7 +397,9 @@ class ObjectDetectionAPI(LabelStudioMLBase):
         return {"model_path": None, "classes": None}
 ```
 
-Also note here that `convert_block_to_value(block, image_height, image_width)` returns:
+The `result` here would be a good use case for a `typing.TypedDict` as the keys will always be the same.
+
+Note here that `convert_block_to_value(block, image_height, image_width)` returns:
 
 ```py
 {
@@ -466,3 +470,4 @@ electra/electra.py:from transformers import TrainingArguments
 So that's GPT, BERT, and Electra, all (text) language models. The `ner` directory likewise obviously
 contains language models (for named entity recognition: BERT, Roberta, DistilBert, CamemBert).
 
+(To be continued)
