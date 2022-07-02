@@ -548,12 +548,12 @@ The rest:
   output_label = completion['annotations'][0]['result'][0]['value']['choices'][0]
   ```
   After that, there's a ton more that goes on (whereas the sklearn backend's `fit` method abstracted
-  it all away into the sklearn `model.fit` call).
+  it all away into the sklearn `model.fit` call). This is not particularly worth going through: neural net
+  training loop, with logs, tqdm'd dataloader, `model.train()` call, loss backprop., early stopping.
 
 ...it also defines
 
 - a `load` method, which loads the pretrained model, and overwrites some of the attributes from the
   restored model over attributes defined at `__init__` (namely: `batch_size`, `labels`, `maxlen`).
 - a `not_trained` property, which relies on checking if the `self.tokenizer` attribute has been set
-  (it gets set in the `load` method). This is not particularly worth going through: neural net
-  training loop, with logs, tqdm'd dataloader, `model.train()` call, loss backprop., early stopping.
+  (it gets set in the `load` method).
