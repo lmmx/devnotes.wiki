@@ -3,7 +3,8 @@
 1. [Links](#links)
 2. [Requirements](#requirements)
 3. [Deploying an example backend](#deploying-an-example-backend)
-4. [Detectron2 example](#detectron2-example)
+4. [Backend specification](#backend-specification)
+5. [Detectron2 example](#detectron2-example)
 
 ## Links
 
@@ -125,6 +126,71 @@ services:
   - one named `redis` (which is spun up from the `redis:alpine` image and binds the `./data/redis`)
   - one named `server` (which depends on the one named `redis`)
 
+The obvious question here is how `./data/server/models` got made (see the directory tree above).
+Since `/data/models` is passed in as an environment variable `MODEL_DIR`, it seems obvious that
+either `_wsgi.py` or `simple_text_classifier.py` boots up when the service starts and `touch`es it.
+
+- `_wsgi.py` is a 126 line module that looks in its directory for a `config.json` (note: not used),
+  exposes a CLI parser that reads a kwarg config of parameters as well as port (from the env. var.),
+  host, debug flag, log level, model dir (defaulting to the file's dir) and **runs the app**
+  that it initialises by
+  [`label_studio_ml.api.init_app`]();
+  or if not being run from the command line, just goes straight to initialising
+  the app with the args from the environment but **does not run the app**.
+  - Note:
+    [the app is initialised](https://github.com/heartexlabs/label-studio-ml-backend/blob/da749151ca59b2d60b23cf3b60864592d7df50d7/label_studio_ml/api.py#L16-L19)
+    by a module-level singleton [`LabelStudioMLManager`](https://github.com/heartexlabs/label-studio-ml-backend/blob/da749151ca59b2d60b23cf3b60864592d7df50d7/label_studio_ml/model.py#L325)
+    passing the `model_class` as the `SimpleTextClassifier` class imported from the `simple_text_classifier.py` module,
+    and the `_server` object returned here as `app` is a Flask app. Importantly, the
+    `SimpleTextClassifier` class gets bound to the `model_class` of the `LabelStudioMLManager`
+    and ends up getting bound inside the `_current_model` attribute (dict)
+- `simple_text_classifier.py` is a 161 line module that ensures an API key is set as an env. var,
+  then defines the `SimpleTextClassifier` class which subclasses `LabelStudioMLBase` and uses some imported `sklearn` helpers
+  (`LogisticRegression`, `TfidfVectorizer`, `make_pipeline`). The class has only a few methods:
+  - `__init__`:
+    - checks `self.parsed_label_config` is [a dict] of length 1 (this comes from the base class),
+      and sets `self.name` and `self.info` from its key/value.
+      - The [base class sets this attribute](https://github.com/heartexlabs/label-studio-ml-backend/blob/da749151ca59b2d60b23cf3b60864592d7df50d7/label_studio_ml/model.py#L302)
+        from `parse_config(self.label_config) if self.label_config else {}`.
+      - The base class's `__init__` signature is `self, label_config=None, train_output=None, **kwargs`.
+        My understanding here is that the Flask app sends a POST request that includes the config of the project,
+        among which is the labelling config set up in the UI, and that if this isn't text classification then initialising this backend will fail.
+    - checks that the config's `type` (now in `self.info`) value is "Choices" (i.e. it's for classification)
+    - checks that the config's `to_name` and `inputs` are length 1 (i.e. the model has just 1 input), and that the type of the input is "Text"
+    - sets `self.to_name` from the config's `to_name`
+    - sets `self.value` from the config's first and only `inputs` value
+  - `reset_model` creates the following simple 2-step model:
+    ```py
+    self.model = make_pipeline(
+        TfidfVectorizer(ngram_range=(1, 3), token_pattern=r"(?u)\b\w\w+\b|\w"),
+        LogisticRegression(C=10, verbose=True)
+    )
+    ```
+  - `predict` gets the input text from the `data` of each of the `tasks` (passed in as an argument),
+    runs `self.predict_proba()` on them, gets `argmax` indices of the predicted labels and scores,
+    then zips the labels against the scores in a dict that get listed for all the tasks.
+    ```py
+    for idx, score in zip(predicted_label_indices, predicted_scores):
+        predicted_label = self.labels[idx]
+        # prediction result for the single task
+        result = [{
+            'from_name': self.from_name,
+            'to_name': self.to_name,
+            'type': 'choices',
+            'value': {'choices': [predicted_label]}
+        }]
+
+        # expand predictions with their scores for all tasks
+        predictions.append({'result': result, 'score': score})
+    ```
+  - `_get_annotated_dataset` that takes a `project_id`
+  - `fit` that takes `annotations` (which gets renamed to `tasks`) and a `workdir` (not used if `MODEL_DIR` env. var. is set),
+    builds a list of `input_texts` from accessing `["data"].get(self.value)` of each of the `tasks`,
+    calls `reset_model` then `self.model.fit` with the `input_texts` and `output_labels_idx`,
+    and returns a dict of `labels` (the sorted set of output labels coerced to list) and `model_file` (the pickled model).
+    - The optional kwarg `data` can be used to override `annotations` as
+      `tasks = _get_annotated_dataset(data["project"]["id"]`.
+
 The
 [README](https://github.com/heartexlabs/label-studio-ml-backend/tree/master/label_studio_ml/examples/simple_text_classifier)
 for this backend says to run `curl http://localhost:9090/health` to check the service is running OK,
@@ -134,10 +200,12 @@ and indeed it returns some JSON:
 {"model_dir":"/data/models","status":"UP","v2":"true"}
 ```
 
+## Backend specification
+
 I don't want a text classifier like this though, I want a bounding box predictor (object detection model).
 This one doesn't tick all the boxes for my needs, which are:
 
-- [x] A HuggingFace model (the text classifier indeed uses HuggingFace `transformers.AutoTokenizer` and
+- [ ] A HuggingFace model (the text classifier indeed uses HuggingFace `transformers.AutoTokenizer` and
   `transformers.AutoModelForCausalLM`).
 - [ ] An image model (obviously it's not so far off: both types of model use a `tokenizer`/`processor` and a `model`)
 
