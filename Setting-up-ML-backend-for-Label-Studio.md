@@ -19,6 +19,8 @@ and [Installing Docker Engine](Installing-Docker-Engine)
 
 (Thankfully the standard way to install Engine also installs Compose)
 
+## Deploying an example backend
+
 With that out of the way... Let's go!
 
 ```sh
@@ -28,6 +30,25 @@ docker compose up
 ```
 
 > If you installed via a different route you may have `docker-compose` as the command instead
+
+Note that the terminal output does not include the port number, which is given in the
+`docker-compose.yml` file:
+
+```yml
+    ports:
+      - "9090:9090"
+```
+
+The
+[README](https://github.com/heartexlabs/label-studio-ml-backend/tree/master/label_studio_ml/examples/simple_text_classifier)
+for this backend says to run `curl http://localhost:9090/health` to check the service is running OK,
+and indeed it returns some JSON:
+
+```json
+{"model_dir":"/data/models","status":"UP","v2":"true"}
+```
+
+You can also see fr
 
 ...except I don't want a text classifier (this one is running GPT), I want a bounding box predictor
 (object detection model). At the very least I want:
