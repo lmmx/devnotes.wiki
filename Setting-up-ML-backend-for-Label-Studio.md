@@ -141,7 +141,7 @@ either `_wsgi.py` or `simple_text_classifier.py` boots up when the service start
 
 #### `_wsgi.py`
 
-`_wsgi.py` is a 126 line module that looks in its directory for a `config.json` (note: not used),
+A 126 line module that looks in its directory for a `config.json` (note: not used),
 exposes a CLI parser that reads a kwarg config of parameters as well as port (from the env. var.),
 host, debug flag, log level, model dir (defaulting to the file's dir) and **runs the app**
 that it initialises by
@@ -159,7 +159,7 @@ the app with the args from the environment but **does not run the app**.
 
 #### `simple_text_classifier.py`
 
-`simple_text_classifier.py` is a 161 line module that ensures an API key is set as an env. var,
+A 161 line module that ensures an API key is set as an env. var,
 then defines the `SimpleTextClassifier` class which subclasses `LabelStudioMLBase` and uses some imported `sklearn` helpers
 (`LogisticRegression`, `TfidfVectorizer`, `make_pipeline`). The class has only a few methods:
 
