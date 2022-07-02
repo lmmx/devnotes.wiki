@@ -24,8 +24,10 @@ With that out of the way... Let's go!
 ```sh
 git clone https://github.com/heartexlabs/label-studio-ml-backend
 cd label-studio-ml-backend/label_studio_ml/examples/simple_text_classifier
-docker-compose up
+docker compose up
 ```
+
+> If you installed via a different route you may have `docker-compose` as the command instead
 
 ...except I don't want a text classifier (this one is running GPT), I want a bounding box predictor
 (object detection model). At the very least I want:
