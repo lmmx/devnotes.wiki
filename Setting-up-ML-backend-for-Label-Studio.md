@@ -140,9 +140,9 @@ either `_wsgi.py` or `simple_text_classifier.py` boots up when the service start
   - Note:
     [the app is initialised](https://github.com/heartexlabs/label-studio-ml-backend/blob/da749151ca59b2d60b23cf3b60864592d7df50d7/label_studio_ml/api.py#L16-L19)
     by a module-level singleton [`LabelStudioMLManager`](https://github.com/heartexlabs/label-studio-ml-backend/blob/da749151ca59b2d60b23cf3b60864592d7df50d7/label_studio_ml/model.py#L325)
-    passing the `model_class` as the `SimpleTextClassifier` class imported from the `simple_text_classifier.py` module,
-    and the `_server` object returned here as `app` is a Flask app. Importantly, the
-    `SimpleTextClassifier` class gets bound to the `model_class` of the `LabelStudioMLManager`
+    instance `_manager`, passing the `model_class` as the `SimpleTextClassifier` class imported from the `simple_text_classifier.py` module,
+    and the `_server` object returned here as `app` is a Flask app, again a module-level singleton instance.
+    Importantly, the `SimpleTextClassifier` class gets bound to the `model_class` of the `LabelStudioMLManager`
     and ends up getting bound inside the `_current_model` attribute (dict)
 - `simple_text_classifier.py` is a 161 line module that ensures an API key is set as an env. var,
   then defines the `SimpleTextClassifier` class which subclasses `LabelStudioMLBase` and uses some imported `sklearn` helpers
@@ -200,6 +200,59 @@ and indeed it returns some JSON:
 {"model_dir":"/data/models","status":"UP","v2":"true"}
 ```
 
+If we search through the repo for the word _health_ we find that this is a Flask route defined in
+`label_studio_ml/api.py`
+
+```py
+@_server.route('/health', methods=['GET'])
+@_server.route('/', methods=['GET'])
+@exception_handler
+def health():
+    return jsonify({
+        'status': 'UP',
+        'model_dir': _manager.model_dir,
+        'v2': os.getenv('LABEL_STUDIO_ML_BACKEND_V2', default=LABEL_STUDIO_ML_BACKEND_V2_DEFAULT)
+    })
+```
+
+Reading this also tells us that we can `curl http://localhost:9090/` (the `/` route) and get the same output.
+These are bound to our deployed `app` because when we initialised it we got the `_server`
+module-level singleton object defined in this `api.py` module.
+
+Another thing to notice here about this route funcdef is that it takes no arguments (pretty standard
+for a GET request), and only uses environment variables and the `_manager` (module-level global variable).
+
+Compare this to the POST request route for `_predict`:
+
+```py
+@_server.route('/predict', methods=['POST'])
+@exception_handler
+def _predict():
+    data = request.json
+    tasks = data.get('tasks')
+    project = data.get('project')
+    label_config = data.get('label_config')
+    force_reload = data.get('force_reload', False)
+    try_fetch = data.get('try_fetch', True)
+    params = data.get('params') or {}
+    predictions, model = _manager.predict(
+        tasks, project, label_config, force_reload, try_fetch, **params
+    )
+    response = {
+        'results': predictions,
+        'model_version': model.model_version
+    }
+    return jsonify(response)
+```
+
+Here there is the implicit parameter `request` which is provided by Flask
+to a route when called:
+
+It's known as a ['context'](https://flask.palletsprojects.com/en/2.1.x/reqcontext/) in Flask's docs,
+implemented in [werkzeug](https://werkzeug.palletsprojects.com/en/2.1.x/local/) as a _context local_.
+I don't really know much on the implementation details here other than you access the `.json`
+attribute and then you're just working with a regular dict (similar to `locals()`).
+
 ## Backend specification
 
 I don't want a text classifier like this though, I want a bounding box predictor (object detection model).
@@ -208,6 +261,10 @@ This one doesn't tick all the boxes for my needs, which are:
 - [ ] A HuggingFace model (the text classifier indeed uses HuggingFace `transformers.AutoTokenizer` and
   `transformers.AutoModelForCausalLM`).
 - [ ] An image model (not too complicated: similar to a language model, it'll use a `tokenizer`/`processor` and a `model`)
+
+If I could find another object detection labelling studio backend (spoiler: I have), then I'd be
+able to look at the assertions made in its equivalent of the `simple_text_classifier`'s
+`SimpleTextClassifier.__init__()` method.
 
 If we hop into the examples directory and search for the `transformers` import statement we can see
 what's been demo'd:
