@@ -3,6 +3,7 @@
 1. [Links](#links)
 2. [Requirements](#requirements)
 3. [Deploying an example backend](#deploying-an-example-backend)
+  a. [Compose specification](#compose-specification)
 4. [Backend specification](#backend-specification)
 5. [Detectron2 example](#detectron2-example)
 
@@ -68,6 +69,8 @@ There's a `data` directory with a subdirectory for each of the services, `redis`
 (with a subdirectory `models`), and a `logs` directory.
 
 - In fact these are all created when the service starts: notice they're not checked into the repo
+
+### Compose specification
 
 The `docker-compose.yml` [Compose specification](https://docs.docker.com/compose/compose-file/)
 file specifies the service names and where to mount these directories,
