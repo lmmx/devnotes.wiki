@@ -204,7 +204,10 @@ then defines the `SimpleTextClassifier` class which subclasses `LabelStudioMLBas
       predictions.append({'result': result, 'score': score})
   ```
 
-- `_get_annotated_dataset` that takes a `project_id`
+- `_get_annotated_dataset` takes a `project_id` and is used to support webhook-based training workflows (in `fit`).
+  It is marked "just for demo purposes", and uses the API key to authenticate a request to `localhost/api/projects/{project_id}/export`
+  to retrieve data annotations for the project.
+  - N.B. this is why the API key is needed.
 
 - `fit` that takes `annotations` (which gets renamed to `tasks`) and a `workdir` (not used if `MODEL_DIR` env. var. is set),
   builds a list of `input_texts` from accessing `["data"].get(self.value)` of each of the `tasks`,
@@ -487,16 +490,61 @@ that the BERT example does not specify any of the Label Studio-related env. vars
 diff simple_text_classifier/docker-compose.yml bert/docker-compose.yml
 ```
 ⇣
-```
+```diff
 20,22d19
 <       - LABEL_STUDIO_ML_BACKEND_V2=true
 <       - LABEL_STUDIO_HOSTNAME=http://localhost:8000
 <       - LABEL_STUDIO_API_KEY=d6f8a2622d39e9d89ff0dfef1a80ad877f4ee9e3
 ```
 
-I don't particularly get why an API key is optional for particular backends (nor why one is shipped
-with an example). My impression is that it's demo'ing a method of authenticating against your own
-(i.e. localhost) API, in such a way that when you deploy remotely the authentication is already in
-place. In that case, the omission of the API key for the BERT example is perhaps an indication of
-its intended usage locally, or at the least an expectation that you will add authentication yourself
-if you're going to deploy it remotely.
+The hostname and API key are used to GET data annotations from the Label Studio API [locally],
+and it turned out these aren't set up for this backend, hence the env. var's not being set.
+
+Let's now look at the `bert_classifier.py` module. The class `BertClassifier` defines nearly all of the
+same methods as `SimpleTextClassifier`. It doesn't define `_get_annotated_dataset`,
+which I interpret as meaning this model does not support webhook-based training workflows (unconfirmed).
+
+The rest:
+
+- `__init__` identical but now with a few extra lines after the base class gets initialised
+  (assigning attributes that were added to the previously blank `self, **kwargs` signature,
+  all of which have defaults):
+  ```py
+          self.pretrained_model = pretrained_model
+          self.maxlen = maxlen
+          self.batch_size = batch_size
+          self.num_epochs = num_epochs
+          self.logging_steps = logging_steps
+          self.train_logs = train_logs
+  ```
+  - Not quite identically at the end too, where the pickle loading is replaced with loading
+    `from_pretrained` the
+    model [saved](https://huggingface.co/transformers/v3.3.1/model_sharing.html)
+    with `save_pretrained` in HuggingFace.
+- `reset_model` is used to set up an initial model, but rather than the sklearn pipeline in
+  `SimpleTextClassifier`, it's the model loaded `from_pretrained` again.
+- `predict` does a few things differently:
+  - First off, it won't return anything if the `tokenizer` attribute wasn't set by running the 
+    `load()` method in the `__init__` method [by passing the truthiness check on `self.train_output`,
+    which gets set in the base class when the `train_output` kwarg is passed)
+  - Rather than just iterating over the tasks and sticking `task["data"].get(self.value)` into a
+    list of `input_texts`, a proper dataloader is used (it's cooked up in the `utils.prepare_texts`
+    function), and iterating over it gives input IDs and attention masks which are moved to the
+    appropriate device upon being _dataloaded_.
+  - After dataloading, model inference runs in
+    [a `torch.no_grad` block](https://pytorch.org/docs/stable/generated/torch.no_grad.html)
+    (which disables the gradient calculation), and then after this block the resulting logits are
+    [`detach`ed](https://pytorch.org/docs/stable/generated/torch.Tensor.detach.html) from the graph,
+    and put back on the CPU. My understanding is you detach it so you can't accidentally modify the
+    trained model.
+  - The scores and labels are assigned more neatly than in the sklearn model. The predicted label is
+    listed directly rather than waiting to zip the argmax index against the score and look up the
+    label just before building the result dict.
+- `fit`
+
+...it also defines
+
+- a `load` method, which loads the pretrained model, and overwrites some of the attributes from the
+  restored model over attributes defined at `__init__` (namely: `batch_size`, `labels`, `maxlen`).
+- a `not_trained` property, which relies on checking if the `self.tokenizer` attribute has been set
+  (it gets set in the `load` method).
