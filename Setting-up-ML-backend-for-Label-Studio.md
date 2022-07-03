@@ -909,7 +909,7 @@ it's clear that we actually want to mix and match aspects of code from various s
 - [ ] **Bounding box handling** is done in Detectron2 and MMDetection. The result type will be changed from
   `choices` to `rectanglelabels`
 
-- [ ] **Config assertions** are done in BERT's `__init__` method, and these may be useful to write (they're
+- [x] **Config assertions** are done in BERT's `__init__` method, and these may be useful to write (they're
   not in Electra).
 
 - [x] **GPU handling** is only done explicitly in BERT, but I expect the Trainer class handles that in
@@ -920,7 +920,7 @@ it's clear that we actually want to mix and match aspects of code from various s
     [is set via `SM_HP_MP_PARAMETERS` env.  var.](https://github.com/huggingface/transformers/blob/49c8c67fb815a277405f84dea4a66353e19fb347/src/transformers/utils/import_utils.py#L549-L558)
     else defaults to False).
 
-- [ ] **The processor** is going to go where the tokenizer goes in Electra (in the `__init__` method)
+- [x] **The processor** is going to go where the tokenizer goes in Electra (in the `__init__` method)
   for use in `predict` and `fit`. Even though it's said to be 'pretrained', it doesn't get retrained
   so we don't need to load it, so it doesn't need to be conditional on there being `train_output`
   (see [discussion](https://github.com/huggingface/transformers/issues/2691)).
@@ -1154,44 +1154,54 @@ With that, the config step was all done, and tucked away neatly into a `load_con
 
 #### Processor instantiation
 
+> See the LayoutLMv3
+> [processor](https://github.com/huggingface/transformers/blob/main/src/transformers/models/layoutlmv3/processing_layoutlmv3.py)
+> source code and its
+> [tests](https://github.com/huggingface/transformers/blob/main/tests/models/layoutlmv3/test_processor_layoutlmv3.py)
+
 We create the `processor` just once, as Electra did for its `tokenizer` (so we just need to adapt
 this tokenizer to be a processor).
 
 To make it neater, I made the processor name a class attribute, and the processor class as another.
 
-I swapped the Electra tokenizer import for `LayoutLMv3Processor` and was now halfway done
-migrating it from Electra to LayoutLMv3:
+I swapped the Electra tokenizer import for `LayoutLMv3Processor`
+(while at it also swapping the `ElectraForSequenceClassification` with `LayoutLMv3ForTokenClassification`)
+and was now halfway done migrating it from Electra to LayoutLMv3:
 
 ```py
 class LayoutLMv3Classifier(LabelStudioMLBase):
     control_type: str = "RectangleLabels"
     object_type: str = "Image"
-    hf_model_name: str = "google/electra-small-discriminator"
-    hf_processor_name: str = "microsoft/layoutlmv3-base"
-    hf_model_class: type = ElectraForSequenceClassification
-    hf_processor_class: type = LayoutLMv3Processor
+    hf_hub_name: str = "microsoft/layoutlmv3-base"
+    hf_model_cls: Type = LayoutLMv3ForTokenClassification
+    hf_processor_cls: Type = LayoutLMv3Processor
     
     def __init__(self, **kwargs):
         super(LayoutLMv3Classifier, self).__init__(**kwargs)
         self.load_config()
-        self.processor = self.tokenizer_class.from_pretrained(self.hf_processor_name)
+        self.processor = self.hf_processor_cls.from_pretrained(self.hf_hub_name)
 ```
 
 #### Model initialisation
 
-We instantiate model in two different ways: either with `reset_model` or with `load` (if we have
+> See the LayoutLMv3
+> [model](https://github.com/huggingface/transformers/blob/main/src/transformers/models/layoutlmv3/modeling_layoutlmv3.py)
+> source code and its
+> [tests](https://github.com/huggingface/transformers/blob/main/tests/models/layoutlmv3/test_modeling_layoutlmv3.py)
+
+We instantiate our model in two different ways: either with `reset_model` or with `load` (if we have
 `train_output`).
 
 What I did initially was to simplify the Electra model initialisation into two lines:
 
 ```py
-        model_name = MODEL_FILE if Path(MODEL_FILE).exists() else self.hf_model_name
-        self.model = self.hf_model_class.from_pretrained(model_name)
+        model_to_load = MODEL_FILE if Path(MODEL_FILE).exists() else self.hf_hub_name
+        self.model = self.hf_model_cls.from_pretrained(model_to_load)
 ```
 
 > At this point I committed my changes in case I messed the next step up
 
-
+However as already established, this conditional block should actually be ... 
 
 #### Preannotation prediction and bbox handling
 
