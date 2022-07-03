@@ -698,7 +698,7 @@ It also includes a `CustomDataset` class similar to the draft above.
 ### Model loading in all backends
 
 To step aside and review how each of the models are loaded and what it entails for the resulting
-backend capabilities:
+backend capabilities (we can put a checkbox beside them to indicate if they are compatible with local training):
 
 ```sh
 grep -r --include \*.py "self.model ="
@@ -722,42 +722,71 @@ label_studio_ml/examples/electra/electra.py:            self.model = ElectraForS
 label_studio_ml/examples/electra/electra.py:            self.model = ElectraForSequenceClassification.from_pretrained(
 ```
 
-- The `flair` backend assigns `self.model` in the `__init__` method in a conditional block checking
+- [ ] The `flair` backend assigns `self.model` in the `__init__` method in a conditional block checking
   `self.train_output` (which gets set in the base class `__init__`) and if the check fails it just
   **doesn't load a model** (doesn't even assign `None` to the attribute! Dicey).
   - The model is always loaded from a local path with filename `best_model.pt`
 
-- The `gpt` backend doesn't do any check, and the model gets assigned as `self.model_name`, so it
+- [ ] The `gpt` backend doesn't do any check, and the model gets assigned as `self.model_name`, so it
   can't be trained (so it isn't usable in active learning retraining workflows).
 
-- The `mmdetection` backend sets it once, as for `gpt`.
+- [ ] The `mmdetection` backend sets it once, as for `gpt`.
 
-- The `bert` backend sets it from `pretrained_model` in a `load` method. Unless I'm mistaken,
+- [x] The `bert` backend sets it from `pretrained_model` in a `load` method. Unless I'm mistaken,
   there's a bug where `reset_model` is a no-op. The model it returns isn't assigned
   to `self.model` (as the `simple_text_classifier` sklearn backend did). In fact the only other
   example with a `reset_model` method is the `pytorch_transfer_learning` backend, and indeed
   it binds `self.model` too.
+  - That said, if it were fixed (so the call to `reset_model` in the `__init__` method assigned to
+    `self.model`) it _would_ be training-compatible.
 
-- The `mmdetection` backend sets it once, as for `gpt`.
+- [ ] The `mmdetection` backend sets it once, as for `gpt`.
 
-- There is also the `ner` backend which sets `self._model` from the `self.train_output` attribute's
+- [x] There is also the `ner` backend which sets `self._model` from the `self.train_output` attribute's
   `model_path` value (which with HuggingFace can of course be a Huggingface Hub-hosted model path
   rather than a local file path).
 
-- The `nemo` ASR backend sets it  once, as for `gpt`.
+- [ ] The `nemo` ASR backend sets it  once, as for `gpt`.
 
-- The `tensorflow` backend sets it once but loads weights afterwards if `self.train_output` is set (truthily).
+- [x] The `tensorflow` backend sets it once but loads weights afterwards if `self.train_output` is set (truthily).
 
-- The `simple_text_classifier` backend either sets it from `reset_model` and immediately `fit`s to
+- [x] The `simple_text_classifier` backend either sets it from `reset_model` and immediately `fit`s to
   initialise if `train_output` is falsey, or sets it from the pickle if a local `model_file` is
   passed in `train_output`.
 
-- The `pytorch_transfer_learning` backend loads its classes if `train_output` is passed, and loads weights into it after assigning
+- [x] The `pytorch_transfer_learning` backend loads its classes if `train_output` is passed, and loads weights into it after assigning
   too, otherwise it just initialises it. This is done quite neatly (probably helped by defining the
   model class in the module itself, not relying on importing an external one).
 
-- The `electra` backend checks if a hardcoded path exists then doesn't use the hardcoded path,
-  but it clearly is supposed to. This is quite a Pythonic approach (path checking is similar to try/catch).
+- [x] The `electra` backend checks if a hardcoded path exists then doesn't use the hardcoded path,
+  but it clearly is supposed to. Again, yes you can train the model and use it here.
+
+So to sumarise the training-friendly backend examples and whether they're good templates to build from:
+
+- `bert` pulls in the labels from the label config `info` before resetting the model if training
+  output is not available; if available it `load`s that and gets the labels and [should get] the model from there.
+  - It uses the fact that only `load` (not `reset_model`) sets the `tokenizer`
+    to distinguish whether it's `not_trained` (so as to refuse to `predict` until being trained)
+- `ner` uses the `model_path` from the training output if provided, otherwise just sets labels
+  - I.e. it does the same as the BERT backend, and can't `predict` until trained.
+- `tensorflow` is the odd one out, starting with the same model regardless of `self.train_output`
+  but then loading weights into it if available. This uses Keras not Huggingface, so not applicable.
+- `simple_text_classifier` calls `fit` directly on `self.model` after resetting the model if not
+  trained, otherwise unpickles the model.
+- `pytorch_transfer_learning` calls `load` if training output is available, otherwise instantiates
+  the model directly (not put in a `reset_model` method but same idea). Really it should call
+  `reset_model` in both blocks of that condition.
+- `electra` instantiates the model directly, just changes the path based on whether the model file
+  exists. I'm not a fan of the hardcoded value, but I do like that the attributes are consistent
+  regardless of whether the model was trained already (`self.tokenizer` gets set either way too).
+
+I'd like:
+
+- The attribute assignment simplicity of `electra` (and subsequent ability to `predict` regardless
+  of whether trained or not)
+- The model path handling of `ner`
+- The proper `reset_model`/`load` method handling of `bert` (when fixed as above)
+- The proper assertion checks on `__init__` of `bert`
 
 ### Custom LayoutLMv3 Huggingface object detection backend
 
@@ -768,12 +797,16 @@ it's clear that we actually want some aspects from all 3.
 - **API key handling** is only done properly (in Docker Compose spec) by the SimpleTextClassifier. Electra uses it too in
   `_get_annotated_dataset` but it's a hardcoded module string literal.
 
-- **Training** is done most neatly (i.e. more simply, abstracting the details away) in Electra
+- **Training** is done most neatly (i.e. more simply, abstracting the details away) in Electra, and
+  matches the use of the `Trainer` API in
+  [the LayoutLMv3 tutorial](https://github.com/NielsRogge/Transformers-Tutorials/blob/master/LayoutLMv3/Fine_tune_LayoutLMv3_on_FUNSD_(HuggingFace_Trainer).ipynb)
+  by Niels Rogge (via the _Transformer-Tutorials_ repo).
 
 - **Prediction** is done most neatly in Electra, but I'd still prefer a `TypedDict` for the results to
   make it even cleaner.
 
-- **Bounding box handling** is only done in Detectron2.
+- **Bounding box handling** is only done in Detectron2. The result type will be changed from
+  `choices` to `rectanglelabels`
 
 - **Config assertions** are done in BERT's `__init__` method, and these may be useful to write (they're
   not in Electra).
@@ -787,12 +820,8 @@ it's clear that we actually want some aspects from all 3.
     else defaults to False).
 
 - **The processor** is going to go where the tokenizer goes in Electra (in the `__init__` method)
-  for use in `predict` and `fit`
+  for use in `predict` and `fit`. I don't expect it'll get retrained
 
-- **The model** is also going to go where it goes in Electra (in the `__init__` method) but rather
+- **The model** is going to go where it goes in Electra (in the `__init__` method) but rather
   than instantiating it here from a hardcoded `MODEL_FILE` module-level global variable, it's going
-  to be loaded via the path given by the `load` method
-
-  - Point of confusion: is it possible to load from `self.train_output["model_path"]` rather than
-    the hardcoded variable?
-
+  to be loaded via the path given by the `load` method like in BERT if `train_output` is available.
