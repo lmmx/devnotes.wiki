@@ -1310,6 +1310,30 @@ labels (`torch.LongTensor` of shape `(batch_size,)`, *optional*):
     If `config.num_labels > 1` a classification loss is computed (Cross-Entropy).
 ```
 
+So `num_labels` seems to pass through as a kwarg and bind into the `config`, whereas
+`output_attentions` and `output_hidden_states` are kwargs to the model itself.
+
+The other kwarg, `cache_dir`, is actually in
+[the signature](https://huggingface.co/docs/transformers/main_classes/configuration#transformers.PretrainedConfig.from_pretrained)
+of `from_pretrained`. Since it's only being passed as `None` it's a bit futile to pass at all.
+Likewise `output_attentions` and `output_hidden_states` default to False,
+so including them is just for demonstration.
+
+`num_labels` is listed as one of the arguments used for fine-tuning (which is what we're trying to
+do), so that'd be all that is worth keeping (and I expect even that could be set later).
+
+Importantly: this is why you need to set `self.labels` before calling the `reset_model` method!
+
+Now that the first part is done (setting up an initial model), we're left with the job of adapting
+the `load` method to suit the LayoutLMv3 signature too.
+
+It seems there was a mistake in the BERT example, as the `num_labels` was not passed when loading a
+trained model, and couldn't be because `self.labels` was set after instantiating the model.
+
+`maxlen` and `batch_size` are used in the `predict` method, so I left a note to review them later.
+
+With that, the model initialisation handling is done too.
+
 #### Preannotation prediction and bbox handling
 
 This one's really simple: we just call the model with the inputs. The inputs must be in a specific
