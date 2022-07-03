@@ -13,6 +13,7 @@
 - [Huggingface Transformers backends](#huggingface-transformers-backends)
   - [BERT backend](#bert-backend)
   - [Electra backend](#electra-backend)
+  - [Model loading in all backends](#model-loading-in-all-backends)
   - [Custom LayoutLMv3 Huggingface object detection backend](#custom-layoutlmv3-huggingface-object-detection-backend)
 
 ## Background links
@@ -694,6 +695,70 @@ diff <(grep import examples/bert/bert_classifier.py) <(grep import examples/elec
 
 It also includes a `CustomDataset` class similar to the draft above.
 
+### Model loading in all backends
+
+To step aside and review how each of the models are loaded and what it entails for the resulting
+backend capabilities:
+
+```sh
+grep -r --include \*.py "self.model ="
+```
+⇣
+```
+label_studio_ml/examples/flair/ner_ml_backend.py:            self.model = self.load(self.train_output["base_path"])
+label_studio_ml/examples/huggingface/gpt.py:        self.model = AutoModelForCausalLM.from_pretrained(self.model_name)
+label_studio_ml/examples/mmdetection/mmdetection.py:        self.model = init_detector(config_file, checkpoint_file, device=device)
+label_studio_ml/examples/bert/bert_classifier.py:        self.model = BertForSequenceClassification.from_pretrained(pretrained_model)
+label_studio_ml/examples/nemo/asr.py:        self.model = nemo_asr.models.EncDecCTCModel.from_pretrained(
+label_studio_ml/examples/tensorflow/mobilenet_finetune.py:        self.model = tf.keras.Sequential(
+label_studio_ml/examples/simple_text_classifier/simple_text_classifier.py:                self.model = pickle.load(f)
+label_studio_ml/examples/simple_text_classifier/simple_text_classifier.py:        self.model = make_pipeline(
+label_studio_ml/examples/pytorch_transfer_learning/pytorch_transfer_learning.py:        self.model = models.resnet18(pretrained=True)
+label_studio_ml/examples/pytorch_transfer_learning/pytorch_transfer_learning.py:        self.model = self.model.to(device)
+label_studio_ml/examples/pytorch_transfer_learning/pytorch_transfer_learning.py:            self.model = ImageClassifier(len(self.classes), freeze_extractor)
+label_studio_ml/examples/pytorch_transfer_learning/pytorch_transfer_learning.py:            self.model = ImageClassifier(len(self.classes), freeze_extractor)
+label_studio_ml/examples/pytorch_transfer_learning/pytorch_transfer_learning.py:        self.model = ImageClassifier(len(self.classes), self.freeze_extractor)
+label_studio_ml/examples/electra/electra.py:            self.model = ElectraForSequenceClassification.from_pretrained("my_model")
+label_studio_ml/examples/electra/electra.py:            self.model = ElectraForSequenceClassification.from_pretrained(
+```
+
+- The `flair` backend assigns `self.model` in the `__init__` method in a conditional block checking
+  `self.train_output` (which gets set in the base class `__init__`) and if the check fails it just
+  **doesn't load a model** (doesn't even assign `None` to the attribute! Dicey).
+  - The model is always loaded from a local path with filename `best_model.pt`
+
+- The `gpt` backend doesn't do any check, and the model gets assigned as `self.model_name`, so it
+  can't be trained (so it isn't usable in active learning retraining workflows).
+
+- The `mmdetection` backend sets it once, as for `gpt`.
+
+- The `bert` backend sets it from `pretrained_model` in a `load` method. Unless I'm mistaken,
+  there's a bug where `reset_model` is a no-op. The model it returns isn't assigned
+  to `self.model` (as the `simple_text_classifier` sklearn backend did). In fact the only other
+  example with a `reset_model` method is the `pytorch_transfer_learning` backend, and indeed
+  it binds `self.model` too.
+
+- The `mmdetection` backend sets it once, as for `gpt`.
+
+- There is also the `ner` backend which sets `self._model` from the `self.train_output` attribute's
+  `model_path` value (which with HuggingFace can of course be a Huggingface Hub-hosted model path
+  rather than a local file path).
+
+- The `nemo` ASR backend sets it  once, as for `gpt`.
+
+- The `tensorflow` backend sets it once but loads weights afterwards if `self.train_output` is set (truthily).
+
+- The `simple_text_classifier` backend either sets it from `reset_model` and immediately `fit`s to
+  initialise if `train_output` is falsey, or sets it from the pickle if a local `model_file` is
+  passed in `train_output`.
+
+- The `pytorch_transfer_learning` backend loads its classes if `train_output` is passed, and loads weights into it after assigning
+  too, otherwise it just initialises it. This is done quite neatly (probably helped by defining the
+  model class in the module itself, not relying on importing an external one).
+
+- The `electra` backend checks if a hardcoded path exists then doesn't use the hardcoded path,
+  but it clearly is supposed to. This is quite a Pythonic approach (path checking is similar to try/catch).
+
 ### Custom LayoutLMv3 Huggingface object detection backend
 
 So having reviewed these 3 (SimpleTextClassifier, BERT, and Electra),
@@ -720,3 +785,14 @@ it's clear that we actually want some aspects from all 3.
     False (i.e. if not using model parallelism, which
     [is set via `SM_HP_MP_PARAMETERS` env.  var.](https://github.com/huggingface/transformers/blob/49c8c67fb815a277405f84dea4a66353e19fb347/src/transformers/utils/import_utils.py#L549-L558)
     else defaults to False).
+
+- **The processor** is going to go where the tokenizer goes in Electra (in the `__init__` method)
+  for use in `predict` and `fit`
+
+- **The model** is also going to go where it goes in Electra (in the `__init__` method) but rather
+  than instantiating it here from a hardcoded `MODEL_FILE` module-level global variable, it's going
+  to be loaded via the path given by the `load` method
+
+  - Point of confusion: is it possible to load from `self.train_output["model_path"]` rather than
+    the hardcoded variable?
+
