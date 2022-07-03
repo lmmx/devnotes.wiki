@@ -827,6 +827,18 @@ it's clear that we actually want to mix and match aspects of code from various s
   than instantiating it here from a hardcoded `MODEL_FILE` module-level global variable, it's going
   to be loaded via the path given by the `load` method like in BERT if `train_output` is available.
 
+At the risk of overemphasising, let's turn that inside out so it's in terms of what we want from
+each source:
+
+- BERT: `reset_model`/`load` pattern
+- Electra: simple attribute assignment in `__init__` (permitting use of `predict` even if no
+  `train_output`); prediction with `Trainer` API; `_get_annotated_dataset`
+- Simple Text Classifier: API key handling in Docker Compose spec and `_get_annotated_dataset`
+- Detectron2: bbox handling
+- Niels Rogge's _Transformer-Tutorials_ LayoutLMv3 notebook: `Trainer` API usage; custom `Dataset`
+  (from issue #123)
+- NER tagger: `model_path` handling
+
 ### Backend rewriting recipe
 
 Since this is quite an ambitious rewrite (with at least 4 different sources in the
@@ -835,3 +847,5 @@ examples here, plus likely reusing some of Niels Rogge's code for
 and [training with the `Trainer` API](https://github.com/NielsRogge/Transformers-Tutorials/blob/master/LayoutLMv3/Fine_tune_LayoutLMv3_on_FUNSD_(HuggingFace_Trainer).ipynb)),
 I'll want to take a principled approach, and record what I do, with version control so I can roll
 back (or at least review) any mistakes.
+
+The base template is 
