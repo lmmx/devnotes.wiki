@@ -10,6 +10,7 @@
   - [Testing the service](#testing-the-service)
 - [Backend specification](#backend-specification)
 - [Detectron2 example](#detectron2-example)
+- [MMDetection example](#mmdetection-example)
 - [HuggingFace Transformers backends](#huggingface-transformers-backends)
   - [BERT backend](#bert-backend)
   - [Electra backend](#electra-backend)
@@ -185,7 +186,7 @@ then defines the `SimpleTextClassifier` class which subclasses `LabelStudioMLBas
     - The base class's `__init__` signature is `self, label_config=None, train_output=None, **kwargs`.
       My understanding here is that the Flask app sends a POST request that includes the config of the project,
       among which is the labelling config set up in the UI, and that if this isn't text classification then initialising this backend will fail.
-  - checks that the config's `type` (now in `self.info`) value is "Choices" (i.e. it's for classification)
+  - checks that the config's `type` (now in `self.info`) value is "Choices" (i.e. it's for classification).
   - checks that the config's `to_name` and `inputs` are length 1 (i.e. the model has just 1 input), and that the type of the input is "Text"
   - sets `self.to_name` from the config's `to_name`
   - sets `self.value` from the config's first and only `inputs` value
@@ -350,6 +351,9 @@ _Detectron2_, a well-known semantic segmentation model (which is closer to objec
 bboxes, but I expect will be outputting pixel-level masks).
 
 **Edit**: in fact it is giving bboxes: in the code excerpt below, result type is "rectanglelabels".
+
+**Edit 2**: it turned out I overlooked one right under my nose: `mmdetection` contains an object
+detection example in this repo!
 
 After some further digging, this turned out to be one of the
 [LayoutParser](https://github.com/Layout-Parser/layout-parser)
@@ -527,6 +531,88 @@ which instantiates a module-wide 'registry' of architectures which get recorded 
 ([see search results here](https://github.com/facebookresearch/detectron2/search?q=META_ARCH_REGISTRY)).
 
 The block "type" is passed as the label of predicted classes list (`pred_classes.tolist()`).
+
+## MMDetection example
+
+I missed the [OpenMMLab _MMDetection_ toolbox](https://github.com/open-mmlab/mmdetection) example
+backend at first, perhaps because it has such a simple class structure: it only has `__init__` and
+`predict` methods (as well as a `_get_image_url` helper method). It's not trainable through the
+Label Studio interface, you just load trained checkpoints from file.
+
+This one's a bit unusual: it's the only one I've seen here that asks to specify device in the class
+`__init__` signature (defaulting to `"cpu"`).
+
+It also loads labels from a file (the other backends populate their `labels` attribute
+from the `labels` value in the `info` attribute that comes from the `parsed_label_config` dict's value). 
+
+Instead, the `parsed_label_config` dict's first value is assigned to `schema` which looks like it's
+also a `dict`, with yet more dicts nested inside... (Type annotations would be valuable here!)
+
+```py
+(
+    self.from_name,
+    self.to_name,
+    self.value,
+    self.labels_in_config,
+) = get_single_tag_keys(self.parsed_label_config, "RectangleLabels", "Image")
+schema = list(self.parsed_label_config.values())[0]
+self.labels_in_config = set(self.labels_in_config)
+
+# Collect label maps from `predicted_values="airplane,car"` attribute
+# in <Label> tag
+self.labels_attrs = schema.get("labels_attrs")
+if self.labels_attrs:
+    for label_name, label_attrs in self.labels_attrs.items():
+        for predicted_value in label_attrs.get("predicted_values", "").split(
+            ","
+        ):
+            self.label_map[predicted_value] = label_name
+```
+
+That `get_single_tag_keys` function is from the `label_studio_ml.utils` module:
+
+```py
+def get_single_tag_keys(parsed_label_config, control_type, object_type):
+    """
+    Gets parsed label config, and returns data keys related to the single
+    control tag and the single object tag schema
+    (e.g. one "Choices" with one "Text")
+
+    :param parsed_label_config: parsed label config returned by
+                                "label_studio.misc.parse_config" function
+    :param control_type: control tag str as it written in label config
+                         (e.g. 'Choices')
+    :param object_type: object tag str as it written in label config
+                        (e.g. 'Text')
+    :return: 3 string keys and 1 array of string labels:
+             (from_name, to_name, value, labels)
+    """
+    assert len(parsed_label_config) == 1
+    from_name, info = list(parsed_label_config.items())[0]
+    assert info["type"] == control_type, (
+        'Label config has control tag "<'
+        + info["type"]
+        + '>" but "<'
+        + control_type
+        + '>" is expected for this model.'
+    )  # noqa
+
+    assert len(info["to_name"]) == 1
+    assert len(info["inputs"]) == 1
+    assert info["inputs"][0]["type"] == object_type
+    to_name = info["to_name"][0]
+    value = info["inputs"][0]["value"]
+    return from_name, to_name, value, info["labels"]
+```
+
+As well as a 'getter', this is a helper validating the `parsed_label_config`!
+
+The `control_type` appears to be more like the "type of task label"
+(so classification task has example "Choices" type of task label)
+which is "RectangleLabels" here because the labels are bboxes,
+and the `object_type` is more like the "modality type of the task"
+(so a text classifier has example "Text" type of modality)
+which is "Image" here because the objects are detected in images.
 
 ## HuggingFace Transformers backends
 
@@ -805,7 +891,7 @@ I'd like:
 
 ## Custom LayoutLMv3 object detection backend
 
-So having found honed in on these 4 (SimpleTextClassifier, BERT, Electra, and the NER tagger),
+So having found honed in on these 5 (SimpleTextClassifier, BERT, Electra, the NER tagger, and MMDetection),
 as well as the partial Detectron2 example,
 it's clear that we actually want to mix and match aspects of code from various sources.
 
@@ -820,7 +906,7 @@ it's clear that we actually want to mix and match aspects of code from various s
 - [ ] **Prediction** is done most neatly in Electra, but I'd still prefer a `TypedDict` for the results to
   make it even cleaner.
 
-- [ ] **Bounding box handling** is only done in Detectron2. The result type will be changed from
+- [ ] **Bounding box handling** is done in Detectron2 and MMDetection. The result type will be changed from
   `choices` to `rectanglelabels`
 
 - [ ] **Config assertions** are done in BERT's `__init__` method, and these may be useful to write (they're
@@ -856,7 +942,7 @@ each source:
   `train_output`); prediction with `Trainer` API (with automatic GPU device handling); `_get_annotated_dataset` 
 - Simple Text Classifier: API key handling in Docker Compose spec and `_get_annotated_dataset`;
   method-level defaults in `reset_model` (not hardcoded in `__init__`'s call to that method)
-- Detectron2: bbox handling
+- Detectron2 and MMDetection: bbox handling
 - Niels Rogge's _Transformer-Tutorials_ LayoutLMv3 notebook: `Trainer` API usage; custom `Dataset`
   (from issue #123)
 - NER tagger: `model_path` handling
@@ -993,7 +1079,28 @@ and with that we should have enabled webhook-triggered training with the Docker 
 BERT had some confident assertions that demonstrate data validation on the input config, so that we
 can't accidentally use this backend with the wrong task type (or something like that).
 
-(TODO)
+The obvious question here is: what are we going to check? What are we expecting?
+Well, we can't just reuse the BERT code as we are not expecting to classify `choices` but rather
+to have labelled bounding boxes or `rectanglelabels` as they're known.
+
+Here are the checks the BERT classifier does:
+
+```py
+        # then collect all keys from config which will be used to extract data from task and to form prediction
+        # Parsed label config contains only one output of <Choices> type
+        assert len(self.parsed_label_config) == 1
+        self.from_name, self.info = list(self.parsed_label_config.items())[0]
+        assert self.info["type"] == "Choices"
+
+        # the model has only one textual input
+        assert len(self.info["to_name"]) == 1
+        assert len(self.info["inputs"]) == 1
+        assert self.info["inputs"][0]["type"] == "Text"
+        self.to_name = self.info["to_name"][0]
+        self.value = self.info["inputs"][0]["value"]
+```
+
+We aren't using outputs of `Choices` type, but `RectangleLabels` (recall this is known as the `control_type`).
 
 #### Processor instantiation
 
