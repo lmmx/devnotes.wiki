@@ -1189,6 +1189,10 @@ class LayoutLMv3Classifier(LabelStudioMLBase):
 > source code and its
 > [tests](https://github.com/huggingface/transformers/blob/main/tests/models/layoutlmv3/test_modeling_layoutlmv3.py)
 
+There are two options for the model class: `LayoutLMv3ForSequenceClassification` and `LayoutLMv3ForTokenClassification`.
+The 'sequence' is a document (e.g. if you wanted to distinguish different types of document),
+and the 'token' is a part of a document (I want to annotate and classify parts of documents so I chose this).
+
 We instantiate our model in two different ways: either with `reset_model` or with `load` (if we have
 `train_output`).
 
@@ -1201,7 +1205,112 @@ What I did initially was to simplify the Electra model initialisation into two l
 
 > At this point I committed my changes in case I messed the next step up
 
-However as already established, this conditional block should actually be ... 
+However as already established, this conditional block should actually be as in
+`simple_text_classifier` and `bert`.
+
+This part of the code had hardcoded `device="cpu"`, so I replaced that with a module-level global
+
+```py
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+```
+
+This left me with the outline of the new model, but still with the BERT kwargs.
+I added more type annotations, made the `reset_model` take no arguments and return nothing,
+and annotated `load` as returning nothing too.
+
+```py
+        if not self.train_output:
+            self.labels = self.info["labels"]
+            self.reset_model()
+            load_repr = "Initialised with"
+        else:
+            self.load(self.train_output)
+            load_repr = f"Loaded from train output with"
+        logger.info(f"{load_repr} {self.from_name=}, {self.to_name=}, {self.labels=!s}")
+        
+    def reset_model(self) -> None:
+        # THESE KWARGS HAVE NOT BEEN CHANGED FROM BERT ! TODO
+        model_kwargs = dict(
+            num_labels=len(self.labels),
+            output_attentions=False,
+            output_hidden_states=False,
+            cache_dir=None,
+        )   
+        model = self.hf_model_cls.from_pretrained(
+            self.hf_hub_name,
+            **model_kwargs
+        )   
+        model.to(DEVICE)
+        self.model = model
+        return
+        
+    def load(self, train_output) -> None:
+        pretrained_model = train_output["model_path"]
+        self.model = self.hf_model_cls.from_pretrained(pretrained_model)
+        self.model.to(DEVICE)
+        self.model.eval()
+        self.batch_size = train_output["batch_size"]
+        self.labels = train_output["labels"]
+        self.maxlen = train_output["maxlen"]
+```
+
+Now getting the arguments to the model class looks tricky: if we review the BERT signature which we
+are adapting:
+
+```man
+class BertForSequenceClassification(BertPreTrainedModel)
+ |      Args:
+ |          input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`):
+ |              Indices of input sequence tokens in the vocabulary.
+ |      
+ |              Indices can be obtained using [`BertTokenizer`]. See [`PreTrainedTokenizer.encode`] and
+ |              [`PreTrainedTokenizer.__call__`] for details.
+ |      
+ |              [What are input IDs?](../glossary#input-ids)
+ |          attention_mask (`torch.FloatTensor` of shape `(batch_size, sequence_length)`, *optional*):
+ |              Mask to avoid performing attention on padding token indices. Mask values selected in `[0, 1]`:
+ |      
+ |              - 1 for tokens that are **not masked**,
+ |              - 0 for tokens that are **masked**.
+ |      
+ |              [What are attention masks?](../glossary#attention-mask)
+ |          token_type_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*):
+ |              Segment token indices to indicate first and second portions of the inputs. Indices are selected in `[0,
+ |              1]`:
+ |      
+ |              - 0 corresponds to a *sentence A* token,
+ |              - 1 corresponds to a *sentence B* token.
+ |      
+ |              [What are token type IDs?](../glossary#token-type-ids)
+ |          position_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`, *optional*):
+ |              Indices of positions of each input sequence tokens in the position embeddings. Selected in the range `[0,
+ |              config.max_position_embeddings - 1]`.
+ |      
+ |              [What are position IDs?](../glossary#position-ids)
+ |          head_mask (`torch.FloatTensor` of shape `(num_heads,)` or `(num_layers, num_heads)`, *optional*):
+ |              Mask to nullify selected heads of the self-attention modules. Mask values selected in `[0, 1]`:
+ |      
+ |              - 1 indicates the head is **not masked**,
+ |              - 0 indicates the head is **masked**.
+ |      
+ |          inputs_embeds (`torch.FloatTensor` of shape `(batch_size, sequence_length, hidden_size)`, *optional*):
+ |              Optionally, instead of passing `input_ids` you can choose to directly pass an embedded representation. This
+ |              is useful if you want more control over how to convert `input_ids` indices into associated vectors than the
+ |              model's internal embedding lookup matrix.
+ |          output_attentions (`bool`, *optional*):
+ |              Whether or not to return the attentions tensors of all attention layers. See `attentions` under returned
+ |              tensors for more detail.
+ |          output_hidden_states (`bool`, *optional*):
+ |              Whether or not to return the hidden states of all layers. See `hidden_states` under returned tensors for
+ |              more detail.
+ |          return_dict (`bool`, *optional*):
+ |              Whether or not to return a [`~utils.ModelOutput`] instead of a plain tuple.
+ |      
+ |          labels (`torch.LongTensor` of shape `(batch_size,)`, *optional*):
+ |              Labels for computing the sequence classification/regression loss. Indices should be in `[0, ...,
+ |              config.num_labels - 1]`. If `config.num_labels == 1` a regression loss is computed (Mean-Square loss), If
+ |              `config.num_labels > 1` a classification loss is computed (Cross-Entropy).
+```
 
 #### Preannotation prediction and bbox handling
 
