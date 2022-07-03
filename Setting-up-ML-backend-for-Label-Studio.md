@@ -1008,6 +1008,13 @@ sed -i 's/from electra import ElectraTextClassifier/from layoutlmv3 import Layou
 sed -i 's/ElectraTextClassifier/LayoutLMv3Classifier/g' _wsgi.py
 ```
 
+Before we start adapting the model class, we should really ensure that class is renamed
+too (so far it's just renamed in the server module).
+
+```sh
+sed -i 's/ElectraTextClassifier/LayoutLMv3Classifier/g' layoutlmv3.py
+```
+
 #### Modifying the Compose spec and API key usage
 
 A major feature that is missing from Electra is that it doesn't handle the API key from an
@@ -1057,7 +1064,7 @@ to use the same 'best practice' method of `simple_text_classifier` (missing exce
 ```diff
 --- a/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
 +++ b/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
-@@ -142,6 +142,11 @@ class ElectraTextClassifier(LabelStudioMLBase):
+@@ -142,6 +142,11 @@ class LayoutLMv3Classifier(LabelStudioMLBase):
          response = requests.get(
              download_url, headers={"Authorization": f"Token {API_KEY}"}
          )
@@ -1102,19 +1109,89 @@ Here are the checks the BERT classifier does:
 
 We aren't using outputs of `Choices` type, but `RectangleLabels` (recall this is known as the `control_type`).
 
+If you review the code above from the `get_single_tag_keys` helper function in
+`label_studio_ml.utils`, it is in fact the exact same check. So we can just call that and have a
+much more concise (thus more maintainable) model class `__init__`.
+
+So in fact, we really want to copy the `mmdetection` backend's routine here.
+
+```diff
+diff --git a/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
+b/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
+index 0e7e5bb..2ddbfdb 100644
+--- a/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
++++ b/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
+@@ -25,13 +25,17 @@ MODEL_FILE = "my_model"
+ 
+ 
+ class LayoutLMv3Classifier(LabelStudioMLBase):
++    control_type: str = "RectangleLabels"
++    object_type: str = "Image"
++
+     def __init__(self, **kwargs):
+         super(LayoutLMv3Classifier, self).__init__(**kwargs)
+         try:
+-            self.from_name, self.info = list(self.parsed_label_config.items())[0]
+-            self.to_name = self.info["to_name"][0]
+-            self.value = self.info["inputs"][0]["value"]
+-            self.labels = sorted(self.info["labels"])
++            self.from_name, self.to_name, self.value, self.labels = get_single_tag_keys(
++                self.parsed_label_config,
++                control_type=self.control_type,
++                object_type=self.object_type,
++            )
+         except BaseException:
+             print("Couldn't load label config")
+```
+
+While we're at it, we may as well set some class attributes and type annotate to make it clearer.
+
+These print statements are annoyingly amateur though: I then swapped them all for `logger.error` calls.
+
+Next I removed some code repetition and made `load_config` only take the `self` argument.
+
+With that, the config step was all done, and tucked away neatly into a `load_confi` method.
+
 #### Processor instantiation
 
 We create the `processor` just once, as Electra did for its `tokenizer` (so we just need to adapt
 this tokenizer to be a processor).
 
-(TODO)
+To make it neater, I made the processor name a class attribute, and the processor class as another.
+
+I swapped the Electra tokenizer import for `LayoutLMv3Processor` and was now halfway done
+migrating it from Electra to LayoutLMv3:
+
+```py
+class LayoutLMv3Classifier(LabelStudioMLBase):
+    control_type: str = "RectangleLabels"
+    object_type: str = "Image"
+    hf_model_name: str = "google/electra-small-discriminator"
+    hf_processor_name: str = "microsoft/layoutlmv3-base"
+    hf_model_class: type = ElectraForSequenceClassification
+    hf_processor_class: type = LayoutLMv3Processor
+    
+    def __init__(self, **kwargs):
+        super(LayoutLMv3Classifier, self).__init__(**kwargs)
+        self.load_config()
+        self.processor = self.tokenizer_class.from_pretrained(self.hf_processor_name)
+```
 
 #### Model initialisation
 
 We instantiate model in two different ways: either with `reset_model` or with `load` (if we have
 `train_output`).
 
-(TODO)
+What I did initially was to simplify the Electra model initialisation into two lines:
+
+```py
+        model_name = MODEL_FILE if Path(MODEL_FILE).exists() else self.hf_model_name
+        self.model = self.hf_model_class.from_pretrained(model_name)
+```
+
+> At this point I committed my changes in case I messed the next step up
+
+
 
 #### Preannotation prediction and bbox handling
 
