@@ -884,6 +884,8 @@ back (or at least review) any mistakes.
   - **Training**, which will give us a retrainable (fine-tuneable) model which will learn from the
     annotation labels we provide in Label Studio
 
+Our recipe is therefore:
+
 0. **GPU handling**
 1. **API key handling**
 2. **Config assertions**
