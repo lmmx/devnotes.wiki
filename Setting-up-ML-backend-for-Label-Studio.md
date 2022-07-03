@@ -876,7 +876,7 @@ and that's only in Electra (Niels Rogge's `Trainer` API example is not a Label S
 
 At the risk of bikeshedding I'm going to just go with that impulse...
 
-### Adapting the WSGI server module
+#### Adapting the WSGI server module
 
 1. Copy the directory and rename to `layoutlmv3`
 2. Rename the model module to `layoutlmv3.py`
