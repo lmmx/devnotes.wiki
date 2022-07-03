@@ -804,24 +804,24 @@ So having found honed in on these 4 (SimpleTextClassifier, BERT, Electra, and th
 as well as the partial Detectron2 example,
 it's clear that we actually want to mix and match aspects of code from various sources.
 
-- **API key handling** is only done properly (in Docker Compose spec) by the SimpleTextClassifier. Electra uses it too in
+- [x] **API key handling** is only done properly (in Docker Compose spec) by the SimpleTextClassifier. Electra uses it too in
   `_get_annotated_dataset` but it's a hardcoded module string literal.
 
-- **Training** is done most neatly (i.e. more simply, abstracting the details away) in Electra, and
+- [ ] **Training** is done most neatly (i.e. more simply, abstracting the details away) in Electra, and
   matches the use of the `Trainer` API in
   [the LayoutLMv3 tutorial](https://github.com/NielsRogge/Transformers-Tutorials/blob/master/LayoutLMv3/Fine_tune_LayoutLMv3_on_FUNSD_(HuggingFace_Trainer).ipynb)
   by Niels Rogge (via the _Transformer-Tutorials_ repo).
 
-- **Prediction** is done most neatly in Electra, but I'd still prefer a `TypedDict` for the results to
+- [ ] **Prediction** is done most neatly in Electra, but I'd still prefer a `TypedDict` for the results to
   make it even cleaner.
 
-- **Bounding box handling** is only done in Detectron2. The result type will be changed from
+- [ ] **Bounding box handling** is only done in Detectron2. The result type will be changed from
   `choices` to `rectanglelabels`
 
-- **Config assertions** are done in BERT's `__init__` method, and these may be useful to write (they're
+- [ ] **Config assertions** are done in BERT's `__init__` method, and these may be useful to write (they're
   not in Electra).
 
-- **GPU handling** is only done explicitly in BERT, but I expect the Trainer class handles that in
+- [ ] **GPU handling** is only done explicitly in BERT, but I expect the Trainer class handles that in
   Electra. This is handled through the `place_model_on_device` property of
   [the `TrainingArguments` class](https://github.com/huggingface/transformers/blob/main/src/transformers/training_args.py),
   - ...which is True if `transformers.utils.import_utils.py`'s `is_sagemaker_mp_enabled()` evaluates to
@@ -829,12 +829,12 @@ it's clear that we actually want to mix and match aspects of code from various s
     [is set via `SM_HP_MP_PARAMETERS` env.  var.](https://github.com/huggingface/transformers/blob/49c8c67fb815a277405f84dea4a66353e19fb347/src/transformers/utils/import_utils.py#L549-L558)
     else defaults to False).
 
-- **The processor** is going to go where the tokenizer goes in Electra (in the `__init__` method)
+- [ ] **The processor** is going to go where the tokenizer goes in Electra (in the `__init__` method)
   for use in `predict` and `fit`. Even though it's said to be 'pretrained', it doesn't get retrained
   so we don't need to load it, so it doesn't need to be conditional on there being `train_output`
   (see [discussion](https://github.com/huggingface/transformers/issues/2691)).
 
-- **The model** is going to go where it goes in Electra (in the `__init__` method) but rather
+- [ ] **The model** is going to go where it goes in Electra (in the `__init__` method) but rather
   than instantiating it here from a hardcoded `MODEL_FILE` module-level global variable, it's going
   to be loaded via the path given by the `load` method like in BERT if `train_output` is available,
   otherwise from `reset_model`.  This condition will look more like BERT but without moving
@@ -934,3 +934,26 @@ The model module `layoutlmv3.py` now needs to use those environment variables li
 -HOSTNAME = "https://app.heartex.com/"
 -API_KEY = ""
 ```
+
+Finally we also need to modify the `_get_annotated_dataset` method (which Electra had)
+to use the same 'best practice' method of `simple_text_classifier` (missing exception handling):
+
+```diff
+--- a/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
++++ b/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
+@@ -142,6 +142,11 @@ class ElectraTextClassifier(LabelStudioMLBase):
+         response = requests.get(
+             download_url, headers={"Authorization": f"Token {API_KEY}"}
+         )
++        if response.status_code != 200:
++            raise Exception(
++                f"Can't load task data using {download_url}, "
++                f"response status_code = {response.status_code}"
++            )
+         return json.loads(response.content)
+```
+
+and with that we should have enabled webhook-triggered training with the Docker Compose-specified API key.
+
+> The only reason you might not want to do this is if the error would crash your annotation session,
+> but I'd expect it to fail early, before you'd done any annotation, so not losing any work.
