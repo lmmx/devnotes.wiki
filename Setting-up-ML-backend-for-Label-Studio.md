@@ -901,10 +901,10 @@ and then using it in `layoutlmv3.py` the same way the `simple_text_classifier.py
 
 Just copy the variables in the `environment` section of the YAML (I just did this in a text editor)
 
-```yml
-      - LABEL_STUDIO_ML_BACKEND_V2=true
-      - LABEL_STUDIO_HOSTNAME=http://localhost:8000
-      - LABEL_STUDIO_API_KEY=d6f8a2622d39e9d89ff0dfef1a80ad877f4ee9e3
+```diff
++      - LABEL_STUDIO_ML_BACKEND_V2=true
++      - LABEL_STUDIO_HOSTNAME=http://localhost:8000
++      - LABEL_STUDIO_API_KEY=d6f8a2622d39e9d89ff0dfef1a80ad877f4ee9e3
 ```
 
 Since it's all local, I imagine you could change that key to be whatever you wanted instead? (TBC)
@@ -918,10 +918,7 @@ b/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
 index 40a6a29..61f1971 100644
 --- a/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
 +++ b/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
-@@ -12,9 +12,15 @@ from transformers import (
- )
- 
- from label_studio_ml.model import LabelStudioMLBase
+@@ -12,9 +12,15 @@
 +from label_studio_ml.utils import DATA_UNDEFINED_NAME, get_env
 +
 +HOSTNAME = get_env("HOSTNAME", "http://localhost:8080")
@@ -933,5 +930,4 @@ index 40a6a29..61f1971 100644
  
 -HOSTNAME = "https://app.heartex.com/"
 -API_KEY = ""
- MODEL_FILE = "my_model"
 ```
