@@ -15,7 +15,7 @@
   - [Electra backend](#electra-backend)
   - [Model loading in all backends](#model-loading-in-all-backends)
 - [Custom LayoutLMv3 object detection backend](#custom-layoutlmv3-object-detection-backend)
-  - [Model rewriting recipe](#model-rewriting-recipe)
+  - [Backend rewriting recipe](#backend-rewriting-recipe)
 
 ## Background links
 
@@ -827,7 +827,7 @@ it's clear that we actually want to mix and match aspects of code from various s
   than instantiating it here from a hardcoded `MODEL_FILE` module-level global variable, it's going
   to be loaded via the path given by the `load` method like in BERT if `train_output` is available.
 
-### Module rewriting recipe
+### Backend rewriting recipe
 
 Since this is quite an ambitious rewrite (with at least 4 different sources in the
 examples here, plus likely reusing some of Niels Rogge's code for
