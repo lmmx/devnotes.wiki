@@ -713,7 +713,7 @@ it's clear that we actually want some aspects from all 3.
 - **Config assertions** are done in BERT's `__init__` method, and these may be useful to write (they're
   not in Electra).
 
-- (**GPU**) handling is only done explicitly in BERT, but I expect the Trainer class handles that in
+- **GPU handling** is only done explicitly in BERT, but I expect the Trainer class handles that in
   Electra. This is handled through the `place_model_on_device` property of
   [the `TrainingArguments` class](https://github.com/huggingface/transformers/blob/main/src/transformers/training_args.py),
   - ...which is True if `transformers.utils.import_utils.py`'s `is_sagemaker_mp_enabled()` evaluates to
