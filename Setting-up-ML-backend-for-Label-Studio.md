@@ -19,6 +19,11 @@
     - [Choosing a template](#choosing-a-template)
     - [Adapting the WSGI server module](#adapting-the-wsgi-server-module)
     - [Modifying the Compose spec and API key usage](#modifying-the-compose-spec-and-api-key-usage)
+    - [Config checks](#config-checks)
+    - [Processor instantiation](#processor-instantiation)
+    - [Model initialisation](#model-initialisation)
+    - [Preannotation prediction and bbox handling](#preannotation-prediction-and-bbox-handling)
+    - [Training for in-the-loop fine-tuning](#training-for-in-the-loop-fine-tuning)
 
 ## Background links
 
@@ -865,6 +870,29 @@ and [training with the `Trainer` API](https://github.com/NielsRogge/Transformers
 I'll want to take a principled approach, and record what I do, with version control so I can roll
 back (or at least review) any mistakes.
 
+- The first step is to begin adapting the most relevant template (Electra), which will achieve
+  **GPU handling** (which we get 'for free' with the `Trainer` API)
+  and immediately check one of our features off the to-do list.
+- Then we should start modifying the model itself. The first 'easy win' is **API key usage**.
+- Next, we should move onto the model class `__init__` method, and tackle some real wins:
+  - Adapting the signature to be relevant to the `LayoutLMv3` model's args/kwargs.
+  - The **config assertions** (just guess if unsure, we can fix if they fail)
+  - The **processor** instantiation (another easy win)
+  - The **model** instantiation within a `train_output` conditional block.
+- That just leaves:
+  - **Prediction** (of which **bbox handling** is a component), which will give us preannotation
+  - **Training**, which will give us a retrainable (fine-tuneable) model which will learn from the
+    annotation labels we provide in Label Studio
+
+0. **GPU handling**
+1. **API key handling**
+2. **Config assertions**
+3. **Processor**
+4. **Model**
+5. **Prediction**
+6. **Bbox handling**
+7. **Training**
+
 #### Choosing a template
 
 The first question is obviously: where to start? I.e. which template to begin adapting from?
@@ -957,3 +985,35 @@ and with that we should have enabled webhook-triggered training with the Docker 
 
 > The only reason you might not want to do this is if the error would crash your annotation session,
 > but I'd expect it to fail early, before you'd done any annotation, so not losing any work.
+
+#### Config checks
+
+BERT had some confident assertions that demonstrate data validation on the input config, so that we
+can't accidentally use this backend with the wrong task type (or something like that).
+
+(TODO)
+
+#### Processor instantiation
+
+We create the `processor` just once, as Electra did for its `tokenizer` (so we just need to adapt
+this tokenizer to be a processor).
+
+(TODO)
+
+#### Model initialisation
+
+We instantiate model in two different ways: either with `reset_model` or with `load` (if we have
+`train_output`).
+
+(TODO)
+
+#### Preannotation prediction and bbox handling
+
+This one's really simple: we just call the model with the inputs. The inputs must be in a specific
+format though, and we need to handle the bounding box rectangles properly.
+
+#### Training for in-the-loop fine-tuning
+
+This one's really simple: we just call `Trainer.train()`
+
+(TODO)
