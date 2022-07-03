@@ -14,7 +14,7 @@
   - [BERT backend](#bert-backend)
   - [Electra backend](#electra-backend)
   - [Model loading in all backends](#model-loading-in-all-backends)
-  - [Custom LayoutLMv3 object detection backend](#custom-layoutlmv3-huggingface-object-detection-backend)
+- [Custom LayoutLMv3 object detection backend](#custom-layoutlmv3-huggingface-object-detection-backend)
 
 ## Background links
 
@@ -788,11 +788,11 @@ I'd like:
 - The proper `reset_model`/`load` method handling of `bert` (when fixed as above)
 - The proper assertion checks on `__init__` of `bert`
 
-### Custom LayoutLMv3 object detection backend
+## Custom LayoutLMv3 object detection backend
 
-So having reviewed these 3 (SimpleTextClassifier, BERT, and Electra),
+So having found honed in on these 4 (SimpleTextClassifier, BERT, Electra, and the NER tagger),
 as well as the partial Detectron2 example,
-it's clear that we actually want some aspects from all 3.
+it's clear that we actually want to mix and match aspects of code from various sources.
 
 - **API key handling** is only done properly (in Docker Compose spec) by the SimpleTextClassifier. Electra uses it too in
   `_get_annotated_dataset` but it's a hardcoded module string literal.
@@ -825,3 +825,12 @@ it's clear that we actually want some aspects from all 3.
 - **The model** is going to go where it goes in Electra (in the `__init__` method) but rather
   than instantiating it here from a hardcoded `MODEL_FILE` module-level global variable, it's going
   to be loaded via the path given by the `load` method like in BERT if `train_output` is available.
+
+### Module rewriting recipe
+
+Since this is quite an ambitious rewrite (with at least 4 different sources in the
+examples here, plus likely reusing some of Niels Rogge's code for
+[datasets](https://github.com/NielsRogge/Transformers-Tutorials/issues/123)
+and [training with the `Trainer` API](https://github.com/NielsRogge/Transformers-Tutorials/blob/master/LayoutLMv3/Fine_tune_LayoutLMv3_on_FUNSD_(HuggingFace_Trainer).ipynb)),
+I'll want to take a principled approach, and record what I do, with version control so I can roll
+back (or at least review) any mistakes.
