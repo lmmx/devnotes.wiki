@@ -700,20 +700,20 @@ So having reviewed these 3 (SimpleTextClassifier, BERT, and Electra),
 as well as the partial Detectron2 example,
 it's clear that we actually want some aspects from all 3.
 
-- API key handling is only done properly (in Docker Compose spec) by the SimpleTextClassifier. Electra uses it too in
+- **API key handling** is only done properly (in Docker Compose spec) by the SimpleTextClassifier. Electra uses it too in
   `_get_annotated_dataset` but it's a hardcoded module string literal.
 
-- Training is done most neatly (i.e. more simply, abstracting the details away) in Electra
+- **Training** is done most neatly (i.e. more simply, abstracting the details away) in Electra
 
-- Prediction is done most neatly in Electra, but I'd still prefer a `TypedDict` for the results to
+- **Prediction** is done most neatly in Electra, but I'd still prefer a `TypedDict` for the results to
   make it even cleaner.
 
-- Bounding box handling is only done in Detectron2.
+- **Bounding box handling** is only done in Detectron2.
 
-- More assertions are done in BERT's `__init__` method, and these may be useful to write (they're
+- **Config assertions** are done in BERT's `__init__` method, and these may be useful to write (they're
   not in Electra).
 
-- The GPU is only handled explicitly in BERT, but I expect the Trainer class handles that in
+- (**GPU**) handling is only done explicitly in BERT, but I expect the Trainer class handles that in
   Electra. This is handled through the `place_model_on_device` property of
   [the `TrainingArguments` class](https://github.com/huggingface/transformers/blob/main/src/transformers/training_args.py),
   - ...which is True if `transformers.utils.import_utils.py`'s `is_sagemaker_mp_enabled()` evaluates to
