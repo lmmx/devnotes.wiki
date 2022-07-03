@@ -696,4 +696,27 @@ It also includes a `CustomDataset` class similar to the draft above.
 
 ### Custom LayoutLMv3 Huggingface object detection backend
 
-(To be continued)
+So having reviewed these 3 (SimpleTextClassifier, BERT, and Electra),
+as well as the partial Detectron2 example,
+it's clear that we actually want some aspects from all 3.
+
+- API key handling is only done properly (in Docker Compose spec) by the SimpleTextClassifier. Electra uses it too in
+  `_get_annotated_dataset` but it's a hardcoded module string literal.
+
+- Training is done most neatly (i.e. more simply, abstracting the details away) in Electra
+
+- Prediction is done most neatly in Electra, but I'd still prefer a `TypedDict` for the results to
+  make it even cleaner.
+
+- Bounding box handling is only done in Detectron2.
+
+- More assertions are done in BERT's `__init__` method, and these may be useful to write (they're
+  not in Electra).
+
+- The GPU is only handled explicitly in BERT, but I expect the Trainer class handles that in
+  Electra. This is handled through the `place_model_on_device` property of
+  [the `TrainingArguments` class](https://github.com/huggingface/transformers/blob/main/src/transformers/training_args.py),
+  - ...which is True if `transformers.utils.import_utils.py`'s `is_sagemaker_mp_enabled()` evaluates to
+    False (i.e. if not using model parallelism, which
+    [is set via `SM_HP_MP_PARAMETERS` env.  var.](https://github.com/huggingface/transformers/blob/49c8c67fb815a277405f84dea4a66353e19fb347/src/transformers/utils/import_utils.py#L549-L558)
+    else defaults to False).
