@@ -12,6 +12,7 @@
 - [Detectron2 example](#detectron2-example)
 - [Huggingface Transformers backends](#huggingface-transformers-backends)
   - [BERT backend](#bert-backend)
+  - [Electra backend](#electra-backend)
   - [Custom LayoutLMv3 Huggingface object detection backend](#custom-layoutlmv3-huggingface-object-detection-backend)
 
 ## Background links
@@ -617,6 +618,81 @@ The rest:
   restored model over attributes defined at `__init__` (namely: `batch_size`, `labels`, `maxlen`).
 - a `not_trained` property, which relies on checking if the `self.tokenizer` attribute has been set
   (it gets set in the `load` method).
+
+### Electra backend
+
+The first thing notable in the `electra` backend is that its `_wsgi.py` is near identical to the
+`bert` directory's: the `BertClassifier` [subclass of `LabelStudioMLBase]` is just replaced with `ElectraTextClassifier`.
+
+The `electra.py` module is simpler however: totalling 145 lines to the BERT module's 221.
+Right from the start you can see it has fewer imports.
+
+On closer inspection this is because the Electra model is trained with
+the Huggingface `Trainer` class,
+so other than `transformers`, the only libraries loaded in the module are `requests` and `json`!
+
+- See its [source code](https://github.com/huggingface/transformers/blob/v4.20.1/src/transformers/trainer.py)
+  for details on what is abstracted away into this class or click through to particular sections
+  from [the docs](https://huggingface.co/docs/transformers/main_classes/trainer)
+
+```sh
+diff <(grep import examples/bert/bert_classifier.py) <(grep import examples/electra/electra.py)
+```
+⇣
+```diff
+2c2,3
+< import numpy as np
+---
+> import requests
+> import json
+4,10c5,7
+< from torch.utils.data import SequentialSampler
+< from tqdm import tqdm, trange
+< from collections import deque
+< from tensorboardX import SummaryWriter
+< from transformers import BertTokenizer, BertForSequenceClassification
+< from transformers import AdamW, get_linear_schedule_with_warmup
+< from torch.utils.data import TensorDataset, DataLoader, RandomSampler
+---
+> from transformers import ElectraTokenizerFast, ElectraForSequenceClassification
+> from transformers import Trainer
+> from transformers import TrainingArguments
+12c9
+< from utils import prepare_texts, calc_slope
+---
+> from label_studio_tools.core.label_config import parse_config
+```
+
+- The `__init__` method is conspicuously lacking any `assert` statements (the other 2 examples had
+  checks for the config's inputs value being length 1, i.e. for single labels in annotations).
+  It seems to just rely on it implicitly however, and behaves the same.
+
+  ```py
+  self.value = self.info["inputs"][0]["value"]
+  ```
+
+- The `fit` method is shrunk back down closer to the `simple_text_classifier` backend,
+  after being crammed full of training loop logic in the BERT backend.
+
+- There's no `load` method (which in the BERT model was checking if `self.tokenizer` was set.
+  Here `self.tokenizer` gets set in the `__init__` method.
+
+- There is a `load_config` method, but this is used to initialise the `parsed_label_config`
+  if `fit` is called before that's set. It's set when the base class initialises but can be `{}`
+  if no config is passed (i.e. if the `ElectraTextClassifier` class isn't passed a `label_config`
+  kwarg on init.
+
+- The `predict` method has the nice neat Huggingface style of predictions (seen in the BERT example) but
+  keeps the label index from argmax as seen in the `simple_text_classifier`'s sklearn code. This is
+  the best of both worlds.
+
+- The `_get_annotated_dataset` method is back, and handles the 'webhook' events with the API key
+  (though the API key is hardcoded here, rather than set as an env. var. in the Docker Compose spec.
+  as done in the `simple_text_classifier`.
+
+- There is also a new `_get_text_from_s3` method which I don't need.
+
+It also includes a `CustomDataset` class similar to the draft above.
 
 ### Custom LayoutLMv3 Huggingface object detection backend
 
