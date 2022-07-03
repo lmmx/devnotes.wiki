@@ -14,7 +14,7 @@
   - [BERT backend](#bert-backend)
   - [Electra backend](#electra-backend)
   - [Model loading in all backends](#model-loading-in-all-backends)
-- [Custom LayoutLMv3 object detection backend](#custom-layoutlmv3-huggingface-object-detection-backend)
+- [Custom LayoutLMv3 object detection backend](#custom-layoutlmv3-object-detection-backend)
 
 ## Background links
 
