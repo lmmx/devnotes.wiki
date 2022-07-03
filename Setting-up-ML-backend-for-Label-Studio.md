@@ -16,6 +16,9 @@
   - [Model loading in all backends](#model-loading-in-all-backends)
 - [Custom LayoutLMv3 object detection backend](#custom-layoutlmv3-object-detection-backend)
   - [Backend rewriting recipe](#backend-rewriting-recipe)
+    - [Choosing a template](#choosing-a-template)
+    - [Adapting the WSGI server module](#adapting-the-wsgi-server-module)
+    - [Modifying the Compose spec and API key usage](#modifying-the-compose-spec-and-api-key-usage)
 
 ## Background links
 
@@ -840,7 +843,7 @@ it's clear that we actually want to mix and match aspects of code from various s
   - `reset_model` should not be passing hardcoded defaults through (as in BERT),
     they should be method defaults (as in SimpleTextClassifier). The method should take no arguments.
 
-At the risk of overemphasising, let's turn that inside out so it's in terms of what we want from
+At the risk of overemphasising, let's turn that inside out so it's in terms of what 'features' we want from
 each source:
 
 - BERT: `reset_model`/`load` pattern; config assertions in `__init__`
@@ -862,4 +865,73 @@ and [training with the `Trainer` API](https://github.com/NielsRogge/Transformers
 I'll want to take a principled approach, and record what I do, with version control so I can roll
 back (or at least review) any mistakes.
 
-The base template is 
+#### Choosing a template
+
+The first question is obviously: where to start? I.e. which template to begin adapting from?
+
+Well, out of the sources above, Electra has the longest list of 'features' I want.
+
+Looked at another way, the most complexity-reducing thing we have here is the `Trainer` API,
+and that's only in Electra (Niels Rogge's `Trainer` API example is not a Label Studio backend example).
+
+At the risk of bikeshedding I'm going to just go with that impulse...
+
+### Adapting the WSGI server module
+
+1. Copy the directory and rename to `layoutlmv3`
+2. Rename the model module to `layoutlmv3.py`
+3. Overwrite the import line for the model module with the new model module (`layoutlmv3`) and class names
+  (`LayoutLMv3Classifier`)
+4. Overwrite the model class name with the new one
+
+```sh
+cp -r electra layoutlmv3
+cd layoutlmv3
+mv electra.py layoutlmv3.py
+sed -i 's/from electra import ElectraTextClassifier/from layoutlmv3 import LayoutLMv3Classifier/' _wsgi.py
+sed -i 's/ElectraTextClassifier/LayoutLMv3Classifier/g' _wsgi.py
+```
+
+#### Modifying the Compose spec and API key usage
+
+A major feature that is missing from Electra is that it doesn't handle the API key from an
+environment variable set in the Docker Compose spec, it handles it from a hard-coded string.
+We can get this easily enough by copying the Docker Compose spec over from `simple_text_classifier`
+and then using it in `layoutlmv3.py` the same way the `simple_text_classifier.py` module uses it.
+
+Just copy the variables in the `environment` section of the YAML (I just did this in a text editor)
+
+```yml
+      - LABEL_STUDIO_ML_BACKEND_V2=true
+      - LABEL_STUDIO_HOSTNAME=http://localhost:8000
+      - LABEL_STUDIO_API_KEY=d6f8a2622d39e9d89ff0dfef1a80ad877f4ee9e3
+```
+
+Since it's all local, I imagine you could change that key to be whatever you wanted instead? (TBC)
+
+The model module `layoutlmv3.py` now needs to use those environment variables like
+`simple_text_classifier.py` does:
+
+```diff
+diff --git a/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
+b/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
+index 40a6a29..61f1971 100644
+--- a/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
++++ b/label_studio_ml/examples/layoutlmv3/layoutlmv3.py
+@@ -12,9 +12,15 @@ from transformers import (
+ )
+ 
+ from label_studio_ml.model import LabelStudioMLBase
++from label_studio_ml.utils import DATA_UNDEFINED_NAME, get_env
++
++HOSTNAME = get_env("HOSTNAME", "http://localhost:8080")
++API_KEY = get_env("API_KEY")
++
++print("=> LABEL STUDIO HOSTNAME = ", HOSTNAME)
++if not API_KEY:
++    print("=> WARNING! API_KEY is not set")
+ 
+-HOSTNAME = "https://app.heartex.com/"
+-API_KEY = ""
+ MODEL_FILE = "my_model"
+```
