@@ -462,6 +462,12 @@ processor = LayoutLMv3Processor.from_pretrained("microsoft/layoutlmv3-base")
 dataset = CustomDataset(root="path_to_your_root", df="your_dataframe", processor=processor)
 ```
 
+Note that in the tutorial notebook it's clarified what the processor is:
+
+> Next, we prepare the dataset for the model. This can be done very easily using
+> `LayoutLMv3Processor`, which internally wraps a `LayoutLMv3FeatureExtractor` (for the image modality)
+> and a `LayoutLMv3Tokenizer` (for the text modality) into one.
+
 Back to the code at hand though! (There's not much to say)
 
 The `result` here would be a good use case for a `typing.TypedDict` as the keys will always be the same.
@@ -830,9 +836,9 @@ it's clear that we actually want to mix and match aspects of code from various s
 At the risk of overemphasising, let's turn that inside out so it's in terms of what we want from
 each source:
 
-- BERT: `reset_model`/`load` pattern
-- Electra: simple attribute assignment in `__init__` (permitting use of `predict` even if no
-  `train_output`); prediction with `Trainer` API; `_get_annotated_dataset`
+- BERT: `reset_model`/`load` pattern; config assertions in `__init__`
+- Electra: simple attribute assignment [in particular of the `tokenizer`, i.e. `processor` in my case] in `__init__` (permitting use of `predict` even if no
+  `train_output`); prediction with `Trainer` API (with automatic GPU device handling); `_get_annotated_dataset` 
 - Simple Text Classifier: API key handling in Docker Compose spec and `_get_annotated_dataset`
 - Detectron2: bbox handling
 - Niels Rogge's _Transformer-Tutorials_ LayoutLMv3 notebook: `Trainer` API usage; custom `Dataset`
