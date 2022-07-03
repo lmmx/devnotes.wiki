@@ -827,11 +827,18 @@ it's clear that we actually want to mix and match aspects of code from various s
     else defaults to False).
 
 - **The processor** is going to go where the tokenizer goes in Electra (in the `__init__` method)
-  for use in `predict` and `fit`. I don't expect it'll get retrained
+  for use in `predict` and `fit`. Even though it's said to be 'pretrained', it doesn't get retrained
+  so we don't need to load it, so it doesn't need to be conditional on there being `train_output`
+  (see [discussion](https://github.com/huggingface/transformers/issues/2691)).
 
 - **The model** is going to go where it goes in Electra (in the `__init__` method) but rather
   than instantiating it here from a hardcoded `MODEL_FILE` module-level global variable, it's going
-  to be loaded via the path given by the `load` method like in BERT if `train_output` is available.
+  to be loaded via the path given by the `load` method like in BERT if `train_output` is available,
+  otherwise from `reset_model`.  This condition will look more like BERT but without moving
+  devices (unsure?). Like the SimpleTextClassifier, the `labels` attribute is set from `train_output`
+  if `load`ing else from `info` if using `reset_model`.
+  - `reset_model` should not be passing hardcoded defaults through (as in BERT),
+    they should be method defaults (as in SimpleTextClassifier). The method should take no arguments.
 
 At the risk of overemphasising, let's turn that inside out so it's in terms of what we want from
 each source:
@@ -839,7 +846,8 @@ each source:
 - BERT: `reset_model`/`load` pattern; config assertions in `__init__`
 - Electra: simple attribute assignment [in particular of the `tokenizer`, i.e. `processor` in my case] in `__init__` (permitting use of `predict` even if no
   `train_output`); prediction with `Trainer` API (with automatic GPU device handling); `_get_annotated_dataset` 
-- Simple Text Classifier: API key handling in Docker Compose spec and `_get_annotated_dataset`
+- Simple Text Classifier: API key handling in Docker Compose spec and `_get_annotated_dataset`;
+  method-level defaults in `reset_model` (not hardcoded in `__init__`'s call to that method)
 - Detectron2: bbox handling
 - Niels Rogge's _Transformer-Tutorials_ LayoutLMv3 notebook: `Trainer` API usage; custom `Dataset`
   (from issue #123)
