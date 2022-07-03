@@ -10,11 +10,11 @@
   - [Testing the service](#testing-the-service)
 - [Backend specification](#backend-specification)
 - [Detectron2 example](#detectron2-example)
-- [Huggingface Transformers backends](#huggingface-transformers-backends)
+- [HuggingFace Transformers backends](#huggingface-transformers-backends)
   - [BERT backend](#bert-backend)
   - [Electra backend](#electra-backend)
   - [Model loading in all backends](#model-loading-in-all-backends)
-  - [Custom LayoutLMv3 Huggingface object detection backend](#custom-layoutlmv3-huggingface-object-detection-backend)
+  - [Custom LayoutLMv3 object detection backend](#custom-layoutlmv3-huggingface-object-detection-backend)
 
 ## Background links
 
@@ -417,13 +417,13 @@ from the `label-studio-ml-backend` repo:
 - [`docs/source/tutorials/pytorch-image-transfer-learning.md`](https://github.com/heartexlabs/label-studio/blob/develop/docs/source/tutorials/pytorch-image-transfer-learning.md)
 
 One thing I like about the code at this link is that it has nicely contained methods.
-(To be covered below: the Huggingface example has quite a messy `fit` method).
+(To be covered below: the HuggingFace example has quite a messy `fit` method).
 
 It's a pretty simple PyTorch dataset, but I'm not personally going to use URLs for my data,
 so it's not quite aligned to my needs.
 
 I expect I'm going to use something more like [this example](https://github.com/NielsRogge/Transformers-Tutorials/issues/123)
-by Niels Rogge (MLE at Huggingface):
+by Niels Rogge (MLE at HuggingFace):
 
 ```py
 from torch.utils.data import Dataset
@@ -513,10 +513,10 @@ which instantiates a module-wide 'registry' of architectures which get recorded 
 
 The block "type" is passed as the label of predicted classes list (`pred_classes.tolist()`).
 
-## Huggingface Transformers backends
+## HuggingFace Transformers backends
 
 I don't just want an image inputs/rectangular labels ML backend though, I specifically want to use
-Huggingface's Transformers library to load my model and then make predictions with it.
+HuggingFace's Transformers library to load my model and then make predictions with it.
 
 If we hop into the examples directory and search for the `transformers` import statement we can see
 what's been demo'd:
@@ -629,7 +629,7 @@ The `electra.py` module is simpler however: totalling 145 lines to the BERT modu
 Right from the start you can see it has fewer imports.
 
 On closer inspection this is because the Electra model is trained with
-the Huggingface `Trainer` class,
+the HuggingFace `Trainer` class,
 so other than `transformers`, the only libraries loaded in the module are `requests` and `json`!
 
 - See its [source code](https://github.com/huggingface/transformers/blob/v4.20.1/src/transformers/trainer.py)
@@ -683,7 +683,7 @@ diff <(grep import examples/bert/bert_classifier.py) <(grep import examples/elec
   if no config is passed (i.e. if the `ElectraTextClassifier` class isn't passed a `label_config`
   kwarg on init.
 
-- The `predict` method has the nice neat Huggingface style of predictions (seen in the BERT example) but
+- The `predict` method has the nice neat HuggingFace style of predictions (seen in the BERT example) but
   keeps the label index from argmax as seen in the `simple_text_classifier`'s sklearn code. This is
   the best of both worlds.
 
@@ -743,7 +743,7 @@ label_studio_ml/examples/electra/electra.py:            self.model = ElectraForS
 - [ ] The `mmdetection` backend sets it once, as for `gpt`.
 
 - [x] There is also the `ner` backend which sets `self._model` from the `self.train_output` attribute's
-  `model_path` value (which with HuggingFace can of course be a Huggingface Hub-hosted model path
+  `model_path` value (which with HuggingFace can of course be a HuggingFace Hub-hosted model path
   rather than a local file path).
 
 - [ ] The `nemo` ASR backend sets it  once, as for `gpt`.
@@ -770,7 +770,7 @@ So to sumarise the training-friendly backend examples and whether they're good t
 - `ner` uses the `model_path` from the training output if provided, otherwise just sets labels
   - I.e. it does the same as the BERT backend, and can't `predict` until trained.
 - `tensorflow` is the odd one out, starting with the same model regardless of `self.train_output`
-  but then loading weights into it if available. This uses Keras not Huggingface, so not applicable.
+  but then loading weights into it if available. This uses Keras not HuggingFace, so not applicable.
 - `simple_text_classifier` calls `fit` directly on `self.model` after resetting the model if not
   trained, otherwise unpickles the model.
 - `pytorch_transfer_learning` calls `load` if training output is available, otherwise instantiates
@@ -788,7 +788,7 @@ I'd like:
 - The proper `reset_model`/`load` method handling of `bert` (when fixed as above)
 - The proper assertion checks on `__init__` of `bert`
 
-### Custom LayoutLMv3 Huggingface object detection backend
+### Custom LayoutLMv3 object detection backend
 
 So having reviewed these 3 (SimpleTextClassifier, BERT, and Electra),
 as well as the partial Detectron2 example,
