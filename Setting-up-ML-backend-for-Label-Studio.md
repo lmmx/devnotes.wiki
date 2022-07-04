@@ -1418,6 +1418,206 @@ With that, the model initialisation handling is done too:
 This one's really simple: we just call the model with the inputs. The inputs must be in a specific
 format though, and we need to handle the bounding box rectangles properly.
 
+If we review the `predict` method of the Detectron2 example above: 
+
+```py
+    def predict(self, tasks, **kwargs):
+        image_urls = [task["data"][self.value] for task in tasks]
+        images = [load_image_from_url(url) for url in image_urls]
+        layouts = [self.model.detect(image) for image in images]
+        predictions = []
+        for image, layout in zip(images, layouts):
+            height, width = image.shape[:2]
+            result = [
+                {
+                    "from_name": self.from_name,
+                    "to_name": self.to_name,
+                    "original_height": height,
+                    "original_width": width,
+                    "source": "$image",
+                    "type": "rectanglelabels",
+                    "value": convert_block_to_value(block, height, width),
+                }
+                for block in layout
+            ]
+            predictions.append({"result": result})
+        return predictions
+```
+
+It's clear that where the text classifiers access their `input_texts` from each `task` on
+`task["data"][self.value]`, we now get image URLs
+(recall images are the 'objects' referenced in `object_type`).
+
+The Detectron2 method uses listcomps for images and layouts (i.e. including inference) and only
+iterates over the **results** of that model inference, and creates the `result` object more concisely.
+
+The Detectron2 code style is neater, but we don't call our model with `model.detect()`, so we want
+elements from the Electra example too for its HuggingFace style:
+
+```py
+    def predict(self, tasks, **kwargs):
+        # get data for prediction from tasks
+        final_results = []
+        for task in tasks:
+            input_texts = ""
+            input_text = task["data"].get(self.value)
+            if input_text.startswith("http://"):
+                input_text = self._get_text_from_s3(input_text)
+            input_texts += input_text
+
+            labels = torch.tensor([1], dtype=torch.long)
+            # tokenize data
+            input_ids = torch.tensor(
+                self.tokenizer.encode(input_texts, add_special_tokens=True)
+            ).unsqueeze(0)
+            # predict label
+            predictions = self.model(input_ids, labels=labels).logits
+            predictions = torch.softmax(predictions.flatten(), 0)
+            label_count = torch.argmax(predictions).item()
+            final_results.append(
+                {
+                    "result": [
+                        {
+                            "from_name": self.from_name,
+                            "to_name": self.to_name,
+                            "type": "choices",
+                            "value": {"choices": [self.labels[label_count]]},
+                        }
+                    ],
+                    "task": task["id"],
+                    "score": predictions.flatten().tolist()[label_count],
+                }
+            )
+        return final_results
+```
+
+> Note how the `final_results.append` call spans 14 lines.
+>
+> Also note how the returned results have a `result` value which is only one item,
+> whereas in the Detectron2 results the `result` value is a list of many blocks in a layout.
+
+I want to make it even neater, with a `TypedDict`
+
+```py
+class DetectionResult(TypedDict):
+    from_name: str
+    to_name: str
+    original_height: int
+    original_width: int
+    source: str
+    type: str
+    value: BlockValue
+```
+
+> Note that the keys here are the union of keys in the dicts returned by both of the example `predict` methods,
+> as a first draft.
+
+This is nested in a singleton dict I'll again formalise in a `TypedDict`:
+
+```py
+class PredictionResult(TypedDict):
+    result: list[DetectionResult]
+    task: int
+    score: float
+```
+
+and I then can annotate the `value` key's value as a `BlockValue` corresponding to the returned type
+from `convert_block_to_value` (already covered above).
+
+```py
+class BlockValue(TypedDict):
+    height: int
+    rectanglelabels: list[str]
+    rotation: int
+    width: int
+    x: float
+    y: float
+    score: float
+```
+
+> Note that I'm not going to rotate my bboxes, so it's going to stay as initialised, at `0`.
+
+We can then annotate the return type of our `predict` method specifically and concisely.
+
+This gets us most of the way there, with some ambiguous parts left with `TODO`s and old code
+commented out where replaced with reasonable guesses (e.g. `encoding = self.processor(images)`
+and `self.model(**encoding, labels=labels).logits`):
+
+```py
+class LayoutLMv3Classifier(LabelStudioMLBase):
+    control_type: str = "RectangleLabels"
+    object_type: str = "Image"
+    hf_hub_name: str = "microsoft/layoutlmv3-base"
+    hf_model_cls: Type = LayoutLMv3ForTokenClassification
+    hf_processor_cls: Type = LayoutLMv3Processor
+    detection_source: str = f"${object_type}".lower()
+    detection_type: str = control_type.lower()
+
+    ...
+
+    def detect_images(self, images: list):
+        # TODO: change this to HuggingFace style
+        return [self.model.detect(image) for image in images]
+
+    def load_images_from_urls(image_urls: list):
+        # TODO: change this to paths / check how load_image_from_url works in Detectron2
+        return [load_image_from_url(url) for url in image_urls]
+
+    def predict(self, tasks, **kwargs) -> list[PredictionResult]:
+        # get data for prediction from tasks
+        image_urls = [task["data"][self.value] for task in tasks]
+        images = self.load_images_from_urls(image_urls)
+        layouts = self.detect_images(images)
+        predictions = []
+        for image, layout in zip(images, layouts):
+            height, width = image.shape[:2]
+            labels = torch.tensor([1], dtype=torch.long)
+            encoding = self.processor(images)
+            # input_ids = torch.tensor(
+            #     self.tokenizer.encode(input_texts, add_special_tokens=True)
+            # ).unsqueeze(0)
+            # predict label
+            predictions = self.model(**encoding, labels=labels).logits
+            predictions = torch.softmax(predictions.flatten(), 0)
+            label_idx = torch.argmax(predictions).item()
+            pred_score = predictions.flatten().tolist()[label_idx]
+            detection_results = []
+            for block in layout:
+                # TODO: see `convert_block_to_value` to get bbox h,w,x,y
+                block_value = BlockValue(
+                    {
+                        "height": ...,
+                        "rectanglelabels": [self.labels[label_idx]],
+                        "rotation": 0,
+                        "width": ...,
+                        "x": ...,
+                        "y": ...,
+                        "score": pred_score,
+                    }
+                )
+                detected = DetectionResult(
+                    {
+                        "from_name": self.from_name,
+                        "to_name": self.to_name,
+                        "original_height": height,
+                        "original_width": width,
+                        "source": self.detection_source,
+                        "type": self.detection_type,
+                        "value": block_value,
+                    }
+                )
+                detection_results.append(detected)
+            pred = PredictionResult(
+                {
+                    "result": detection_results,
+                    "task": task["id"],
+                    "score": predictions.flatten().tolist()[label_count],
+                }
+            )
+            predictions.append(pred)
+        return predictions
+```
+
 #### Training for in-the-loop fine-tuning
 
 This one's really simple: we just call `Trainer.train()`
