@@ -1509,9 +1509,6 @@ class DetectionResult(TypedDict):
     value: BlockValue
 ```
 
-> Note that the keys here are the union of keys in the dicts returned by both of the example `predict` methods,
-> as a first draft.
-
 This is nested in a singleton dict I'll again formalise in a `TypedDict`:
 
 ```py
