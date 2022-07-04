@@ -1537,8 +1537,10 @@ class BlockValue(TypedDict):
 We can then annotate the return type of our `predict` method specifically and concisely.
 
 This gets us most of the way there, with some ambiguous parts left with `TODO`s and old code
-commented out where replaced with reasonable guesses (e.g. `encoding = self.processor(images)`
-and `self.model(**encoding, labels=labels).logits`):
+commented out where replaced with reasonable guesses, e.g.:
+
+- `encoding = self.processor(images)`
+- `self.model(**encoding, labels=labels).logits`
 
 ```py
 class LayoutLMv3Classifier(LabelStudioMLBase):
@@ -1614,6 +1616,12 @@ class LayoutLMv3Classifier(LabelStudioMLBase):
             predictions.append(pred)
         return predictions
 ```
+
+The remaining problems to solve are:
+
+- How to handle the bboxes (which Detectron2's code handled via `convert_block_to_value`)
+- How to detect the layouts in images (the placeholder method `detect_images`)
+- How to handle the images from local files (the placeholder method `load_images_from_urls`)
 
 #### Training for in-the-loop fine-tuning
 
