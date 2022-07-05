@@ -1623,7 +1623,56 @@ The remaining problems to solve are:
 - How to handle the images from local files (the placeholder method `load_images_from_urls`)
 
 We've crossed a line here from adapting examples that shared the behaviour we want, to creating
-something entirely new. Since the object detection
+something entirely new. Since the object detection.
+
+At this point, midway through the rewrite, I got stuck, and it dawned on me that the code I was
+referring to for prediction (or "model inference") in Niels Rogge's _Transformers Tutorials_
+notebook on fine-tuning LayoutLMv3 with the FUNSD dataset was actually not the way I would be
+doing it in my backend.
+
+This was addressed at the end of that tutorial:
+
+> ## Note: inference when you don't have labels
+> 
+> The code above used the `labels` to determine which tokens were at the start of a particular word or
+> not. Of course, at inference time, you don't have access to any labels. In that case, you can
+> leverage the `offset_mapping` returned by the tokenizer. I do have a notebook for that (for
+> LayoutLMv2, but it's equivalent for LayoutLMv3)
+> [here](https://github.com/NielsRogge/Transformers-Tutorials/blob/master/LayoutLMv2/FUNSD/True_inference_with_LayoutLMv2ForTokenClassification_%2B_Gradio_demo.ipynb).
+
+I then looked at how the LayoutLMv2 code did it, and
+[made a HuggingFace Space](https://huggingface.co/spaces/permutans/LayoutLMv3-FUNSD/)
+to confirm this worked in a similar way. The relevant part of
+[the source](https://huggingface.co/spaces/permutans/LayoutLMv3-FUNSD/blob/main/app.py) is:
+
+```py
+def process_image(image):
+    width, height = image.size
+    encoding = processor(
+        image, truncation=True, return_offsets_mapping=True, return_tensors="pt"
+    )
+    offset_mapping = encoding.pop("offset_mapping")
+    outputs = model(**encoding)
+    predictions = outputs.logits.argmax(-1).squeeze().tolist()
+    token_boxes = encoding.bbox.squeeze().tolist()
+    # only keep non-subword predictions
+    is_subword = np.array(offset_mapping.squeeze().tolist())[:, 0] != 0
+    true_predictions = [
+        id2label[pred] for idx, pred in enumerate(predictions) if not is_subword[idx]
+    ]
+    true_boxes = [
+        unnormalize_box(box, width, height)
+        for idx, box in enumerate(token_boxes)
+        if not is_subword[idx]
+    ]
+    for prediction, box in zip(true_predictions, true_boxes):
+        predicted_label = iob_to_label(prediction).lower()
+        ...
+```
+
+> Only lightly trimmed here (result drawing code omitted)
+
+This is how we should handle the images (`PIL.Image`, RGB mode) to produce label predictions with bboxes.
 
 #### Training for in-the-loop fine-tuning
 
