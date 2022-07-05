@@ -1580,21 +1580,9 @@ class LayoutLMv3Classifier(LabelStudioMLBase):
             predictions = torch.softmax(predictions.flatten(), 0)
             label_idx = torch.argmax(predictions).item()
             pred_score = predictions.flatten().tolist()[label_idx]
-            detection_results = []
-            for block in layout:
-                # TODO: see `convert_block_to_value` to get bbox h,w,x,y
-                block_value = BlockValue(
-                    {
-                        "height": ...,
-                        "rectanglelabels": [self.labels[label_idx]],
-                        "rotation": 0,
-                        "width": ...,
-                        "x": ...,
-                        "y": ...,
-                        "score": pred_score,
-                    }
-                )
-                detected = DetectionResult(
+            # TODO: see `convert_block_to_value` to get bbox h,w,x,y
+            detection_results = [
+                DetectionResult(
                     {
                         "from_name": self.from_name,
                         "to_name": self.to_name,
@@ -1602,10 +1590,21 @@ class LayoutLMv3Classifier(LabelStudioMLBase):
                         "original_width": width,
                         "source": self.detection_source,
                         "type": self.detection_type,
-                        "value": block_value,
+                        "value": BlockValue(
+	        	        {
+	        	            "height": ...,
+	        	            "rectanglelabels": [self.labels[label_idx]],
+	        	            "rotation": 0,
+	        	            "width": ...,
+	        	            "x": ...,
+	        	            "y": ...,
+	        	            "score": pred_score,
+	        	        }
+                        )
                     }
                 )
-                detection_results.append(detected)
+                for block in layout
+            ]
             pred = PredictionResult(
                 {
                     "result": detection_results,
@@ -1622,6 +1621,9 @@ The remaining problems to solve are:
 - How to handle the bboxes (which Detectron2's code handled via `convert_block_to_value`)
 - How to detect the layouts in images (the placeholder method `detect_images`)
 - How to handle the images from local files (the placeholder method `load_images_from_urls`)
+
+We've crossed a line here from adapting examples that shared the behaviour we want, to creating
+something entirely new. Since the object detection
 
 #### Training for in-the-loop fine-tuning
 
