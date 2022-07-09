@@ -25,6 +25,8 @@
     - [Model initialisation](#model-initialisation)
     - [Preannotation prediction and bbox handling](#preannotation-prediction-and-bbox-handling)
       - [Predicting bboxes from only the image](#predicting-bboxes-from-only-the-image)
+      - [Detecting layouts in images](#detecting-layouts-in-images)
+      - [Handling images from local files and as URLs](#handling-images-from-local-files-and-as-urls)
     - [Training for in-the-loop fine-tuning](#training-for-in-the-loop-fine-tuning)
 
 ## Background links
@@ -1688,6 +1690,14 @@ whisked away this complexity into those classes themselves in classmethods `from
 the `self` (i.e. the `LayoutLMv3Classifier` subclassing `LabelStudioMLBase`) and then only passed in
 things that didn't come from self-reference, greatly simplifying the call signature and effectively
 decluttering the `predict` method.
+
+##### Detecting layouts in images
+
+(TODO)
+
+##### Handling images from local files and as URLs
+
+(TODO)
 
 #### Training for in-the-loop fine-tuning
 
