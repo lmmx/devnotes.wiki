@@ -1675,7 +1675,10 @@ def process_image(image):
 ```
 
 > - Only lightly trimmed here (result drawing code omitted)
-> - `id2label` is just a `dict(enumerate(labels))`
+> - Note that this function is not self-contained: it assumes we already have `processor`, `model`,
+>   `np`, `id2label`, `unnormalize_box`, and `iob_to_label`
+> - `id2label` is just a `dict(enumerate(labels))` and notice how it's just used to temporarily
+>   'store' the predictions as integer indices (before restoring them in the for loop at the end)
 
 This is how we should handle the images (`PIL.Image`, RGB mode) to produce label predictions with bboxes.
 
