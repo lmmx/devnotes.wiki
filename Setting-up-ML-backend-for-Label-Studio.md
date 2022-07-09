@@ -24,7 +24,7 @@
     - [Processor instantiation](#processor-instantiation)
     - [Model initialisation](#model-initialisation)
     - [Preannotation prediction and bbox handling](#preannotation-prediction-and-bbox-handling)
-      - [Prediction from only the image](#prediction-from-only-the-image)
+      - [Predicting bboxes from only the image](#predicting-bboxes-from-only-the-image)
     - [Training for in-the-loop fine-tuning](#training-for-in-the-loop-fine-tuning)
 
 ## Background links
@@ -1627,7 +1627,7 @@ We've crossed a line here from adapting examples that shared the behaviour we wa
 something entirely new (the object detection examples, as helpful as they are, don't quite match and
 their usefulness as templates is almost up).
 
-##### Prediction from only the image
+##### Predicting bboxes from only the image
 
 At this point, midway through the rewrite, I got stuck, and it dawned on me that the code I was
 referring to for prediction (or "model inference") in Niels Rogge's _Transformers Tutorials_
