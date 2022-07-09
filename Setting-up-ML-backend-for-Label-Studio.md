@@ -1632,7 +1632,7 @@ doing it in my backend.
 
 This was addressed at the end of that tutorial:
 
-> ## Note: inference when you don't have labels
+> #### Note: inference when you don't have labels
 > 
 > The code above used the `labels` to determine which tokens were at the start of a particular word or
 > not. Of course, at inference time, you don't have access to any labels. In that case, you can
@@ -1673,6 +1673,13 @@ def process_image(image):
 > Only lightly trimmed here (result drawing code omitted)
 
 This is how we should handle the images (`PIL.Image`, RGB mode) to produce label predictions with bboxes.
+
+The code at this point was getting too nested for my liking, so rather than instantiate the
+`DetectionResult` within the `predict_method`, and within that instantiate the `BlockValue`, I
+whisked away this complexity into those classes themselves in classmethods `from_backend` that took
+the `self` (i.e. the `LayoutLMv3Classifier` subclassing `LabelStudioMLBase`) and then only passed in
+things that didn't come from self-reference, greatly simplifying the call signature and effectively
+decluttering the `predict` method.
 
 #### Training for in-the-loop fine-tuning
 
