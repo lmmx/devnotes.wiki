@@ -24,6 +24,7 @@
     - [Processor instantiation](#processor-instantiation)
     - [Model initialisation](#model-initialisation)
     - [Preannotation prediction and bbox handling](#preannotation-prediction-and-bbox-handling)
+      - [Prediction from only the image](#prediction-from-only-the-image)
     - [Training for in-the-loop fine-tuning](#training-for-in-the-loop-fine-tuning)
 
 ## Background links
@@ -1623,14 +1624,17 @@ The remaining problems to solve are:
 - How to handle the images from local files (the placeholder method `load_images_from_urls`)
 
 We've crossed a line here from adapting examples that shared the behaviour we want, to creating
-something entirely new. Since the object detection.
+something entirely new (the object detection examples, as helpful as they are, don't quite match and
+their usefulness as templates is almost up).
+
+##### Prediction from only the image
 
 At this point, midway through the rewrite, I got stuck, and it dawned on me that the code I was
 referring to for prediction (or "model inference") in Niels Rogge's _Transformers Tutorials_
 notebook on fine-tuning LayoutLMv3 with the FUNSD dataset was actually not the way I would be
 doing it in my backend.
 
-This was addressed at the end of that tutorial:
+Specifically this was addressed at the end of that tutorial:
 
 > #### Note: inference when you don't have labels
 > 
@@ -1670,7 +1674,8 @@ def process_image(image):
         ...
 ```
 
-> Only lightly trimmed here (result drawing code omitted)
+> - Only lightly trimmed here (result drawing code omitted)
+> - `id2label` is just a `dict(enumerate(labels))`
 
 This is how we should handle the images (`PIL.Image`, RGB mode) to produce label predictions with bboxes.
 
