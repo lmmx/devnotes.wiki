@@ -1753,6 +1753,8 @@ classification. Oops. Moving on.
 
 So a bbox with info attached is a "block" (and we skip), and multiple blocks make a "layout".
 
+TODO: annotate return values, noting bboxes after being unnormalized have float w,h
+
 ##### Handling images from local files and as URLs
 
 (TODO)
