@@ -1691,6 +1691,19 @@ the `self` (i.e. the `LayoutLMv3Classifier` subclassing `LabelStudioMLBase`) and
 things that didn't come from self-reference, greatly simplifying the call signature and effectively
 decluttering the `predict` method.
 
+Simultaneously, I became "adrift" in the code: I couldn't see it all on one screen. I prefer to see
+everything in one eyeful, so I split out the new classes into separate modules.
+
+> The trick to doing this is to copy everything, then delete things in one, then run `autoflake8`
+
+When this wasn't enough, I broke out individual methods into separate modules (choosing those
+with fewest `self` references, as these would need to be passed as kwargs to a static method).
+`_get_annotated_dataset` turned out to be a completely static method, and got moved entirely.
+
+After this, I had 4 new modules: `url_utils.py`, `detection.py`, `components.py`, `ls_api.py`.
+
+(TBC)
+
 ##### Detecting layouts in images
 
 (TODO)
