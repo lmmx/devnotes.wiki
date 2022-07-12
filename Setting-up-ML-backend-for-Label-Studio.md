@@ -25,7 +25,6 @@
     - [Model initialisation](#model-initialisation)
     - [Preannotation prediction and bbox handling](#preannotation-prediction-and-bbox-handling)
       - [Predicting bboxes from only the image](#predicting-bboxes-from-only-the-image)
-      - [Detecting layouts in images](#detecting-layouts-in-images)
       - [Handling images from local files and as URLs](#handling-images-from-local-files-and-as-urls)
     - [Training for in-the-loop fine-tuning](#training-for-in-the-loop-fine-tuning)
 
@@ -1702,11 +1701,57 @@ with fewest `self` references, as these would need to be passed as kwargs to a s
 
 After this, I had 4 new modules: `url_utils.py`, `detection.py`, `components.py`, `ls_api.py`.
 
-(TBC)
+This greatly eased the writing of specific parts, and before I knew it I was done. The key part is
+the `unnormalize_box` function which takes a width and height and scales up the bbox to full size.
+After that, it's just passing the info around.
 
-##### Detecting layouts in images
+```py
+def convert_box_to_value(box: tuple[float, float, float, float]):
+    x1, y1, x2, y2 = box
+    w = x2 - x1
+    h = y2 - y1
+    return x1, y1, w, h
 
-(TODO)
+
+class LayoutBlock(TypedDict):
+    box: tuple[float, float, float, float]
+    label: str
+    score: float
+
+
+class BlockValue(TypedDict):
+    height: int
+    rectanglelabels: list[str]
+    rotation: float
+    width: int
+    x: float
+    y: float
+    score: float
+
+    @classmethod
+    def from_backend(
+        cls,
+        block: LayoutBlock,
+        backend: LabelStudioMLBase,
+    ) -> BlockValue:
+        box, label, score = block.values()
+        x, y, w, h = convert_box_to_value(box)
+        return cls(
+            height=h,
+            rectanglelabels=[label],
+            rotation=0,
+            width=w,
+            x=x,
+            y=y,
+            score=score,
+        )
+```
+
+I realised I'd somehow ended up passing labels and scores at both the image and the block level, but
+obviously we want to label the block level because we're doing token classification not sequence
+classification. Oops. Moving on.
+
+So a bbox with info attached is a "block" (and we skip), and multiple blocks make a "layout".
 
 ##### Handling images from local files and as URLs
 
