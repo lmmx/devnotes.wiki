@@ -1755,7 +1755,37 @@ So a bbox with info attached is a "block" (and we skip), and multiple blocks mak
 
 ##### Handling images from local files and as URLs
 
-(TODO)
+I wasn't 100% sure how this was going to work (web apps tend to work from URLs but I was working
+with local files... it could even use local URLs like `file://` but to start with I just wrote the
+simplest possible solution, which was this method on the LayoutLMv3Classifier class (using
+`pathlib.Path`):
+
+```py
+    def load_images_from_urls(image_paths_or_urls: list[Path | str]):
+        return list(map(load_image_from_path_or_url, image_paths_or_urls))
+```
+
+calling this function from the `url_utils` module:
+
+```py
+from __future__ import annotations
+
+from pathlib import Path
+
+import requests
+from PIL import Image
+
+__all__ = ["load_image_from_path_or_url"]
+
+
+def load_image_from_path_or_url(path_or_url: str | Path) -> Image:
+    if isinstance(path_or_url, str) and path_or_url.startswith("http"):
+        im_ref = requests.get(path_or_url, stream=True).raw
+    else:
+        im_ref = path_or_url
+    image = Image.open(im_path).convert("RGB")
+    return image
+```
 
 #### Training for in-the-loop fine-tuning
 
