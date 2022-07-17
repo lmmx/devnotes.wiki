@@ -27,6 +27,7 @@
       - [Predicting bboxes from only the image](#predicting-bboxes-from-only-the-image)
       - [Handling images from local files and as URLs](#handling-images-from-local-files-and-as-urls)
     - [Training for in-the-loop fine-tuning](#training-for-in-the-loop-fine-tuning)
+  - [Deploying and debugging the custom backend](#deploying-and-debugging-the-custom-backend)
 
 ## Background links
 
@@ -1791,6 +1792,247 @@ def load_image_from_path_or_url(path_or_url: str | Path) -> Image:
 
 #### Training for in-the-loop fine-tuning
 
-This one's really simple: we just call `Trainer.train()`
+All of the above gets us the ability to make predictions from a pretrained model,
+but not the ability to train (or fine-tune) one.
 
-(TODO)
+The training details are simplified to just calling the `Trainer.train()` method.
+
+Other features that got copied from the other examples:
+
+- The tasks are called 'completions'
+- The training supports a web hook (to do with the Label Studio API)
+- The training is for text
+- The `train_dataset` is not completed (currently passed as placeholder class `Custom_Dataset`)
+
+```py
+    def fit(self, completions, workdir=None, **kwargs):
+        # check if training is from web hook
+        if kwargs.get("data"):
+            project_id = kwargs["data"]["project"]["id"]
+            tasks = get_annotated_dataset(project_id)
+            if not self.parsed_label_config:
+                self.parsed_label_config = parse_config(
+                    kwargs["data"]["project"]["label_config"]
+                )
+                self.load_config()
+        # ML training without web hook
+        else:
+            tasks = completions
+        # Create training params with batch size = 1 as text are different size
+        training_args = TrainingArguments(
+            "test_trainer", per_device_train_batch_size=1, per_device_eval_batch_size=1
+        )
+        # Prepare training data
+        input_texts = []
+        input_labels = []
+        for task in tasks:
+            if not task.get("annotations"):
+                continue
+            input_text = task["data"].get(self.value)
+            input_texts.append(
+                torch.flatten(self.tokenizer.encode(input_text, return_tensors="pt"))
+            )
+            annotation = task["annotations"][0]
+            output_label = annotation["result"][0]["value"]["choices"][0]
+            output_label_idx = self.labels.index(output_label)
+            output_label_idx = torch.tensor([[output_label_idx]], dtype=torch.int)
+            input_labels.append(output_label_idx)
+        print(f"Train dataset length: {len(tasks)}")
+        my_dataset = Custom_Dataset((input_texts, input_labels))
+        trainer = Trainer(
+            model=self.model,
+            args=training_args,
+            train_dataset=my_dataset,
+            # eval_dataset=small_eval_dataset
+        )
+        trainer.train()
+        self.model.save_pretrained(MODEL_FILE)
+        train_output = {"labels": self.labels, "model_file": MODEL_FILE}
+        return train_output
+```
+
+A good place to start is the custom class for the training data, `Custom_Dataset`.
+
+This was taken from the code for Electra, which is defined as:
+
+```py
+class Custom_Dataset(torch.utils.data.dataset.Dataset):
+    def __init__(self, _dataset):
+        self.dataset = _dataset
+
+    def __getitem__(self, index):
+        example, target = self.dataset[0][index], self.dataset[1][index]
+        return {"input_ids": example, "label": target}
+
+    def __len__(self):
+        return len(self.dataset)
+```
+
+Now compare this to the example from Niels Rogge given earlier (I've adapted it slightly to actually
+run, rather than having a placeholder image path):
+
+```py
+import pandas as pd
+
+from torch.utils.data import Dataset
+from PIL import Image
+
+class CustomDataset(Dataset):
+     def __init__(self, root: Path, df: pd.DataFrame, processor):
+          self.root = root
+          self.df = df
+          self.processor = processor
+
+     def __getitem__(self, idx):
+          # get document image + corresponding words and boxes
+          item = self.df.iloc[idx]
+          filename = item.filename
+          image_path = self.root / filename
+          image = Image.open(str(image_path)).convert("RGB")
+          words = item.words
+          boxes = item.boxes
+          # use processor to prepare everything for the model
+          encoding = self.processor(image, words, boxes=boxes)
+          return encoding
+```
+
+The image loading will be refactored into
+
+```py
+from layoutlmv3.url_utils import load_image_from_path_or_url
+...
+image = load_image_from_path_or_url(image_path)
+```
+
+The difference is that in Niels's code, the dataset is stored in a dataframe.
+
+This is difficult to figure out completely out of context, so at this point I began trying to deploy
+and attach the backend even though it wasn't ready.
+
+## Deploying and debugging the custom backend
+
+Similar to the beginning, we now deploy the custom backend from its directory:
+
+```sh
+cd label-studio-ml-backend/label_studio_ml/examples/layoutlmv3
+docker compose up
+```
+
+This gave me an error: the `redis` container couldn't launch because it clashed with the one that
+was previously set up
+
+```
+[+] Running 1/1
+ ⠿ Network layoutlmv3_default  Created                                     0.3s
+ ⠋ Container redis             Creating                                    0.0s
+Error response from daemon: Conflict. The container name "/redis" is already in
+use by container "...". You have to remove (or rename) that container to be
+able to reuse that name.
+```
+
+To do so, run `docker rmi simple_text_classifier_server:latest` (the image name will
+tab-autocomplete). If that fails you need to `docker ps -a` to list and then `docker rm` the ID
+of the container that's clashing. Then `rmi` will work, after which you can `docker rm` the
+container that has the `/redis` name attached, and finally then you can run the `compose` command.
+
+This time the server just started, a little too quietly: there was no message to tell me that it had
+succeeded and the address to load, just:
+
+```
+server  | 2022-07-17 19:40:58,704 INFO supervisord started with pid 1
+server  | 2022-07-17 19:40:59,708 INFO spawned: 'rq_00' with pid 9
+server  | 2022-07-17 19:40:59,711 INFO spawned: 'wsgi' with pid 10
+server  | 2022-07-17 19:41:00,797 INFO success: rq_00 entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+server  | 2022-07-17 19:41:00,797 INFO success: wsgi entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+```
+
+I wanted to see the entire build happen again so I deleted the container and the images and re-ran.
+This gave the full build output, and the same success log from the `server` container, however there
+was no local server for me to connect to!
+
+Running `curl http://localhost:9090/` gave "Internal Server Error", with no debug output.
+
+A cursory review of the config showed that the logs were going to the `logs` directory in the
+current working directory, and in particular `uwsgi.log` contained a syntax bug in my code:
+
+```
+Traceback (most recent call last):
+  File "./_wsgi.py", line 7, in <module>
+    from layoutlmv3 import LayoutLMv3Classifier
+  File "<fstring>", line 1
+    (self.from_name=)
+                   ^
+SyntaxError: invalid syntax
+```
+
+This was in fact from trying to use Python 3.8+ syntax in a Python 3.7 container.
+Apparently you can currently upgrade to 3.8 [but not 3.9](https://github.com/heartexlabs/label-studio/issues/1285).
+(I did this by changing the Dockerfile and recreating with the compose command again).
+
+```sh
+docker ps -a
+docker rm #id_of_redis_container #id_of_layoutlmv3_container
+docker images
+docker rmi redis:alpine layoutlmv3_server:latest
+```
+
+Which rebuilt the image for Python 3.8.
+
+This log file was also littered with warnings about running uWSGI as root ("use the `--uid` flag")
+
+After rebuilding, and reviewing the `uwsgi.log` again, I came across some further bugs in my code.
+This time:
+
+```
+    from label_studio_ml.examples.layoutlmv3.components import (
+ModuleNotFoundError: No module named 'label_studio_ml.examples'
+```
+
+The 'package' here should be the backend, not the repo of multiple backends, d'oh!
+
+This source code is 'baked in' to the Docker image, so once again I needed to delete containers and
+images. This time I automated it using a filter, and after noticing that it only requires there not
+to be a container, reduced it:
+
+```sh
+docker rm $(docker ps -a -q -f name=server) && docker rmi layoutlmv3_server:latest
+docker compose up
+```
+
+I now got the logged traceback
+
+```
+  File "/app/./_wsgi.py", line 7, in <module>
+    from layoutlmv3 import LayoutLMv3Classifier
+  File "/app/./layoutlmv3.py", line 18, in <module>
+    from layoutlmv3.components import (
+ModuleNotFoundError: No module named 'layoutlmv3.components'; 'layoutlmv3' is not a package
+```
+
+I couldn't get a package structure by sprinkling `__init__.py` around like usually,
+so I dumped the `__package__` and `__file__` variables to the log:
+
+```
+PACKAGE IS  FILE IS /app/./layoutlmv3.py
+```
+
+So there is no package to perform relative imports with regards to, and the file is simply called.
+I'm not sure I know enough to debug further. Direct imports work however, so I just renamed all my
+modules to have a `layoutlmv3_` prefix (for code readability, despite the ugly effect on the directory).
+
+With that, I was rid of the `ModuleNotFoundError` tracebacks, and got some fresh ones to debug
+(each time calling my `docker rm` command after stopping the `docker compose` process and then
+calling it again to recreate the server with the newly edited source).
+
+> I needed `from __future__ import annotations` in all the modules (Python 3.8 has type support
+> 'backported')
+
+...et voila, the backend was running!
+
+```sh
+curl http://localhost:9090/
+```
+⇣
+```
+{"model_dir":"/data/models","status":"UP","v2":"true"}
+```
