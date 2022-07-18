@@ -2036,3 +2036,8 @@ curl http://localhost:9090/
 ```
 {"model_dir":"/data/models","status":"UP","v2":"true"}
 ```
+
+Additionally, if I call `sudo tail -f logs/uwsgi.log` in one shell and run the curl command in
+another (or curl the equivalent `/health` endpoint) I can see the log added to in real time:
+
+> `GET /health => generated 55 bytes in 0 msecs (HTTP/1.1 200) 2 headers in 71 bytes (1 switches on core 0)`
