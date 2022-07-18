@@ -28,6 +28,7 @@
       - [Handling images from local files and as URLs](#handling-images-from-local-files-and-as-urls)
     - [Training for in-the-loop fine-tuning](#training-for-in-the-loop-fine-tuning)
   - [Deploying and debugging the custom backend](#deploying-and-debugging-the-custom-backend)
+  - [Attaching the custom backend](#attaching-the-custom-backend)
 
 ## Background links
 
@@ -2041,3 +2042,154 @@ Additionally, if I call `sudo tail -f logs/uwsgi.log` in one shell and run the c
 another (or curl the equivalent `/health` endpoint) I can see the log added to in real time:
 
 > `GET /health => generated 55 bytes in 0 msecs (HTTP/1.1 200) 2 headers in 71 bytes (1 switches on core 0)`
+
+## Attaching the custom backend
+
+So now we have a running custom backend (in some potentially minimally viable state), and we can run
+Label Studio (`label-studio`) and login to access a saved project. In the project, in the Settings
+page, click "Machine Learning", "Add Model" and set the URL as `http://localhost:9090/`.
+
+This gave the following message:
+
+> Successfully connected to http://localhost:9090/ but it doesn't look like a valid ML backend.
+> Reason: 500 Server Error: INTERNAL SERVER ERROR for url: `http://localhost:9090/setup`.
+>
+> Check the ML backend server console logs to check the status. There might be
+> something wrong with your model or it might be incompatible with the current labeling configuration.
+
+Switching back to my log `tail` shell, I could see a Python error that had cause the internal server
+error:
+
+```
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/site-packages/label_studio_ml/exceptions.py", line 39, in
+exception_f
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.8/site-packages/label_studio_ml/api.py", line 50, in _setup
+    model = _manager.fetch(project, schema, force_reload, hostname=hostname,
+access_token=access_token)
+  File "/usr/local/lib/python3.8/site-packages/label_studio_ml/model.py", line 502, in fetch
+    model = cls.model_class(label_config=label_config, **kwargs)
+  File "/app/./layoutlmv3.py", line 48, in __init__
+    self.processor = self.tokenizer_cls.from_pretrained(self.hf_hub_name)
+AttributeError: 'LayoutLMv3Classifier' object has no attribute 'tokenizer_cls'
+
+[Mon Jul 18 17:56:17 2022] POST /setup => generated 888 bytes in 3 msecs (HTTP/1.1 500) 2 headers in 91 bytes (1 switches on core 0)
+```
+
+I double checked it was definitely caused by the `/setup` endpoint being called by clicking
+"Validate and Save" on the Label Studio "Add model" modal, and indeed this error message got
+duplicated.
+
+At this point I:
+
+- Stopped the `docker compose` process
+- Cancelled the `tail` process
+- Left `label-studio` running
+- Edited the model module to fix the bug (and prayed that was the only one)
+- Re-ran the `docker rm` command and restarted `docker compose` as above.
+
+This time I got a little pause before the error:
+
+> Successfully connected to http://localhost:9090/ but it doesn't look like a valid ML backend.
+> Reason: HTTPConnectionPool(host='localhost', port=9090): Read timed out. (read timeout=3.0).
+> 
+> Check the ML backend server console logs to check the status. There might be
+> something wrong with your model or it might be incompatible with the current labeling configuration.
+
+This time it'd gotten a bit further:
+
+```
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/site-packages/label_studio_ml/exceptions.py", line 39, in
+exception_f
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.8/site-packages/label_studio_ml/api.py", line 50, in _setup
+    model = _manager.fetch(project, schema, force_reload, hostname=hostname,
+access_token=access_token)
+  File "/usr/local/lib/python3.8/site-packages/label_studio_ml/model.py", line 502, in fetch
+    model = cls.model_class(label_config=label_config, **kwargs)
+  File "/app/./layoutlmv3.py", line 50, in __init__
+    self.labels = self.info["labels"]
+AttributeError: 'LayoutLMv3Classifier' object has no attribute 'info'
+```
+
+This came from
+
+```py
+class LayoutLMv3Classifier(LabelStudioMLBase):
+    control_type: str = "RectangleLabels"
+    object_type: str = "Image"
+    hf_hub_name: str = "microsoft/layoutlmv3-base"
+    hf_model_cls: Type = LayoutLMv3ForTokenClassification
+    hf_processor_cls: Type = LayoutLMv3Processor
+    detection_source: str = f"${object_type}".lower()
+    detection_type: str = control_type.lower()
+
+    def __init__(self, **kwargs):
+        super(LayoutLMv3Classifier, self).__init__(**kwargs)
+        self.load_config()
+        self.processor = self.hf_processor_cls.from_pretrained(self.hf_hub_name)
+        if not self.train_output:
+            self.labels = self.info["labels"]
+            self.reset_model()
+            load_repr = "Initialised with"
+        else:
+            self.load(self.train_output)
+            load_repr = "Loaded from train output with"
+        logger.info(f"{load_repr} {self.from_name=}, {self.to_name=}, {self.labels=!s}")
+```
+
+I guess I'm supposed to hardcode the labels into the model. The attribute `self.info` is used
+_nowhere_ else in the code: it matches code in the BERT and SimpleTextClassifier examples.
+
+I created the labels when I did some initial labelling, and from parsing the export JSON I can get
+them back:
+
+```py
+>>> {x["rectanglelabels"][0] for x in d[0]["label"]}
+{'intra_ref_redirect_command', 'intra_ref_redirect_referent_name', 'partial_referent_name',
+'ref_page_num', 'page_num', 'section_break', 'referent_synonym_or_specifier', 'section_header',
+'referent_name', 'ref_section_header'}
+```
+
+I've copied the order I input them into the interface, and made an enum, and the same `id2label` and
+`label2id` functions that Niels did.
+
+```py
+from enum import Enum
+
+class Labels(Enum):
+    referent_name = 1
+    ref_page_num = 2
+    page_num = 3
+    section_header = 4
+    ref_section_header = 5
+    intra_ref_redirect_command = 6
+    intra_ref_redirect_referent_name = 7
+    partial_referent_name = 8
+    referent_synonym_or_specifier = 9
+    section_break = 0
+
+def label2id() -> dict:
+    return {k.name: k.value for k in Labels}
+
+def id2label() -> dict:
+    return {k.value: k.name for k in Labels}
+```
+
+There's a bit of a catch 22 at play here: to label effectively I need to have my interface set up.
+To set up my labelling interface I need to have a fine-tuned model to load (at the least, labels) from.
+
+One workaround I can see is to fine-tune a model with just one category (e.g. `page_num`: the
+page number), and then 'bootstrap' from that, by getting the more efficient training loop set up.
+
+In other words: **don't try and create a custom model and a backend for it in one go**. Instead:
+
+1. Create a custom dataset
+2. Somehow (however you can) get a few annotations for (at least) a single class into the dataset.
+3. Fine-tune LayoutLMv3 on this minimal dataset (don't need to have examples for all the features,
+   model will just learn to never assign them).
+4. Hook the fine-tuned model backend into Label Studio, to thereby incrementally complete your
+   dataset annotation.
+5. Iteratively repeat the fine-tuning (from scratch), 'bootstrapping' the annotation process.
