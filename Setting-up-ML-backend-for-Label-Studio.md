@@ -2193,3 +2193,10 @@ In other words: **don't try and create a custom model and a backend for it in on
 4. Hook the fine-tuned model backend into Label Studio, to thereby incrementally complete your
    dataset annotation.
 5. Iteratively repeat the fine-tuning (from scratch), 'bootstrapping' the annotation process.
+
+While thinking along these lines, I also realised I had subtly given myself a particularly hard
+task: not just set up a ML model backend, but do so without an intermediate working model.
+The example of a LayoutLMv3 model fine-tuned on FUNSD would be easier to set up, and once that was
+done I could take it a step further by applying it to my model.
+
+Therefore I duplicated the backend and renamed that example directory `layoutlmv3_funsd`.
