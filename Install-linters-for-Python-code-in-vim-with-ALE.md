@@ -106,6 +106,8 @@ Available Linters: ['bandit', 'cspell', 'flake8', 'flakehell', 'jedils', 'mypy',
 
 ### Quietening ALE
 
+#### Freezing the sign gutter
+
 The default behaviour for ALE is to introduce a "sign gutter" along the left hand side of your code,
 that shifts the entire code file along -- quite visually disruptive.
 
@@ -120,4 +122,8 @@ You can either keep the gutter open at all times with
 let g:ale_sign_column_always = 1
 ```
 
-or turn it off (TODO: how to turn off the gutter?)
+#### Hiding the gutter
+
+Another option would be to hide the sign gutter entirely
+
+- TODO: how to turn off the sign gutter?
