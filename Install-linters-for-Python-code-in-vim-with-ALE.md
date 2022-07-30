@@ -78,6 +78,11 @@ You 'fix' files with the linters installed in this way by calling `ALEFix` if yo
 
 ## Troubleshooting
 
+### Linters vs. fixers
+
+Linters and fixers are not the same! In my case I'm more interested in fixers (for now). Read
+carefully (I missed this distinction at first).
+
 ### Identifying installed/enable/active linters
 
 To see the current config when editing a file activated for ALE (i.e. in a language you installed it for),
@@ -146,6 +151,13 @@ let g:ale_linters_ignore = ["flake8", "mypy", "pylint", "pyright"]
 Now the `:ALEInfo`'s _Command History_ section was empty. When I saved a file however,
 the edits were still made: just any feedback from them was silenced. In a way desirable,
 but in another (not a controlled usage) very much not!
+
+I wanted to **disable** these not just ignore their warnings and errors. This is controlled with:
+
+```vim
+" Only run linters named in ale_linters settings.
+let g:ale_linters_explicit = 1
+```
 
 - TODO: debug black and isort being 'suggested' but not 'available' or 'enabled'
   - I presume the ftplugin file is not being read...?
