@@ -43,45 +43,35 @@ Options are documented in
 ## Installing linters with ALE
 
 > The recommended way to configure fixers is to define a List in an ftplugin file.
-
-```vim
-" In ~/.vim/ftplugin/javascript.vim, or somewhere similar.
-
-" Fix files with prettier, and then ESLint.
-let b:ale_fixers = ['prettier', 'eslint']
-" Equivalent to the above.
-let b:ale_fixers = {'javascript': ['prettier', 'eslint']}
-```
+> 
+> ```vim
+> " In ~/.vim/ftplugin/javascript.vim, or somewhere similar.
+> 
+> " Fix files with prettier, and then ESLint.
+> let b:ale_fixers = ['prettier', 'eslint']
+> " Equivalent to the above.
+> let b:ale_fixers = {'javascript': ['prettier', 'eslint']}
+> ```
 
 At the time of writing, searching
 [grep.app](https://grep.app/search?q=let%20b%3Aale_fixers%20%3D%20%7B)
 does not bring up any examples for Python. I tried:
 
-```vim
-" In ~/.vim/ftplugin/python.vim, or somewhere similar.
-
-" Fix files with isort, and then black.
-let b:ale_fixers = {'python': ['isort', 'black']}
-```
-
-This is pretty much what's recommended
-[over on StackOverflow](https://stackoverflow.com/a/67629496/2668831),
-with an additional example of configuring `isort` with extra option flags:
-
-```vim
-let g:ale_python_isort_options = '--profile black -l 100'
-```
-
-> If you want to automatically fix files when you save them, you need to turn a setting on in vimrc.
+1. Put this in `.vimrc` (to automatically fix files when you save them):
 
 ```vim
 " Set this variable to 1 to fix files when you save them.
 let g:ale_fix_on_save = 1
 ```
 
-Putting this together:
+2. Put this in `~/.vim/ftplugin/python.vim`
+   (as recommended [on StackOverflow](https://stackoverflow.com/a/67629496/)):
 
-1. Add 
+```vim
+" Fix files with isort, and then black.
+let b:ale_fixers = {'python': ['isort', 'black']}
+let g:ale_python_isort_options = '--profile black -l 100'
+```
 
 ## Using linters with ALE
 
