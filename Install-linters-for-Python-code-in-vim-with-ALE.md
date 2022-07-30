@@ -104,7 +104,48 @@ Available Linters: ['bandit', 'cspell', 'flake8', 'flakehell', 'jedils', 'mypy',
   'yapf' - Fix Python files with yapf.
 ```
 
-- Note that there are more running than were configured to run!
+> :warning: There are more running than were not configured to run, and the ones I did configure to
+> run aren't running!
+
+If you scroll down to the bottom of the `:ALEInfo` output you see the cause: these are all run as
+arguments to `/bin/bash -c`:
+
+```
+  Command History:
+(finished - exit code 127) ['/bin/bash', '-c', '''pylint'' --version']
+<<<OUTPUT STARTS>>>
+/bin/bash: pylint: command not found
+<<<OUTPUT ENDS>>>
+(executable check - success) flake8
+(finished - exit code 0) ['/bin/bash', '-c', 'cd ''/home/louis/dev/testing/ale'' && ''flake8'' --version']
+<<<OUTPUT STARTS>>>
+4.0.1 (mccabe: 0.6.1, pycodestyle: 2.8.0, pyflakes: 2.4.0) CPython 3.9.7 on Linux
+<<<OUTPUT ENDS>>>
+(executable check - success) mypy
+(finished - exit code 1) ['/bin/bash', '-c', 'cd ''/home/louis/dev/testing/ale'' && ''mypy'' --show-column-numbers --shadow-file ''/home/louis/dev/testing/ale/namedconstant.py'' ''/tmp/v6fBvfM/1/namedconstant.py'' ''/home/louis/dev/testing/ale/namedconstant.py''']
+<<<OUTPUT STARTS>>>
+namedconstant.py:1:1: error: Cannot find implementation or library stub for module named "aenum"
+namedconstant.py:1:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+namedconstant.py:2:1: error: Cannot find implementation or library stub for module named "classprop_util"
+Found 2 errors in 1 file (checked 1 source file)
+<<<OUTPUT ENDS>>>
+(executable check - failure) pylint
+(executable check - failure) pyright-langserver
+(finished - exit code 1) ['/bin/bash', '-c', 'cd ''/home/louis/dev/testing/ale'' && ''flake8'' --format=default --stdin-display-name ''/home/louis/dev/testing/ale/namedconstant.py'' - < ''/tmp/v6fBvfM/2/namedconstant.py''']
+<<<OUTPUT STARTS>>>
+/home/louis/dev/testing/ale/namedconstant.py:4:1: E302 expected 2 blank lines, found 1
+/home/louis/dev/testing/ale/namedconstant.py:25:5: E265 block comment should start with '# '
+```
+
+To debug this, the first step was to switch off the ones that were configured to run by setting
+
+```vim
+let g:ale_linters_ignore = ["flake8", "mypy", "pylint", "pyright"]
+```
+
+Now the `:ALEInfo`'s _Command History_ section was empty.
+
+- TODO: debug black and isort being 'suggested' but not 'available' or 'enabled'
 
 ### Quietening ALE
 
@@ -133,17 +174,29 @@ You can either keep the gutter open at all times with
 let g:ale_sign_column_always = 1
 ```
 
-#### Reducing visual distraction of the sign gutter
+#### Turning off gutter background highlighting
 
 The sign gutter uses red background highlighting for errors and orange for warnings,
 which can be turned off with the following in `~/.vimrc`:
 
 ```vim
+" Set this in your vimrc file to disable sign gutter highlighting
 highlight clear ALEErrorSign
 highlight clear ALEWarningSign
 ```
 
 This leaves just the grey gutter background and black background where there is a sign/warning.
+
+#### Turning off code background highlighting
+
+The code itself is also marked at the position of errors, not just in the gutter beside it.
+
+To turn this off:
+
+```vim
+" Set this in your vimrc file to disable highlighting
+let g:ale_set_highlights = 0
+```
 
 #### Hiding the gutter
 
