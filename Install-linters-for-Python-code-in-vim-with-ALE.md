@@ -40,6 +40,10 @@ let b:ale_fixers = {'python': ['isort', 'black']}
 let g:ale_python_isort_options = '--profile black -l 88'
 ```
 
+> **Note** typically you'll find the defaults to use here in either
+> - `pyproject.toml` ([e.g.](https://github.com/lmmx/py-pkg-cc-template/blob/master/%7B%7Bcookiecutter.hyphenated%7D%7D/pyproject.toml))
+> - `.pre-commit-config.yaml` ([e.g.](https://github.com/lmmx/py-pkg-cc-template/blob/master/%7B%7Bcookiecutter.hyphenated%7D%7D/.pre-commit-config.yaml))
+
 ## Using linters with ALE
 
 You 'fix' files with the linters installed in this way by calling `ALEFix`
