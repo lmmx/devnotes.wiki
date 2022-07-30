@@ -104,7 +104,18 @@ Available Linters: ['bandit', 'cspell', 'flake8', 'flakehell', 'jedils', 'mypy',
   'yapf' - Fix Python files with yapf.
 ```
 
+- Note that there are more running than were configured to run!
+
 ### Quietening ALE
+
+ALE does not attempt to 'fade into the background' of development, but instead commandeers the vim
+UI as a linting readout. This is very different to the behaviour of the `vim-go` plugin (which
+simply "does its job and gets out of your way").
+
+By default, ALE uses the strongest visual cues available to direct attention. As an initial user
+this is off-putting (I came for automatic rewriting, not to recreate an IDE).
+
+Each to their own, but below I outline how to disable this behaviour in ALE.
 
 #### Freezing the sign gutter
 
@@ -121,6 +132,18 @@ You can either keep the gutter open at all times with
 ```vim
 let g:ale_sign_column_always = 1
 ```
+
+#### Reducing visual distraction of the sign gutter
+
+The sign gutter uses red background highlighting for errors and orange for warnings,
+which can be turned off with the following in `~/.vimrc`:
+
+```vim
+highlight clear ALEErrorSign
+highlight clear ALEWarningSign
+```
+
+This leaves just the grey gutter background and black background where there is a sign/warning.
 
 #### Hiding the gutter
 
