@@ -14,32 +14,6 @@ cd ~/.vim/bundle
 git clone https://github.com/dense-analysis/ale.git
 ```
 
-## About ALE
-
-To quote from the [README](https://github.com/dense-analysis/ale#usage-fixing):
-
-> ALE offers support for fixing code with command line tools in a non-blocking
-> manner with the :ALEFix feature, supporting tools in many languages,
-> like `prettier`, `eslint`, `autopep8`, and more.
-
-- There are a ton of these: recently I've used `flake8-bugbear` and `pandas-vet`.
-- My standard set of linters that themselves modify code is:
-  `isort` (reorder imports), `black` (enforce standard code style),
-  and `autoflake8` (remove unused imports)
-
-It also claims to be efficient
-
-> One of ALE's general missions is that you won't pay for the features that
-> you don't use.
-
-The work is done in the background upon opening new buffers or editing files.
-
-Options are documented in
-[the vim help file](https://github.com/dense-analysis/ale/blob/master/doc/ale.txt)
-
-- `:help ale-options` for global options
-- `:help ale-integration-options` for specific linters
-
 ## Installing linters with ALE
 
 > The recommended way to configure fixers is to define a List in an ftplugin file.
@@ -76,4 +50,28 @@ let g:ale_python_isort_options = '--profile black -l 100'
 
 You 'fix' files with the linters installed in this way by calling `ALEFix`
 
+## About ALE
 
+To quote from the [README](https://github.com/dense-analysis/ale#usage-fixing):
+
+> ALE offers support for fixing code with command line tools in a non-blocking
+> manner with the :ALEFix feature, supporting tools in many languages,
+> like `prettier`, `eslint`, `autopep8`, and more.
+
+- There are a ton of these: recently I've used `flake8-bugbear` and `pandas-vet`.
+- My standard set of linters that themselves modify code is:
+  `isort` (reorder imports), `black` (enforce standard code style),
+  and `autoflake8` (remove unused imports)
+
+It also claims to be efficient
+
+> One of ALE's general missions is that you won't pay for the features that
+> you don't use.
+
+The work is done in the background upon opening new buffers or editing files.
+
+Options are documented in
+[the vim help file](https://github.com/dense-analysis/ale/blob/master/doc/ale.txt)
+
+- `:help ale-options` for global options
+- `:help ale-integration-options` for specific linters
