@@ -156,9 +156,6 @@ few by name, you put them in a list `ale_linters_ignore`. **Note:** for _linters
 let g:ale_linters_ignore = ["flake8", "mypy", "pylint", "pyright"]
 ```
 
-- TODO: debug black and isort being 'suggested' but not 'available' or 'enabled'
-  - I presume the ftplugin file is not being read...?
-
 ### Quietening ALE
 
 ALE does not attempt to 'fade into the background' of development, but instead commandeers the vim
