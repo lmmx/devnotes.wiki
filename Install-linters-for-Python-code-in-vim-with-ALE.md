@@ -29,13 +29,15 @@ git clone https://github.com/dense-analysis/ale.git
 let g:ale_fix_on_save = 1
 ```
 
-2. Then define a List in an ftplugin file at `~/.vim/ftplugin/python.vim`
-   (as recommended [on StackOverflow](https://stackoverflow.com/a/67629496/)):
+2. Then define a List in an ftplugin file at `~/.vim/ftplugin/python.vim`,
+   (after `mkdir -p ~/.vim/ftplugin` in my case),
+   similar to the suggestion [here](https://stackoverflow.com/a/67629496/)
+   [but with the standard line length]:
 
 ```vim
 " Fix files with isort, and then black.
 let b:ale_fixers = {'python': ['isort', 'black']}
-let g:ale_python_isort_options = '--profile black -l 100'
+let g:ale_python_isort_options = '--profile black -l 88'
 ```
 
 ## Using linters with ALE
