@@ -30,6 +30,12 @@ Options are documented in
 - `:help ale-options` for global options
 - `:help ale-integration-options` for specific linters
 
+### Linters vs. fixers
+
+In ALE's terminology, _linters_ find errors at certain lines (think `mypy` and `flake8`),
+and _fixers_ reformat the code following some rule (think `isort` and `black`).
+In my case I'm primarily interested in using fixers (YMMV!).
+
 ## Requirements
 
 ALE requires vim 8+ (mine is 8.1 at time of writing, in 2022)
@@ -77,11 +83,6 @@ You 'fix' files with the linters installed in this way by calling `ALEFix` if yo
 `ale_fix_on_save` option to `0` (off).
 
 ## Troubleshooting
-
-### Linters vs. fixers
-
-Linters and fixers are not the same! In my case I'm more interested in fixers (for now). Read
-carefully (I missed this distinction at first).
 
 ### Identifying installed/enable/active linters
 
