@@ -36,6 +36,10 @@ In ALE's terminology, _linters_ find errors at certain lines (think `mypy` and `
 and _fixers_ reformat the code following some rule (think `isort` and `black`).
 In my case I'm primarily interested in using fixers (YMMV!).
 
+When you save a file, edits should be made if your _fixers_ are set up properly:
+the _fixers_ run on save, the _linters_ are run during editing. Running `:ALEInfo` will list
+your available/enabled/ignored linters (but only "suggested" fixers).
+
 ## Requirements
 
 ALE requires vim 8+ (mine is 8.1 at time of writing, in 2022)
@@ -125,8 +129,10 @@ The `:ALEInfo` command lists some more suggested fixers (familiar to users of `p
   'yapf' - Fix Python files with yapf.
 ```
 
-If you scroll down to the bottom of the `:ALEInfo` output you see the cause: these are all run as
-arguments to `/bin/bash -c`:
+## Linter command execution
+
+If you scroll down to the bottom of the `:ALEInfo` output you see how the linters run,
+with arguments to `/bin/bash -c`:
 
 ```
   Command History:
@@ -141,15 +147,14 @@ arguments to `/bin/bash -c`:
 ...
 ```
 
-To debug this, the first step was to switch off the ones that were configured to run by setting
+## Hiding linter output
+
+I recommend only using explicitly enabled linters. If you choose to use them all, and want to hide a
+few by name, you put them in a list `ale_linters_ignore`. **Note:** for _linters_ not _fixers_.
 
 ```vim
 let g:ale_linters_ignore = ["flake8", "mypy", "pylint", "pyright"]
 ```
-
-Now the `:ALEInfo`'s _Command History_ section was empty. When I saved a file however,
-edits were still made: that's because the _fixers_ run on save, the _linters_ are run during
-editing.
 
 - TODO: debug black and isort being 'suggested' but not 'available' or 'enabled'
   - I presume the ftplugin file is not being read...?
