@@ -228,3 +228,21 @@ is to turn off the 'linters' (**note**: not the 'fixers').
 
 You can achieve this by activating the `ale_linters_explicit` flag (see above)
 and not setting any linters in `ale_linters`.
+
+---
+
+## Ideas to implement
+
+### Leaving the gutter open if any linters are in use
+
+A nice solution to bring in linters deliberately might be to activate them for a particular buffer
+or to uncomment them at a particular time. In this case, I think personally I'd prefer to leave the
+gutter always open.
+
+I'd also like to know if/how to jump between highlighted points when using linters in this way.
+
+For flake8, it could be more trouble than it's worth compared to manually reviewing them, or it
+could be useful to use a combination of manual bulk review and stepping through them in the editor
+itself.
+
+For flake8, I recommend a config to reduce false positives of `--max-line-length=88 --extend-ignore=E203,E501,`
