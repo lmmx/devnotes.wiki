@@ -191,7 +191,7 @@ The relevant part of the docs
 show these are the 'sign gutter' containing `ale_sign_error` (default: `'>>'`)
 and `ale_sign_warning` (default: `'--'`). These cannot be set to the empty string.
 
-You can either keep the gutter open at all times with
+You can keep the gutter open at all times with
 
 ```vim
 let g:ale_sign_column_always = 1
