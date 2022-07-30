@@ -22,17 +22,6 @@ git clone https://github.com/dense-analysis/ale.git
 
 ## Installing linters with ALE
 
-> The recommended way to configure fixers is to define a List in an ftplugin file.
-> 
-> ```vim
-> " In ~/.vim/ftplugin/javascript.vim, or somewhere similar.
-> 
-> " Fix files with prettier, and then ESLint.
-> let b:ale_fixers = ['prettier', 'eslint']
-> " Equivalent to the above.
-> let b:ale_fixers = {'javascript': ['prettier', 'eslint']}
-> ```
-
 1. Put this in `.vimrc` (to automatically fix files when you save them):
 
 ```vim
@@ -40,7 +29,7 @@ git clone https://github.com/dense-analysis/ale.git
 let g:ale_fix_on_save = 1
 ```
 
-2. Put this in `~/.vim/ftplugin/python.vim`
+2. Then define a List in an ftplugin file at `~/.vim/ftplugin/python.vim`
    (as recommended [on StackOverflow](https://stackoverflow.com/a/67629496/)):
 
 ```vim
