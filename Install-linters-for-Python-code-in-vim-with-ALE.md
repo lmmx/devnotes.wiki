@@ -143,9 +143,12 @@ To debug this, the first step was to switch off the ones that were configured to
 let g:ale_linters_ignore = ["flake8", "mypy", "pylint", "pyright"]
 ```
 
-Now the `:ALEInfo`'s _Command History_ section was empty.
+Now the `:ALEInfo`'s _Command History_ section was empty. When I saved a file however,
+the edits were still made: just any feedback from them was silenced. In a way desirable,
+but in another (not a controlled usage) very much not!
 
 - TODO: debug black and isort being 'suggested' but not 'available' or 'enabled'
+  - I presume the ftplugin file is not being read...?
 
 ### Quietening ALE
 
