@@ -50,15 +50,21 @@ let g:ale_python_isort_options = '--profile black -l 88'
 You 'fix' files with the linters installed in this way by calling `ALEFix` if you set the
 `ale_fix_on_save` option to `0` (off).
 
-## Quietening ALE
+## Troubleshooting
+
+### Identifying installed/enable/active linters
+
+WIP
+
+### Quietening ALE
 
 The default behaviour for ALE is to introduce a "sign gutter" along the left hand side of your code,
 that shifts the entire code file along -- quite visually disruptive.
 
 The relevant part of the docs
 [here](https://github.com/dense-analysis/ale/blob/e10fcf22dcc0441da3c984e26ae2e467b0ae554f/doc/ale.txt#L2154-L2205)
-shows that this can be modified by setting `ale_sign_error` to the empty string (default: `'>>'`)
-and `ale_sign_warning` likewise (default: `'--'`).
+show these are the 'sign gutter' containing `ale_sign_error` (default: `'>>'`)
+and `ale_sign_warning` (default: `'--'`). These cannot be set to the empty string.
 
 ## About ALE
 
