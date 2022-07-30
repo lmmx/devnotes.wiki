@@ -33,9 +33,6 @@ git clone https://github.com/dense-analysis/ale.git
 > let b:ale_fixers = {'javascript': ['prettier', 'eslint']}
 > ```
 
-- [grep.app](https://grep.app/search?q=let%20b%3Aale_fixers%20%3D%20%7B)
-  has some examples for other languages
-
 1. Put this in `.vimrc` (to automatically fix files when you save them):
 
 ```vim
