@@ -52,9 +52,9 @@ cd ~/.vim/bundle
 git clone https://github.com/dense-analysis/ale.git
 ```
 
-## Installing linters with ALE
+## Installing 'fixers' (linters that reformat code) with ALE
 
-1. Put this in `.vimrc` (to automatically fix files when you save them):
+1. Put this in `.vimrc` (to automatically 'fix' files using the specified 'fixers' when you save them):
 
 ```vim
 " Set this variable to 1 to fix files when you save them.
@@ -77,17 +77,12 @@ let g:ale_python_isort_options = '--profile black -l 88'
 > or
 > `.pre-commit-config.yaml` ([e.g.](https://github.com/lmmx/py-pkg-cc-template/blob/master/%7B%7Bcookiecutter.hyphenated%7D%7D/.pre-commit-config.yaml))
 
-## Using linters with ALE
-
 You 'fix' files with the linters installed in this way by calling `ALEFix` if you set the
 `ale_fix_on_save` option to `0` (off).
 
-## Troubleshooting
+## Using 'linters' (linters that indicate problems in code) with ALE
 
-### Identifying installed/enable/active linters
-
-To see the current config when editing a file activated for ALE (i.e. in a language you installed it for),
-run `:ALEInfo`. For me this gives:
+The `:ALEInfo` status shows the available 'linters': by default there are many.
 
 ```
  Current Filetype: python
@@ -96,6 +91,26 @@ Available Linters: ['bandit', 'cspell', 'flake8', 'flakehell', 'jedils', 'mypy',
 'vulture']
   Enabled Linters: ['flake8', 'mypy', 'pylint', 'pyright']
   Ignored Linters: []
+```
+
+The chaotic default is to run _all_ of the available linters, all of the time.
+This is obviously detrimental to focus due to false positives.
+
+To only run specified linters while editing, set:
+
+```vim
+" Only run linters named in ale_linters settings.
+let g:ale_linters_explicit = 1
+```
+---
+
+## Tips and further configuration
+
+### More fixers
+
+The `:ALEInfo` command lists some more suggested fixers (familiar to users of `pre-commit`):
+
+```py
  Suggested Fixers:
   'add_blank_lines_for_python_control_statements' - Add blank lines before control statements.
   'autoflake' - Fix flake issues with autoflake.
@@ -110,9 +125,6 @@ Available Linters: ['bandit', 'cspell', 'flake8', 'flakehell', 'jedils', 'mypy',
   'yapf' - Fix Python files with yapf.
 ```
 
-> :warning: There are more running than were not configured to run, and the ones I did configure to
-> run aren't running!
-
 If you scroll down to the bottom of the `:ALEInfo` output you see the cause: these are all run as
 arguments to `/bin/bash -c`:
 
@@ -126,21 +138,7 @@ arguments to `/bin/bash -c`:
 (finished - exit code 0) ['/bin/bash', '-c', 'cd ''/home/louis/dev/testing/ale'' && ''flake8'' --version']
 <<<OUTPUT STARTS>>>
 4.0.1 (mccabe: 0.6.1, pycodestyle: 2.8.0, pyflakes: 2.4.0) CPython 3.9.7 on Linux
-<<<OUTPUT ENDS>>>
-(executable check - success) mypy
-(finished - exit code 1) ['/bin/bash', '-c', 'cd ''/home/louis/dev/testing/ale'' && ''mypy'' --show-column-numbers --shadow-file ''/home/louis/dev/testing/ale/namedconstant.py'' ''/tmp/v6fBvfM/1/namedconstant.py'' ''/home/louis/dev/testing/ale/namedconstant.py''']
-<<<OUTPUT STARTS>>>
-namedconstant.py:1:1: error: Cannot find implementation or library stub for module named "aenum"
-namedconstant.py:1:1: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
-namedconstant.py:2:1: error: Cannot find implementation or library stub for module named "classprop_util"
-Found 2 errors in 1 file (checked 1 source file)
-<<<OUTPUT ENDS>>>
-(executable check - failure) pylint
-(executable check - failure) pyright-langserver
-(finished - exit code 1) ['/bin/bash', '-c', 'cd ''/home/louis/dev/testing/ale'' && ''flake8'' --format=default --stdin-display-name ''/home/louis/dev/testing/ale/namedconstant.py'' - < ''/tmp/v6fBvfM/2/namedconstant.py''']
-<<<OUTPUT STARTS>>>
-/home/louis/dev/testing/ale/namedconstant.py:4:1: E302 expected 2 blank lines, found 1
-/home/louis/dev/testing/ale/namedconstant.py:25:5: E265 block comment should start with '# '
+...
 ```
 
 To debug this, the first step was to switch off the ones that were configured to run by setting
@@ -150,15 +148,8 @@ let g:ale_linters_ignore = ["flake8", "mypy", "pylint", "pyright"]
 ```
 
 Now the `:ALEInfo`'s _Command History_ section was empty. When I saved a file however,
-the edits were still made: just any feedback from them was silenced. In a way desirable,
-but in another (not a controlled usage) very much not!
-
-I wanted to **disable** these not just ignore their warnings and errors. This is controlled with:
-
-```vim
-" Only run linters named in ale_linters settings.
-let g:ale_linters_explicit = 1
-```
+edits were still made: that's because the _fixers_ run on save, the _linters_ are run during
+editing.
 
 - TODO: debug black and isort being 'suggested' but not 'available' or 'enabled'
   - I presume the ftplugin file is not being read...?
