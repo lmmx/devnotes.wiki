@@ -58,11 +58,22 @@ git clone https://github.com/dense-analysis/ale.git
 
 ## Installing 'fixers' (linters that reformat code) with ALE
 
-1. Put this in `.vimrc` (to automatically 'fix' files using the specified 'fixers' when you save them):
+1. Append to `.vimrc` to automatically 'fix' files using the specified 'fixers' when you save them,
+   tone down visual distraction when using linters, and only use explicitly specified linters
+   (thus this will disable all linters while editing without further configuration):
 
 ```vim
 " Set this variable to 1 to fix files when you save them.
 let g:ale_fix_on_save = 1
+
+" Tone down the visual distraction of the 'sign gutter' from any linters
+highlight clear ALEErrorSign
+highlight clear ALEWarningSign
+" Disable highlighting on code from any linters
+let g:ale_set_highlights = 0
+
+" Only run linters named in ale_linters settings.
+let g:ale_linters_explicit = 1
 ```
 
 2. Then define a List in an ftplugin file at `~/.vim/ftplugin/python.vim`,
@@ -83,6 +94,10 @@ let g:ale_python_isort_options = '--profile black -l 88'
 
 You 'fix' files with the linters installed in this way by calling `ALEFix` if you set the
 `ale_fix_on_save` option to `0` (off).
+
+I would personally want to avoid running fixers that delete code, such as `autoflake8`,
+as otherwise it'd be impossible to save code in intermediate states, and this could manifest subtly
+and create 'rework' (YMMV!)
 
 ## Using 'linters' (linters that indicate problems in code) with ALE
 
@@ -108,7 +123,7 @@ let g:ale_linters_explicit = 1
 ```
 ---
 
-## Tips and further configuration
+## Tips and further configuration explanation
 
 ### More fixers
 
@@ -208,8 +223,7 @@ let g:ale_set_highlights = 0
 
 #### Hiding the gutter
 
-As far as I can tell,
-the only way to hide the sign gutter entirely
+As far as I can tell, the only way to hide the sign gutter entirely
 is to turn off the 'linters' (**note**: not the 'fixers').
 
 You can achieve this by activating the `ale_linters_explicit` flag (see above)
