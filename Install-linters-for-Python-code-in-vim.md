@@ -53,9 +53,8 @@ Options are documented in
 > let b:ale_fixers = {'javascript': ['prettier', 'eslint']}
 > ```
 
-At the time of writing, searching
-[grep.app](https://grep.app/search?q=let%20b%3Aale_fixers%20%3D%20%7B)
-does not bring up any examples for Python. I tried:
+- [grep.app](https://grep.app/search?q=let%20b%3Aale_fixers%20%3D%20%7B)
+  has some examples for other languages
 
 1. Put this in `.vimrc` (to automatically fix files when you save them):
 
