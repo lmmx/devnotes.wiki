@@ -1,13 +1,19 @@
+## Motivation
+
 I had previously tried to use linters in vim without success,
 before finding "ALE" a tool with a "fixer" feature which lints on save,
 much like Go does (for imports, similar to Python's `isort`).
 
-- ALE requires vim 8+ (mine is 8.1 at time of writing, in 2022)
+## Requirements
 
-To install plugins for Vim I use Pathogen.
+ALE requires vim 8+ (mine is 8.1 at time of writing, in 2022)
 
-To install ALE with Pathogen run the following code
-(and "ensure you have the line `execute pathogen#infect()` in your `~/.vimrc` file"):
+To install plugins for Vim I use Pathogen (see the README for other plugin managers).
+The requirement is one line in `.vimrc`, which should already be there if you've used it before.
+
+> "ensure you have the line `execute pathogen#infect()` in your `~/.vimrc` file"
+
+## Installing ALE with Pathogen
 
 ```sh
 cd ~/.vim/bundle
