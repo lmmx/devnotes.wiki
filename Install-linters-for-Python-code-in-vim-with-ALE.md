@@ -159,8 +159,7 @@ let g:ale_linters_ignore = ["flake8", "mypy", "pylint", "pyright"]
 ### Quietening ALE
 
 ALE does not attempt to 'fade into the background' of development, but instead commandeers the vim
-UI as a linting readout. This is very different to the behaviour of the `vim-go` plugin (which
-simply "does its job and gets out of your way").
+UI as a linting readout. If I am using a linter, I'd prefer it to simply "do its job and get out of your way".
 
 By default, ALE uses the strongest visual cues available to direct attention. As an initial user
 this is off-putting (I came for automatic rewriting, not to recreate an IDE).
@@ -209,6 +208,9 @@ let g:ale_set_highlights = 0
 
 #### Hiding the gutter
 
-Another option would be to hide the sign gutter entirely
+As far as I can tell,
+the only way to hide the sign gutter entirely
+is to turn off the 'linters' (**note**: not the 'fixers').
 
-- TODO: how to turn off the sign gutter?
+You can achieve this by activating the `ale_linters_explicit` flag (see above)
+and not setting any linters in `ale_linters`.
