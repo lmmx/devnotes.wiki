@@ -40,8 +40,9 @@ let b:ale_fixers = {'python': ['isort', 'black']}
 let g:ale_python_isort_options = '--profile black -l 88'
 ```
 
-> :bulb: **Note:** typically you'll find the defaults to use here in either
+> :bulb: **Note:** typically you'll find the defaults to use here in 
 > `pyproject.toml` ([e.g.](https://github.com/lmmx/py-pkg-cc-template/blob/master/%7B%7Bcookiecutter.hyphenated%7D%7D/pyproject.toml))
+> or
 > `.pre-commit-config.yaml` ([e.g.](https://github.com/lmmx/py-pkg-cc-template/blob/master/%7B%7Bcookiecutter.hyphenated%7D%7D/.pre-commit-config.yaml))
 
 ## Using linters with ALE
