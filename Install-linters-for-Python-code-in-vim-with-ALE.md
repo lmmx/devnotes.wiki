@@ -80,7 +80,29 @@ You 'fix' files with the linters installed in this way by calling `ALEFix` if yo
 
 ### Identifying installed/enable/active linters
 
-WIP
+To see the current config when editing a file activated for ALE (i.e. in a language you installed it for),
+run `:ALEInfo`. For me this gives:
+
+```
+ Current Filetype: python
+Available Linters: ['bandit', 'cspell', 'flake8', 'flakehell', 'jedils', 'mypy', 'prospector',
+'pycodestyle', 'pydocstyle', 'pyflakes', 'pylama', 'pylint', 'pylsp', 'pyre', 'pyright', 'unimport',
+'vulture']
+  Enabled Linters: ['flake8', 'mypy', 'pylint', 'pyright']
+  Ignored Linters: []
+ Suggested Fixers:
+  'add_blank_lines_for_python_control_statements' - Add blank lines before control statements.
+  'autoflake' - Fix flake issues with autoflake.
+  'autoimport' - Fix import issues with autoimport.
+  'autopep8' - Fix PEP8 issues with autopep8.
+  'black' - Fix PEP8 issues with black.
+  'isort' - Sort Python imports with isort.
+  'pyflyby' - Tidy Python imports with pyflyby.
+  'remove_trailing_lines' - Remove all blank lines at the end of a file.
+  'reorder-python-imports' - Sort Python imports with reorder-python-imports.
+  'trim_whitespace' - Remove all trailing whitespace characters at the end of every line.
+  'yapf' - Fix Python files with yapf.
+```
 
 ### Quietening ALE
 
