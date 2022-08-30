@@ -30,10 +30,12 @@ Removing the non-English language lines leaves:
 ```desktop
 [Desktop Entry]
 Name=Blender
-GenericName=3D modeler
+GenericName=3D Modeller
 Comment=3D modeling, animation, rendering and post-production
-Keywords=3d;cg;modeling;animation;painting;sculpting;texturing;video editing;video tracking;rendering;render engine;cycles;game engine;python;
-Exec=blender %f
+Keywords=3d;cg;modeling;animation;painting;sculpting;texturing;video editing;video
+tracking;rendering;render engine;cycles;game engine;python;
+Exec=/home/louis/opt/bin/blender %f
+TryExec=/home/louis/opt/bin/blender
 Icon=blender
 Terminal=false
 Type=Application
@@ -58,4 +60,5 @@ cd ~/.local/share/applications
 wget "https://raw.githubusercontent.com/lmmx/desktops/master/blender.desktop"
 ```
 
-This didn't load the file (presumed it would become available on restart but no?)
+This should load the file immediately (if it doesn't show up something is wrong with your file,
+for me it was that I hadn't used the full path to the binary)
