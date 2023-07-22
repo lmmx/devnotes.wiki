@@ -48,5 +48,6 @@ Instead install from the tagged source then (as per the instructions in the READ
 
 ```sh
 git clone --depth 1 git@github.com:saulpw/visidata.git --tags v2.11.1 --single-branch
+cd v2.11.1
 pip install visidata/visidata/apps/vdsql
 ```
