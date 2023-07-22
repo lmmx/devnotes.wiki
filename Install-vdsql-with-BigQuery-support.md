@@ -47,7 +47,7 @@ pip install numpy ibis-framework[bigquery] vdsql[bigquery]
 Instead install from the tagged source then (as per the instructions in the README at `visidata/apps/vdsql`)
 
 ```sh
-git clone --depth 1 git@github.com:saulpw/visidata.git --tags v2.11.1 --single-branch
-cd v2.11.1
-pip install visidata/visidata/apps/vdsql
+git clone --depth 1 git@github.com:saulpw/visidata.git --single-branch
+pip install visidata
+# pip install visidata/visidata/apps/vdsql
 ```
