@@ -1,7 +1,3 @@
-```sh
-pip install numpy ibis-framework[bigquery] vdsql[bigquery]
-```
-
 - Go [here](https://cloud.google.com/sdk/docs/install) and copy the link to the 64 bit CLI tarball
 
 - `cd ~/opt`, `wget` the tarball into the directory
@@ -41,3 +37,16 @@ gcloud auth application-default login
 ```
 
 This should bring up the auth flow for Google Auth Library on your Google Cloud account
+
+At the time of writing if you install via the recommended route you get the incorrect result:
+
+```sh
+pip install numpy ibis-framework[bigquery] vdsql[bigquery]
+```
+
+Instead install from the tagged source then (as per the instructions in the README at `visidata/apps/vdsql`)
+
+```sh
+git clone --depth 1 git@github.com:saulpw/visidata.git --tags v2.11.1 --single-branch
+pip install visidata/visidata/apps/vdsql
+```
