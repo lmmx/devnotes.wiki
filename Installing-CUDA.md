@@ -1,3 +1,44 @@
+## CUDA 12.4, 2025
+
+I came across [this guide](https://www.if-not-true-then-false.com/2024/linux-mint-nvidia-guide/) for Linux Mint 22, it looks more thorough than my approach, specifically it avoids having to SSH into your machine
+
+- You can check your most recent available CUDA version [here](https://www.nvidia.com/en-us/drivers/results/), for me on RTX 3000 series that means driver 550.142 which corresponds to support for up to CUDA 12.4, so CUDA 12.4 it shall be.
+- There are [suggestions](https://askubuntu.com/a/368966) to use Ubuntu-optimised versions via apt rather than using the run scripts (for any distro)
+
+```sh
+apt list --installed | grep nvidia
+sudo apt purge --autoremove nvidia-prime-applet -y
+sudo apt autoclean
+```
+
+Download the latest driver
+
+- The URL for the wget call comes from [here](https://developer.nvidia.com/cuda-12-4-0-download-archive?target_os=Linux&target_arch=x86_64&Distribution=Ubuntu&target_version=22.04&target_type=runfile_local) (Ubuntu 22.04 distro, x86 arch, runfile)
+
+```sh
+cd ~/Downloads
+wget https://developer.download.nvidia.com/compute/cuda/12.4.0/local_installers/cuda_12.4.0_550.54.14_linux.run
+```
+
+Note that this is pretty big (4.1 GB) hence why you want to use a local runfile, you don't risk a cache miss or network issue etc. [it's just on your machine]
+
+While that's running, prepare to build (for me these were all present)
+
+```sh
+sudo apt install -y build-essential gcc g++ make dkms
+```
+
+I also saw this suggested [here](https://www.if-not-true-then-false.com/2024/linux-mint-nvidia-guide/) and so on, I didn't take this route:
+
+```sh
+echo "blacklist nouveau" | sudo tee /etc/modprobe.d/blacklist-nouveau.conf
+echo "options nouveau modeset=0" | sudo tee -a /etc/modprobe.d/blacklist-nouveau.conf
+sudo update-initramfs -u
+sudo reboot
+```
+
+## CUDA 11.2, 2021
+
 As the
 [guide](https://ubuntu.com/tutorials/gpu-data-processing-inside-lxd#4-install-the-cuda-toolkit)
 within Ubuntu's tutorial for GPU data processing inside LXD says, the best way to install CUDA
