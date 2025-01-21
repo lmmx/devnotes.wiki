@@ -101,11 +101,11 @@ I did that but I still needed to run this to get it to work:
 newgrp docker
 ```
 
+- Problem: it turned out this was because newgrp docker "put me in" the group temporarily, it didn't persist in a new terminal!
+- Solution: the `newgrp docker` apparently needed **another restart** to be applied.
+
 I could then successfully run:
 
 ```sh
 docker run hello-world
 ```
-
-- Problem: it turned out this was because newgrp docker "put me in" the group temporarily, it didn't persist in a new terminal!
-- Solution: the `newgrp docker` apparently needed **another restart** to be applied.
