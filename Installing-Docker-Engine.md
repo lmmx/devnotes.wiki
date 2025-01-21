@@ -107,4 +107,5 @@ I could then successfully run:
 docker run hello-world
 ```
 
-but it turned out this was because newgrp docker "put me in" the group temporarily, it didn't persist in a new terminal!
+- Problem: it turned out this was because newgrp docker "put me in" the group temporarily, it didn't persist in a new terminal!
+- Solution: the `newgrp docker` apparently needed **another restart** to be applied.
