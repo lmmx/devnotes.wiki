@@ -5,7 +5,7 @@ The following guide is for me, on Linux Mint (Ubuntu base distro).
 First remove old versions
 
 ```sh
-sudo apt-get remove docker docker-engine docker.io containerd runc
+for pkg in docker.io docker-compose docker-compose-v2 docker-doc podman-docker docker docker-engine containerd runc; do sudo apt-get remove $pkg; done
 ```
 
 This did nothing...
