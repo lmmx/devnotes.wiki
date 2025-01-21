@@ -84,4 +84,11 @@ could run.
 
 ## Linux post-install
 
-https://docs.docker.com/engine/install/linux-postinstall/
+- [Official guide](https://docs.docker.com/engine/install/linux-postinstall/)
+
+```sh
+sudo groupadd docker # already exists
+sudo usermod -aG docker $USER
+```
+
+> Log out and log back in so that your group membership is re-evaluated.
