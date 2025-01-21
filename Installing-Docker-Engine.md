@@ -94,3 +94,17 @@ sudo usermod -aG docker $USER
 ```
 
 > Log out and log back in so that your group membership is re-evaluated.
+
+I did that but I still needed to run this to get it to work:
+
+```sh
+newgrp docker
+```
+
+I could then successfully run:
+
+```sh
+docker run hello-world
+```
+
+but it turned out this was because newgrp docker "put me in" the group temporarily, it didn't persist in a new terminal!
