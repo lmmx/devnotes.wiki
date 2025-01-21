@@ -79,3 +79,9 @@ A quick check of `docker images` showed my old container images were still there
 
 The official docs say to run `sudo docker run hello-world` and this likewise confirmed containers
 could run.
+
+(I restart at this point then come back to do post install)
+
+## Linux post-install
+
+https://docs.docker.com/engine/install/linux-postinstall/
