@@ -21,8 +21,7 @@ sudo apt-get install -y nvidia-container-toolkit
 sudo apt get update
 sudo apt-get install -y nvidia-docker2
 sudo systemctl restart docker
-# docker run --gpus all --shm-size 1g -p 8080:80 -v $volume:/data     ghcr.io/huggingface/text-generation-inference:3.0.1     --model-i
-d $model
+# docker run --gpus all --shm-size 1g -p 8080:80 -v $volume:/data     ghcr.io/huggingface/text-generation-inference:3.0.1     --model-id $model
 ```
 
 My command then worked and the GPU engaged
