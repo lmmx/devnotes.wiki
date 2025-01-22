@@ -8,7 +8,7 @@ d $model
 docker: Error response from daemon: could not select device driver "" with capabilities: [[gpu]].  
 ```
 
-Searching this led me [here](https://askubuntu.com/a/1400480) but the instructions were a bit lacking, they should be:
+Searching this led me [here](https://askubuntu.com/a/1400480) but the instructions were a bit lacking, from looking [here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) they should be:
 
 ```sh
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
