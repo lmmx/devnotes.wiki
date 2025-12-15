@@ -43,6 +43,9 @@ Parser library installation:
 
 ```sh
 sudo apt install -y libnvonnxparsers10 libnvonnxparsers-dev
+
+# Verify installation
+ls /usr/lib/x86_64-linux-gnu/libnvonnxparser*
 ```
 
 ## Notes
