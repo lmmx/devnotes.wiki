@@ -4,7 +4,7 @@
 
 Install NVIDIA TensorRT libraries for building/linking C++ projects or using frameworks that depend on TensorRT.
 
-- Note: you will also need the **parser** library
+- Note: you will also need the **parser** library for compatibility with ONNX runtime
 
 ## Prerequisites
 
