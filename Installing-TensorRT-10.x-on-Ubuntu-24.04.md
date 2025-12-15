@@ -42,7 +42,7 @@ ls /usr/lib/x86_64-linux-gnu/libnvinfer*
 - The Ubuntu 22.04 package works on Ubuntu 24.04 for the core libraries
 - **Do not** install the `tensorrt` metapackage directly — it pulls in Python bindings that require Python < 3.11, which fails if your system Python is more recent (which it should be)
 - The download is ~4.5GB and takes a while
-- If you need Python bindings, install via pip separately: `pip install tensorrt-cu12` (though this can be slow/hang)
+- If you need Python bindings, install via pip separately: `pip install tensorrt-cu12` (though this can be slow/hang, I didn't bother)
 - For most build purposes (linking C++ projects, using with other frameworks), the core libraries are sufficient without Python bindings
 
 ## Environment Variables
