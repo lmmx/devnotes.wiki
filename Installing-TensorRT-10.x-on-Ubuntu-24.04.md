@@ -54,6 +54,9 @@ Plugin headers installation:
 
 ```sh
 sudo apt install libnvinfer-plugin-dev
+
+# Verify installation
+ls /usr/lib/x86_64-linux-gnu/libnvinfer_plugin*
 ```
 
 ## Notes
