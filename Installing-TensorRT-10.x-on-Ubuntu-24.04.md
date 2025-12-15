@@ -4,6 +4,8 @@
 
 Install NVIDIA TensorRT libraries for building/linking C++ projects or using frameworks that depend on TensorRT.
 
+- Note: you will also need the **parser** library
+
 ## Prerequisites
 
 - NVIDIA GPU with compatible driver
@@ -35,6 +37,12 @@ rm nv-tensorrt-local-repo-ubuntu2204-10.14.1-cuda-12.9_1.0-1_amd64.deb
 
 # Verify installation
 ls /usr/lib/x86_64-linux-gnu/libnvinfer*
+```
+
+Parser library installation:
+
+```sh
+sudo apt install -y libnvonnxparsers10 libnvonnxparsers-dev
 ```
 
 ## Notes
