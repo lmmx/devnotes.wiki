@@ -12,8 +12,6 @@ Install NVIDIA TensorRT libraries for building/linking C++ projects or using fra
 
 - NVIDIA GPU with compatible driver
 - CUDA 12.x installed (tested with CUDA 12.4)
-- cuDNN v9
-- Python (3.12, with numpy, flatbuffers, etc)
 
 ## Installation Script
 
