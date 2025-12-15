@@ -4,7 +4,9 @@
 
 Install NVIDIA TensorRT libraries for building/linking C++ projects or using frameworks that depend on TensorRT.
 
-- Note: you will also need the **parser** library for compatibility with ONNX runtime
+- Note: you will also need
+  - the **parser** library for compatibility with ONNX runtime 
+  - the **plugin headers**
 
 ## Prerequisites
 
@@ -46,6 +48,12 @@ sudo apt install -y libnvonnxparsers10 libnvonnxparsers-dev
 
 # Verify installation
 ls /usr/lib/x86_64-linux-gnu/libnvonnxparser*
+```
+
+Plugin headers installation:
+
+```sh
+sudo apt install libnvinfer-plugin-dev
 ```
 
 ## Notes
