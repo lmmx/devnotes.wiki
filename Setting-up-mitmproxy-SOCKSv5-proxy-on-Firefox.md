@@ -1,5 +1,7 @@
 Many sites serve JSON from internal APIs that turn into HTML in the browser, this lets you easily store those locally to do whatever you please with. It works with anything going through your browser (images, full HTML pages), you can even [rewrite all your web traffic](https://geohot.github.io/blog/jekyll/update/2026/04/15/zappa-mitmproxy.html) with it!
 
+:warning: Don't forget to remove the mitmproxy certificate from Firefox after use.
+
 ## Setup
 
 To set up mitmproxy to scan your own web traffic (i.e. to ["Man-In-The-Middle"][mitm] yourself),
