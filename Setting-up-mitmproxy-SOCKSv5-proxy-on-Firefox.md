@@ -116,8 +116,10 @@ def response(flow: http.HTTPFlow) -> None:
 
 Obviously you'd need to edit this to fit your data: a simple way to get started is to just trigger
 on a keyword you know will be in it, and then print/breakpoint rather than save files,
-or save files and deal with them there. Just make sure the script doesn't crash on error as this
-will block the loop.
+or save files and deal with them there.
+
+The most important thing is do not raise errors, make sure the script doesn't crash on them,
+as this will block the loop.
 
 Some example variants to get started with:
 
@@ -153,29 +155,50 @@ def response(flow: http.HTTPFlow) -> None:
 
 ### Safe file dump with timestamp fallback
 
+Persist to disk with timestamps
+
 ```py
 import json
+from datetime import datetime
+from pathlib import Path
 from mitmproxy import http
+
+out_dir = Path("json")
+out_dir.mkdir(exist_ok=True)
+
 
 def response(flow: http.HTTPFlow) -> None:
     try:
         if flow.request.method != "POST":
             return
 
-        ct = flow.response.headers.get("content-type", "")
-        if "application/json" not in ct:
+        if "application/json" not in flow.response.headers.get("content-type", ""):
             return
 
-        payload = json.loads(flow.response.get_text())
+        raw = flow.response.get_text()
+
+        try:
+            payload = json.loads(raw)
+        except Exception:
+            return
 
         data_block = payload.get("data", {}).get("someRequiredKey")
         if not data_block:
             return
 
-        print("MATCH:", {
-            "id": data_block.get("id"),
-            "label": data_block.get("label")
-        })
+        # very defensive filename logic
+        try:
+            base = str(data_block.get("id") or "unknown")
+        except Exception:
+            base = "unknown"
+
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        out_file = out_dir / f"{base}_{ts}.json"
+
+        try:
+            out_file.write_text(raw, encoding="utf-8")
+        except Exception as e:
+            print("write failed:", e)
 
     except Exception as e:
         print("handler error:", e)
