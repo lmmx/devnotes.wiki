@@ -1,7 +1,7 @@
 ## Setup
 
-To set up mitmproxy to scan your own (i.e. to ["Man-In-The-Middle"][mitm] yourself),
-to read your own web traffic and handle the data your computer receives over
+To set up mitmproxy to scan your own web traffic (i.e. to ["Man-In-The-Middle"][mitm] yourself),
+and handle the data your computer receives over
 the web, you can add a certificate authority to Firefox and then run `mitmdump` with a script that
 will run when a condition (`if` statement) triggers.
 
