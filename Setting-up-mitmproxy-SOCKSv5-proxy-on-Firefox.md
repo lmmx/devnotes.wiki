@@ -41,10 +41,12 @@ configure
 7. It should open on the Authorities tab, click "Import" then select the file you saved to
    `~/.mitmproxy/mitmproxy-ca-cert.pem`. Check the box "This certificate can identify web sites".
    This means that the websites will authorise the website as being legitimate (whereas actually it is
-   coming from the mitmproxy interception middleware). **Note** you can delete this at any time and
-   your machine will be back to normal, and noone will be able to run mitmproxy and intercept your
-   traffic. While it is set up though, any running instance of mitmproxy could read your traffic, so
-   it's advisable not to leave it there if you're not using it!
+   coming from the mitmproxy interception middleware).
+
+   - **Note** you can delete this at any time and
+     your machine will be back to normal, and noone will be able to run mitmproxy and intercept your
+     traffic. While it is set up though, any running instance of mitmproxy could read your traffic, so
+     it's advisable not to leave it there if you're not using it!
 
 8. [Optional] Not necessary but if you want to review, you should then be able to scroll down to m in the alphabet
    under certificate name and find a certificate authority listed as "mitmproxy" with a certificate
